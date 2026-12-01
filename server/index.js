@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import multer from 'multer';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
@@ -29,7 +30,10 @@ dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const UPLOADS_DIR = path.join(__dirname, 'uploads');
+const UPLOADS_DIR =
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join(os.tmpdir(), 'codespot-uploads')
+    : path.join(__dirname, 'uploads');
 
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -56,6 +60,30 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+let initPromise = null;
+async function ensureInitialized() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await connectDB();
+      await seedDatabase();
+      await seedTopics();
+    })().catch((err) => {
+      initPromise = null;
+      console.error('[CodeSpot API] Initialization failed:', err);
+    });
+  }
+  return initPromise;
+}
+
+app.use('/api', async (_req, _res, next) => {
+  await ensureInitialized();
+  next();
+});
+
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok', service: 'codespot', mongoLive: isMongoLive });
+});
 
 // Mount Topic Module & RAG AI Routes
 app.use('/api/topics', topicRoutes);
@@ -1139,15 +1167,25 @@ All expected rules appear satisfied in your code. Click **Run & Verify** to subm
   }
 });
 
-// Initialize DB and start server
-async function startServer() {
-  await connectDB();
-  await seedDatabase();
-  await seedTopics();
-
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[CodeSpot API] Server listening on http://127.0.0.1:${PORT}`);
+// Serve built Vite frontend in production (unified frontend + backend server)
+const DIST_DIR = path.join(__dirname, '..', 'dist');
+if (fs.existsSync(DIST_DIR)) {
+  app.use(express.static(DIST_DIR));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api')) {
+      return next();
+    }
+    return res.sendFile(path.join(DIST_DIR, 'index.html'));
   });
 }
 
-startServer();
+// Start standalone HTTP server outside serverless runtimes
+if (!process.env.VERCEL && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
+  ensureInitialized().then(() => {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`[CodeSpot API] Server listening on http://127.0.0.1:${PORT}`);
+    });
+  });
+}
+
+export default app;
