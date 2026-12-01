@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" fill="none">
+  <defs>
+    <linearGradient id="musicBg" x1="0" y1="0" x2="360" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D101B"/>
+      <stop offset="100%" stop-color="#17122B"/>
+    </linearGradient>
+    <radialGradient id="musicOrb" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FF6B4A"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="480" fill="url(#musicBg)"/>
+  <!-- App Chrome -->
+  <rect x="20" y="20" width="320" height="440" rx="20" fill="#121626" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <circle cx="40" cy="40" r="4" fill="#FF5F56"/>
+  <circle cx="53" cy="40" r="4" fill="#FFBD2E"/>
+  <circle cx="66" cy="40" r="4" fill="#27C93F"/>
+  <rect x="130" y="30" width="100" height="20" rx="10" fill="#1E243B"/>
+  <text x="180" y="43" text-anchor="middle" fill="#CBD5E1" font-family="Ubuntu, sans-serif" font-size="8.5" font-weight="600">SPATIAL AUDIO UI</text>
+
+  <!-- Sonic Cover Artwork Card (Abstract Geometric Sound Orb - Zero Humans) -->
+  <rect x="36" y="64" width="288" height="176" rx="16" fill="#0B0E18" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <circle cx="180" cy="142" r="56" fill="url(#musicOrb)" opacity="0.9"/>
+  <circle cx="180" cy="142" r="74" stroke="#A78BFA" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <circle cx="180" cy="142" r="18" fill="#0B0E18"/>
+  <!-- Equalizer Wave Bars -->
+  <rect x="86" y="208" width="4" height="14" rx="2" fill="#FF6B4A"/>
+  <rect x="96" y="198" width="4" height="24" rx="2" fill="#FF6B4A"/>
+  <rect x="106" y="192" width="4" height="30" rx="2" fill="#A855F7"/>
+  <rect x="116" y="202" width="4" height="20" rx="2" fill="#8B5CF6"/>
+  <rect x="126" y="188" width="4" height="34" rx="2" fill="#3B66FF"/>
+  <rect x="136" y="196" width="4" height="26" rx="2" fill="#38BDF8"/>
+  <rect x="146" y="204" width="4" height="18" rx="2" fill="#38BDF8"/>
+  <text x="206" y="212" fill="#FFFFFF" font-family="Ubuntu, sans-serif" font-size="11" font-weight="700">Midnight Echoes</text>
+  <text x="206" y="226" fill="#94A3B8" font-family="monospace" font-size="8">LOSSLESS · 24-BIT</text>
+
+  <!-- Progress & Controls -->
+  <text x="38" y="264" fill="#FFFFFF" font-family="Ubuntu, sans-serif" font-size="14" font-weight="700">Ambient Waves Mix</text>
+  <text x="38" y="280" fill="#94A3B8" font-family="Ubuntu, sans-serif" font-size="9.5">Spatial Mix Console · 128 BPM</text>
+  <rect x="38" y="294" width="284" height="4" rx="2" fill="#1F2937"/>
+  <rect x="38" y="294" width="186" height="4" rx="2" fill="#FF6B4A"/>
+  <circle cx="224" cy="296" r="5" fill="#FFFFFF"/>
+
+  <!-- Playlist Rows -->
+  <rect x="36" y="318" width="288" height="36" rx="10" fill="#1A2035"/>
+  <rect x="44" y="325" width="22" height="22" rx="6" fill="#FF6B4A"/>
+  <text x="76" y="338" fill="#FFFFFF" font-family="Ubuntu, sans-serif" font-size="9.5" font-weight="600">01 · Horizon Pulse</text>
+  <text x="312" y="339" text-anchor="end" fill="#10B981" font-family="monospace" font-size="8.5">PLAYING</text>
+
+  <rect x="36" y="362" width="288" height="36" rx="10" fill="#151A2C"/>
+  <rect x="44" y="369" width="22" height="22" rx="6" fill="#3B66FF"/>
+  <text x="76" y="382" fill="#CBD5E1" font-family="Ubuntu, sans-serif" font-size="9.5" font-weight="500">02 · Glass Synth Studio</text>
+  <text x="312" y="383" text-anchor="end" fill="#64748B" font-family="monospace" font-size="8.5">03:42</text>
+
+  <rect x="36" y="406" width="288" height="36" rx="10" fill="#151A2C"/>
+  <rect x="44" y="413" width="22" height="22" rx="6" fill="#8B5CF6"/>
+  <text x="76" y="426" fill="#CBD5E1" font-family="Ubuntu, sans-serif" font-size="9.5" font-weight="500">03 · Deep Modular Groove</text>
+  <text x="312" y="427" text-anchor="end" fill="#64748B" font-family="monospace" font-size="8.5">04:15</text>
+</svg>

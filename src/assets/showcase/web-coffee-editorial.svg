@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" fill="none">
+  <rect width="360" height="480" fill="#F4E9DC"/>
+  <rect x="20" y="20" width="320" height="240" rx="18" fill="#231814"/>
+  <!-- Top Nav inside Hero -->
+  <text x="38" y="46" fill="#F4E9DC" font-family="Georgia, serif" font-size="12" font-weight="700" letter-spacing="1.2">SOLIS ROAST</text>
+  <rect x="258" y="30" width="66" height="22" rx="11" fill="#D97706"/>
+  <text x="291" y="44" text-anchor="middle" fill="#FFFFFF" font-family="Ubuntu, sans-serif" font-size="8" font-weight="700">SUBSCRIPTION</text>
+
+  <!-- Stylized Geometric Pour-Over Carafe & Cup Illustration (Zero Humans) -->
+  <path d="M214 96 L286 96 L262 146 H238 Z" fill="#F59E0B" fill-opacity="0.88"/>
+  <rect x="236" y="146" width="28" height="8" rx="3" fill="#FDE68A"/>
+  <path d="M224 154 H276 L292 222 Q292 232 280 232 H220 Q208 232 208 222 Z" fill="#78350F" stroke="#D97706" stroke-width="2"/>
+  <circle cx="250" cy="192" r="14" fill="#F4E9DC" fill-opacity="0.2"/>
+
+  <!-- Hero Editorial Type -->
+  <text x="38" y="96" fill="#F59E0B" font-family="monospace" font-size="8" font-weight="700" letter-spacing="1.6">ETHIOPIA · YIRGACHEFFE</text>
+  <text x="38" y="130" fill="#FAF5EF" font-family="Georgia, serif" font-size="25" font-weight="700">Small Batch</text>
+  <text x="38" y="158" fill="#FAF5EF" font-family="Georgia, serif" font-size="25" font-weight="700">Morning Craft</text>
+  <text x="38" y="184" fill="#C4B5A5" font-family="Ubuntu, sans-serif" font-size="9">Notes of bergamot, honey</text>
+  <text x="38" y="198" fill="#C4B5A5" font-family="Ubuntu, sans-serif" font-size="9">&amp; roasted cocoa nib.</text>
+  <rect x="38" y="216" width="96" height="28" rx="14" fill="#FAF5EF"/>
+  <text x="86" y="233" text-anchor="middle" fill="#231814" font-family="Ubuntu, sans-serif" font-size="8.5" font-weight="700">SHOP BEANS →</text>
+
+  <!-- Bottom Tasting Cards -->
+  <rect x="20" y="274" width="154" height="186" rx="16" fill="#FAF5EF" stroke="#DFCBB5"/>
+  <rect x="46" y="294" width="102" height="92" rx="10" fill="#C2410C"/>
+  <rect x="64" y="314" width="66" height="44" rx="4" fill="#FAF5EF"/>
+  <text x="97" y="340" text-anchor="middle" fill="#231814" font-family="Georgia, serif" font-size="11" font-weight="700">EMBER</text>
+  <text x="34" y="410" fill="#231814" font-family="Ubuntu, sans-serif" font-size="10.5" font-weight="700">Medium Espresso</text>
+  <text x="34" y="426" fill="#78716C" font-family="Ubuntu, sans-serif" font-size="8.5">250g Whole Bean</text>
+  <text x="34" y="446" fill="#C2410C" font-family="monospace" font-size="10" font-weight="700">$22.00</text>
+
+  <rect x="186" y="274" width="154" height="186" rx="16" fill="#FAF5EF" stroke="#DFCBB5"/>
+  <rect x="212" y="294" width="102" height="92" rx="10" fill="#065F46"/>
+  <rect x="230" y="314" width="66" height="44" rx="4" fill="#ECFDF5"/>
+  <text x="263" y="340" text-anchor="middle" fill="#064E3B" font-family="Georgia, serif" font-size="11" font-weight="700">FLORA</text>
+  <text x="200" y="410" fill="#231814" font-family="Ubuntu, sans-serif" font-size="10.5" font-weight="700">Filter Light Roast</text>
+  <text x="200" y="426" fill="#78716C" font-family="Ubuntu, sans-serif" font-size="8.5">250g Single Estate</text>
+  <text x="200" y="446" fill="#065F46" font-family="monospace" font-size="10" font-weight="700">$26.00</text>
+</svg>

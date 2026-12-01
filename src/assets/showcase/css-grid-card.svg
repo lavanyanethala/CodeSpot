@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.09" stroke-dasharray="6 6">
+    <line x1="274" y1="60" x2="274" y2="440"/>
+    <line x1="526" y1="60" x2="526" y2="440"/>
+    <line x1="90" y1="242" x2="710" y2="242"/>
+  </g>
+  <rect x="108" y="76" width="388" height="154" rx="22" fill="#0F172A" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="136" y="114" fill="#7DD3FC" font-family="monospace" font-size="14" font-weight="700">grid-column: span 2</text>
+  <rect x="136" y="138" width="220" height="14" rx="7" fill="#3B66FF"/>
+  <rect x="136" y="164" width="160" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="514" y="76" width="178" height="348" rx="22" fill="#0F172A" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+  <text x="538" y="114" fill="#FDE68A" font-family="monospace" font-size="13" font-weight="700">Sidebar Track</text>
+  <rect x="538" y="140" width="130" height="54" rx="12" fill="#FF6B4A" fill-opacity="0.25" stroke="#FF6B4A" stroke-opacity="0.5"/>
+  <rect x="538" y="210" width="130" height="184" rx="14" fill="#FFFFFF" fill-opacity="0.06"/>
+  <rect x="108" y="250" width="186" height="174" rx="22" fill="#0F172A" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+  <text x="132" y="288" fill="#6EE7B7" font-family="monospace" font-size="13" font-weight="700">1fr Card</text>
+  <rect x="132" y="316" width="138" height="80" rx="12" fill="#10B981" fill-opacity="0.2"/>
+  <rect x="310" y="250" width="186" height="174" rx="22" fill="#0F172A" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+  <text x="334" y="288" fill="#93C5FD" font-family="monospace" font-size="13" font-weight="700">display: grid</text>
+  <rect x="334" y="316" width="138" height="80" rx="12" fill="#3B66FF" fill-opacity="0.28"/>
+</svg>

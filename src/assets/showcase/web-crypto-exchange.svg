@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" fill="none">
+  <rect width="360" height="480" fill="#0A0E1A"/>
+  <circle cx="290" cy="80" r="110" fill="#06B6D4" fill-opacity="0.14"/>
+  <circle cx="70" cy="400" r="110" fill="#3B66FF" fill-opacity="0.16"/>
+
+  <!-- Top Dashboard Bar -->
+  <rect x="20" y="22" width="320" height="42" rx="12" fill="#111827" stroke="#1E293B"/>
+  <polygon points="38,34 48,43 38,52 28,43" fill="#06B6D4"/>
+  <text x="56" y="47" fill="#F8FAFC" font-family="Ubuntu, sans-serif" font-size="12" font-weight="700">ORBIT DEX</text>
+  <rect x="242" y="32" width="84" height="22" rx="11" fill="#06B6D4" fill-opacity="0.18" stroke="#06B6D4" stroke-opacity="0.5"/>
+  <text x="284" y="46" text-anchor="middle" fill="#67E8F9" font-family="monospace" font-size="8.5" font-weight="700">0x8A...4F9</text>
+
+  <!-- Main Swap Widget Card -->
+  <rect x="20" y="78" width="320" height="196" rx="18" fill="#111827" stroke="#334155"/>
+  <text x="38" y="102" fill="#94A3B8" font-family="monospace" font-size="8.5" font-weight="700" letter-spacing="1.2">INSTANT LIQUIDITY SWAP</text>
+
+  <!-- Input 1 -->
+  <rect x="34" y="114" width="292" height="50" rx="12" fill="#0B1120" stroke="#1E293B"/>
+  <circle cx="56" cy="139" r="12" fill="#3B66FF"/>
+  <text x="56" y="143" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="8" font-weight="700">ETH</text>
+  <text x="78" y="135" fill="#F8FAFC" font-family="Ubuntu, sans-serif" font-size="11" font-weight="700">Ethereum</text>
+  <text x="78" y="149" fill="#64748B" font-family="monospace" font-size="8">Balance: 4.20</text>
+  <text x="312" y="144" text-anchor="end" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="700">2.500</text>
+
+  <!-- Input 2 -->
+  <rect x="34" y="172" width="292" height="50" rx="12" fill="#0B1120" stroke="#1E293B"/>
+  <circle cx="56" cy="197" r="12" fill="#10B981"/>
+  <text x="56" y="201" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="7.5" font-weight="700">USD</text>
+  <text x="78" y="193" fill="#F8FAFC" font-family="Ubuntu, sans-serif" font-size="11" font-weight="700">USDC Pool</text>
+  <text x="78" y="207" fill="#10B981" font-family="monospace" font-size="8">+0.04% Slippage</text>
+  <text x="312" y="202" text-anchor="end" fill="#34D399" font-family="monospace" font-size="15" font-weight="700">8,412.60</text>
+
+  <rect x="34" y="232" width="292" height="30" rx="10" fill="#06B6D4"/>
+  <text x="180" y="250" text-anchor="middle" fill="#082F49" font-family="Ubuntu, sans-serif" font-size="10" font-weight="700">CONFIRM PROTOCOL SWAP</text>
+
+  <!-- Live Market Sparkline Card -->
+  <rect x="20" y="288" width="320" height="170" rx="18" fill="#111827" stroke="#1E293B"/>
+  <text x="38" y="314" fill="#FFFFFF" font-family="Ubuntu, sans-serif" font-size="12" font-weight="700">TVL Protocol Velocity</text>
+  <text x="322" y="314" text-anchor="end" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">+24.8%</text>
+  <path d="M36 424 C 74 410, 96 380, 128 386 C 160 392, 184 344, 218 352 C 252 360, 286 322, 322 330 L322 436 L36 436 Z" fill="#06B6D4" fill-opacity="0.16"/>
+  <path d="M36 424 C 74 410, 96 380, 128 386 C 160 392, 184 344, 218 352 C 252 360, 286 322, 322 330" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="322" cy="330" r="4" fill="#67E8F9"/>
+</svg>

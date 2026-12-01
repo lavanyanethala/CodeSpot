@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#3B66FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="640" cy="110" r="180" fill="#60A5FA" fill-opacity="0.22"/>
+  <rect x="92" y="114" width="616" height="114" rx="24" fill="#0E1424" fill-opacity="0.95" stroke="#60A5FA" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="122" y="143" width="144" height="56" rx="14" fill="#3B66FF"/>
+  <text x="194" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Ubuntu, sans-serif" font-size="15" font-weight="700">Brand Logo</text>
+  <line x1="274" y1="171" x2="386" y2="171" stroke="#38BDF8" stroke-dasharray="6 6" stroke-width="2.5"/>
+  <text x="330" y="160" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-size="11" font-weight="700">space-between</text>
+  <rect x="394" y="147" width="84" height="48" rx="12" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.2"/>
+  <text x="436" y="176" text-anchor="middle" fill="#E2E8F0" font-family="Ubuntu, sans-serif" font-size="13">Docs</text>
+  <rect x="494" y="147" width="84" height="48" rx="12" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.2"/>
+  <text x="536" y="176" text-anchor="middle" fill="#E2E8F0" font-family="Ubuntu, sans-serif" font-size="13">Track</text>
+  <rect x="594" y="147" width="84" height="48" rx="24" fill="#FF6B4A"/>
+  <text x="636" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Ubuntu, sans-serif" font-size="13" font-weight="700">CTA</text>
+  <rect x="176" y="278" width="448" height="118" rx="20" fill="#0B101D" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <text x="208" y="316" fill="#7DD3FC" font-family="monospace" font-size="15" font-weight="700">display: flex;</text>
+  <text x="208" y="346" fill="#93C5FD" font-family="monospace" font-size="15">align-items: center;  gap: 16px;</text>
+  <text x="208" y="376" fill="#34D399" font-family="monospace" font-size="15">justify-content: space-between;</text>
+</svg>

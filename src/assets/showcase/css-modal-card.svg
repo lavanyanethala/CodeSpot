@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C142B"/>
+      <stop offset="55%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <line x1="400" y1="24" x2="400" y2="476" stroke="#38BDF8" stroke-opacity="0.35" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <line x1="80" y1="250" x2="720" y2="250" stroke="#38BDF8" stroke-opacity="0.35" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="204" y="108" width="392" height="284" rx="28" fill="#0F172A" fill-opacity="0.96" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+  <text x="238" y="154" fill="#F8FAFC" font-family="Ubuntu, sans-serif" font-size="18" font-weight="700">Centered Dialog Modal</text>
+  <circle cx="554" cy="148" r="14" fill="#FFFFFF" fill-opacity="0.12"/>
+  <path d="M549 143 L559 153 M559 143 L549 153" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+  <rect x="238" y="180" width="324" height="72" rx="14" fill="#3B66FF" fill-opacity="0.18" stroke="#3B66FF" stroke-opacity="0.4"/>
+  <text x="258" y="212" fill="#93C5FD" font-family="monospace" font-size="13" font-weight="700">display: grid;</text>
+  <text x="258" y="234" fill="#7DD3FC" font-family="monospace" font-size="13">place-items: center;</text>
+  <rect x="238" y="276" width="150" height="44" rx="14" fill="#FFFFFF" fill-opacity="0.08"/>
+  <text x="313" y="303" text-anchor="middle" fill="#CBD5E1" font-family="Ubuntu, sans-serif" font-size="13" font-weight="600">Cancel</text>
+  <rect x="404" y="276" width="158" height="44" rx="14" fill="#3B66FF"/>
+  <text x="483" y="303" text-anchor="middle" fill="#FFFFFF" font-family="Ubuntu, sans-serif" font-size="13" font-weight="700">Confirm</text>
+  <text x="400" y="366" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="11">min-height: 100vh  inset: 0</text>
+</svg>
