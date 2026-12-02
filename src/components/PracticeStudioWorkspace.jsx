@@ -29,6 +29,7 @@ import VsCodeEditor from './VsCodeEditor';
 
 export default function PracticeStudioWorkspace({
   itemId,
+  onTemplateChange,
   onProgressUpdate
 }) {
   const customTemplates = useMemo(() => {
@@ -183,7 +184,9 @@ export default function PracticeStudioWorkspace({
     setSelectedCategory(newCat);
     const firstSub = allTemplates.find(t => t.category === newCat);
     if (firstSub) {
-      setSelectedSubtopicId(firstSub.id || firstSub._id);
+      const nextId = firstSub.id || firstSub._id;
+      setSelectedSubtopicId(nextId);
+      onTemplateChange?.(nextId);
     }
   };
 
@@ -517,6 +520,7 @@ export default function PracticeStudioWorkspace({
                         onClick={() => {
                           setSelectedSubtopicId(subId);
                           setIsTemplateMenuOpen(false);
+                          onTemplateChange?.(subId);
                         }}
                         className={`w-full px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 text-left transition-colors cursor-pointer ${
                           isSelected

@@ -14,6 +14,7 @@ import CodeSpotLogo from './CodeSpotLogo';
 
 export default function PracticeStudioNavbar({
   currentView = 'overview',
+  lastHomeView = 'overview',
   metrics = {},
   currentUser = null,
   onLogout,
@@ -29,6 +30,12 @@ export default function PracticeStudioNavbar({
   const solvedCount = metrics.solvedCount || 0;
   const totalChallenges = metrics.totalChallenges || 19;
   const isWorkspace = currentView === 'workspace';
+  const showBackButton = currentView !== 'overview' && typeof onBackFromWorkspace === 'function';
+  const backLabel = isWorkspace
+    ? lastHomeView === 'grid'
+      ? 'Challenges'
+      : 'Home'
+    : 'Home';
 
   const closeMenu = useCallback(() => {
     setIsMenuOpen(false);
@@ -91,15 +98,30 @@ export default function PracticeStudioNavbar({
     <>
       <header className="sticky top-0 z-50 w-full bg-white/85 backdrop-blur-xl border-b border-slate-200/75 text-[#0F172A]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Left: Clean Minimal Project Title Wordmark */}
-          <button
-            type="button"
-            onClick={() => runAndClose(onLogoClick)}
-            className="cursor-pointer group shrink-0 py-1 focus:outline-none"
-            title="Return to CodeSpot Home"
-          >
-            <CodeSpotLogo variant="light" compact={isWorkspace} />
-          </button>
+          {/* Left: Logo + Direct In-App Back Button on Sub-Pages */}
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => runAndClose(onLogoClick)}
+              className="cursor-pointer group shrink-0 py-1 focus:outline-none"
+              title="Return to CodeSpot Home"
+            >
+              <CodeSpotLogo variant="light" compact={isWorkspace} />
+            </button>
+
+            {showBackButton && (
+              <button
+                type="button"
+                onClick={() => runAndClose(onBackFromWorkspace)}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-slate-200 bg-[#F7F8FC] hover:bg-white hover:border-[#3B66FF]/40 text-xs font-semibold text-slate-700 hover:text-[#3B66FF] transition-colors cursor-pointer shrink-0"
+                title={`Back to ${backLabel}`}
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back</span>
+                <span className="hidden sm:inline text-slate-400 font-normal">· {backLabel}</span>
+              </button>
+            )}
+          </div>
 
           {/* Right: Minimal Hamburger Menu Bar Trigger */}
           <button
@@ -164,8 +186,8 @@ export default function PracticeStudioNavbar({
               </div>
             </div>
 
-            {/* Workspace Quick Back Button */}
-            {isWorkspace && (
+            {/* Quick Back Button inside Menu */}
+            {showBackButton && (
               <button
                 type="button"
                 onClick={() => runAndClose(onBackFromWorkspace)}
@@ -173,7 +195,7 @@ export default function PracticeStudioNavbar({
               >
                 <span className="inline-flex items-center gap-2">
                   <ArrowLeft className="w-4 h-4 text-slate-600" />
-                  <span>Back to Previous View</span>
+                  <span>Back to {backLabel}</span>
                 </span>
                 <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
               </button>

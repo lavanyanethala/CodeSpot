@@ -100,6 +100,7 @@ export default function PracticeStudioGrid({
   metrics = {},
   currentUser = null,
   leaderboard: initialLeaderboard = null,
+  onCategoryChange,
   onOpenItem,
   onOpenUploadModal,
   onOpenPlanner,
@@ -111,6 +112,10 @@ export default function PracticeStudioGrid({
   const [leaderboard, setLeaderboard] = useState(initialLeaderboard);
   const [selectedTemplateId, setSelectedTemplateId] = useState('ALL');
   const leaderboardRef = useRef(null);
+
+  useEffect(() => {
+    setActiveCategory(initialCategory || 'ALL');
+  }, [initialCategory]);
 
   useEffect(() => {
     setLeaderboard(initialLeaderboard);
@@ -502,7 +507,10 @@ export default function PracticeStudioGrid({
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setActiveCategory(tab.id)}
+                    onClick={() => {
+                      setActiveCategory(tab.id);
+                      onCategoryChange?.(tab.id);
+                    }}
                     className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#3B66FF] text-white shadow-xs'
