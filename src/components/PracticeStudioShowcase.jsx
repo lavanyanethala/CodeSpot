@@ -667,11 +667,11 @@ function SectionTransition({ variant = 's-wave', bgClass = 'bg-white', fill = '#
   );
 }
 
-function HeroPerspectiveCarousel({ items, onSelectItem }) {
+function HeroPerspectiveCarousel({ items }) {
   const stageRef = useRef(null);
   const cardRefs = useRef([]);
   const badgeRefs = useRef([]);
-  const animRef = useRef({ offset: 0, paused: false, lastTs: 0 });
+  const animRef = useRef({ offset: 0, lastTs: 0 });
 
   useEffect(() => {
     const stageEl = stageRef.current;
@@ -711,7 +711,6 @@ function HeroPerspectiveCarousel({ items, onSelectItem }) {
         el.style.height = `${h.toFixed(1)}px`;
         el.style.opacity = opacity.toFixed(3);
         el.style.zIndex = String(Math.round(30 - d * 2));
-        el.style.pointerEvents = opacity > 0.12 ? 'auto' : 'none';
         el.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px, -50%, 0) perspective(1050px) rotateY(${deg.toFixed(2)}deg)`;
 
         const badgeEl = badgeRefs.current[i];
@@ -739,16 +738,14 @@ function HeroPerspectiveCarousel({ items, onSelectItem }) {
     }
 
     let rafId = 0;
-    const speedSlotsPerSec = 0.24;
+    const speedSlotsPerSec = 0.42;
 
     const tick = (ts) => {
       const state = animRef.current;
       if (state.lastTs) {
         const dt = Math.min(0.06, (ts - state.lastTs) / 1000);
-        if (!state.paused) {
-          state.offset = (state.offset + dt * speedSlotsPerSec) % count;
-          applyLayout(state.offset);
-        }
+        state.offset = (state.offset + dt * speedSlotsPerSec) % count;
+        applyLayout(state.offset);
       }
       state.lastTs = ts;
       rafId = window.requestAnimationFrame(tick);
@@ -765,41 +762,28 @@ function HeroPerspectiveCarousel({ items, onSelectItem }) {
   return (
     <div
       ref={stageRef}
-      onMouseEnter={() => {
-        animRef.current.paused = true;
-      }}
-      onMouseLeave={() => {
-        animRef.current.paused = false;
-      }}
-      onFocus={() => {
-        animRef.current.paused = true;
-      }}
-      onBlur={() => {
-        animRef.current.paused = false;
-      }}
-      className="relative z-10 w-full h-[210px] sm:h-[310px] lg:h-[370px] xl:h-[435px] overflow-x-clip my-3 sm:my-4"
+      aria-hidden="true"
+      className="relative z-10 w-full h-[210px] sm:h-[310px] lg:h-[370px] xl:h-[435px] overflow-x-clip my-3 sm:my-4 pointer-events-none select-none"
     >
       {items.map((panel, index) => (
-        <button
+        <div
           key={panel.key}
           ref={(node) => {
             cardRefs.current[index] = node;
           }}
-          type="button"
-          onClick={() => onSelectItem(panel.templateId)}
           style={{ opacity: 0 }}
-          className="group absolute left-1/2 top-1/2 rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_18px_36px_rgba(15,23,42,0.16)] border border-white/70 cursor-pointer bg-[#121622] hover:ring-2 hover:ring-[#FF6B4A]/70 hover:!z-50 transition-[box-shadow,border-color] duration-200 will-change-transform"
-          title={`${panel.label} (${panel.tag}) — Open in CodeSpot`}
+          className="absolute left-1/2 top-1/2 rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_18px_36px_rgba(15,23,42,0.16)] border border-white/70 bg-[#121622] pointer-events-none select-none will-change-transform"
         >
           <img
             src={panel.img}
             alt={panel.label}
+            draggable={false}
             onError={(e) => {
               e.currentTarget.style.opacity = '0';
             }}
-            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/5 opacity-70 group-hover:opacity-90 transition-opacity" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/5 opacity-75" />
           <div
             ref={(node) => {
               badgeRefs.current[index] = node;
@@ -814,7 +798,7 @@ function HeroPerspectiveCarousel({ items, onSelectItem }) {
               {panel.tag}
             </span>
           </div>
-        </button>
+        </div>
       ))}
     </div>
   );
@@ -1018,8 +1002,8 @@ export default function PracticeStudioShowcase({
           </h1>
         </div>
 
-        {/* Full-Bleed Continuous Slow-Scrolling 3D Perspective Gallery Tunnel */}
-        <HeroPerspectiveCarousel items={HERO_TUNNEL_PANELS} onSelectItem={handleHeroTileClick} />
+        {/* Full-Bleed Continuous Dynamic 3D Perspective Gallery Tunnel */}
+        <HeroPerspectiveCarousel items={HERO_TUNNEL_PANELS} />
 
         {/* Bottom Description + Centered Dark Command Pill Dock */}
         <div className="relative z-20 max-w-xl mx-auto px-4 sm:px-6 text-center">
