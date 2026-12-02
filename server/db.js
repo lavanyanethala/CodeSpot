@@ -86,7 +86,7 @@ export const FileStore = {
     return Array.isArray(data.users) ? data.users : [];
   },
   findUserByIdentifier: (identifier) => {
-    const needle = String(identifier || '').trim().toLowerCase();
+    const needle = String(identifier || '').trim().toLowerCase().replace(/^@+/, '');
     if (!needle) return null;
     const users = FileStore.getUsers();
     return users.find(
@@ -171,16 +171,24 @@ export const FileStore = {
 };
 
 export async function connectDB() {
-  const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/codespot_studio';
-  
+  const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+  const configuredUri = String(process.env.MONGODB_URI || '').trim();
+  const mongoUri = configuredUri || 'mongodb://127.0.0.1:27017/codespot_studio';
+
+  if (isServerless && !configuredUri) {
+    isMongoLive = false;
+    console.log(`[MongoDB] Serverless runtime without MONGODB_URI — using ephemeral fallback at ${DB_FILE}`);
+    return;
+  }
+
   try {
-    // Attempt Mongoose connection with 2.5s server selection timeout
+    // Attempt Mongoose connection (allow extra time for cloud Atlas TLS handshakes)
     await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 2500,
-      connectTimeoutMS: 2500
+      serverSelectionTimeoutMS: configuredUri ? 5000 : 2500,
+      connectTimeoutMS: configuredUri ? 5000 : 2500
     });
     isMongoLive = true;
-    console.log(`[MongoDB] Connected successfully to Mongoose at ${mongoUri}`);
+    console.log('[MongoDB] Connected successfully to Mongoose');
   } catch (err) {
     isMongoLive = false;
     console.log(`[MongoDB] External MongoDB server not detected (${err.message}).`);

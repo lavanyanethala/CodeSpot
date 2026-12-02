@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url';
 import fs from 'fs';
 import dotenv from 'dotenv';
 import { connectDB, isMongoLive, FileStore } from './db.js';
+import { setTopicMongoLive } from './config/db.js';
 import StudioItem from './models/StudioItem.js';
 import User from './models/User.js';
 import UserProgress from './models/UserProgress.js';
@@ -61,11 +62,13 @@ app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+const isServerlessRuntime = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 let initPromise = null;
 async function ensureInitialized() {
   if (!initPromise) {
     initPromise = (async () => {
       await connectDB();
+      setTopicMongoLive(isMongoLive);
       await seedDatabase();
       await seedTopics();
     })().catch((err) => {
@@ -82,7 +85,12 @@ app.use('/api', async (_req, _res, next) => {
 });
 
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'codespot', mongoLive: isMongoLive });
+  res.json({
+    status: 'ok',
+    service: 'codespot',
+    mongoLive: isMongoLive,
+    ephemeralAuth: isServerlessRuntime && !isMongoLive
+  });
 });
 
 // Mount Topic Module & RAG AI Routes
@@ -236,7 +244,7 @@ function sanitizePublicUser(user) {
 }
 
 async function findUserByIdentifier(identifier) {
-  const clean = String(identifier || '').trim().toLowerCase();
+  const clean = String(identifier || '').trim().toLowerCase().replace(/^@+/, '');
   if (!clean) return null;
   if (isMongoLive) {
     return await User.findOne({ $or: [{ email: clean }, { username: clean }] });
@@ -445,7 +453,10 @@ app.post('/api/auth/register', async (req, res) => {
 
 app.post('/api/auth/login', async (req, res) => {
   try {
-    const identifier = String(req.body.identifier || req.body.email || req.body.username || '').trim().toLowerCase();
+    const identifier = String(req.body.identifier || req.body.email || req.body.username || '')
+      .trim()
+      .toLowerCase()
+      .replace(/^@+/, '');
     const password = String(req.body.password || '');
 
     if (!identifier || !password) {
@@ -456,7 +467,21 @@ app.post('/api/auth/login', async (req, res) => {
     }
 
     const user = await findUserByIdentifier(identifier);
-    if (!user || !verifyPassword(password, user.passwordHash)) {
+    if (!user) {
+      if (isServerlessRuntime && !isMongoLive) {
+        return res.status(401).json({
+          success: false,
+          code: 'EPHEMERAL_DB_RESET',
+          message:
+            'Account not found in temporary Vercel storage (MONGODB_URI is not configured yet, so accounts reset between serverless cold starts). Connect MongoDB Atlas MONGODB_URI in Vercel Environment Variables or create a new account.'
+        });
+      }
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid email/username or password.'
+      });
+    }
+    if (!verifyPassword(password, user.passwordHash)) {
       return res.status(401).json({
         success: false,
         message: 'Invalid email/username or password.'

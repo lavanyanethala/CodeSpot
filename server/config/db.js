@@ -19,6 +19,10 @@ if (!fs.existsSync(DATA_DIR)) {
 
 export let isMongoLive = false;
 
+export function setTopicMongoLive(live) {
+  isMongoLive = Boolean(live);
+}
+
 // Persistent local disk store for offline or sandbox fallback
 export function readFallbackData() {
   try {
