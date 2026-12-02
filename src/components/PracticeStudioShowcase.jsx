@@ -170,7 +170,12 @@ const FAQ_ITEMS = [
   {
     question: 'How do challenges work in the CodeSpot Workspace?',
     answer:
-      'Every challenge opens with starter markup containing deliberate HTML or CSS issues in the left editor and a clean Target Reference on the right. Edit the code, watch the Live Preview update immediately, and click Run & Verify to check all rules.'
+      'Every challenge shows the errorless Target Design on top-left and your live Practice View below it, paired with starter code on the right. Compare the two views, fix the highlighted mistakes in the editor, and click Run & Verify to pass every rule.'
+  },
+  {
+    question: 'How do editor mistake highlights and AI Assistance help?',
+    answer:
+      'Inside the right-side Code Editor, CodeSpot highlights faulty line numbers and displays clickable Tag, CSS Property, Attribute, and Class pills while keeping the Practice View clean. Open AI Assistance anytime for line-by-line explanations of what mismatches the Target Design.'
   },
   {
     question: 'What is the difference between Home and Challenges?',
@@ -870,8 +875,22 @@ export default function PracticeStudioShowcase({
   const [selectedTrackFilter, setSelectedTrackFilter] = useState('ALL');
   const [selectedTemplateId, setSelectedTemplateId] = useState(FRONTEND_TEMPLATES[0]?.id || 'html-table-basic');
   const [showLivePreviewCard, setShowLivePreviewCard] = useState(false);
-  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const [openFaqIndices, setOpenFaqIndices] = useState(() => [0]);
   const [isDeckHovered, setIsDeckHovered] = useState(false);
+
+  const toggleFaqItem = (idx) => {
+    setOpenFaqIndices((prev) =>
+      prev.includes(idx) ? prev.filter((item) => item !== idx) : [...prev, idx]
+    );
+  };
+
+  const handleScrollToFaq = (e) => {
+    if (e) e.preventDefault();
+    const faqSection = document.getElementById('faq-section');
+    if (faqSection) {
+      faqSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
   const [showStageFixPreview, setShowStageFixPreview] = useState(true);
   const [heroCommandQuery, setHeroCommandQuery] = useState('');
 
@@ -1956,8 +1975,8 @@ export default function PracticeStudioShowcase({
       {/* ================================================================= */}
       {/* 7. FREQUENTLY ASKED QUESTIONS (CRISP WHITE SECTION)                */}
       {/* ================================================================= */}
-      <section id="faq-section" className="py-14 sm:py-20 scroll-mt-20 bg-white text-[#111827]">
-        <div data-aos="fade-up" className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
+      <section id="faq-section" className="relative z-10 py-14 sm:py-20 scroll-mt-20 bg-white text-[#111827]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="text-center space-y-2.5 max-w-xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827]">
               Frequently Asked{' '}
@@ -1970,26 +1989,30 @@ export default function PracticeStudioShowcase({
 
           <div className="space-y-3.5">
             {FAQ_ITEMS.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
+              const isOpen = openFaqIndices.includes(idx);
+              const triggerId = `faq-trigger-${idx}`;
+              const panelId = `faq-panel-${idx}`;
               return (
                 <div
                   key={faq.question}
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 65}
-                  className={`rounded-2xl border transition-colors overflow-hidden ${
+                  className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
                     isOpen
                       ? 'bg-white border-[#3B66FF]/25 shadow-[0_12px_30px_rgba(59,102,255,0.08)]'
-                      : 'bg-[#F7F8FC] border-slate-100 hover:bg-white'
+                      : 'bg-[#F7F8FC] border-slate-100 hover:bg-white hover:border-slate-200/80'
                   }`}
                 >
                   <button
+                    id={triggerId}
                     type="button"
-                    onClick={() => setOpenFaqIndex(prev => (prev === idx ? null : idx))}
-                    className="w-full px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggleFaqItem(idx)}
+                    className="w-full px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66FF]/40 rounded-2xl"
                   >
                     <span className="text-sm sm:text-base font-bold tracking-tight text-[#111827]">{faq.question}</span>
                     <span
-                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                      aria-hidden="true"
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
                         isOpen
                           ? 'bg-[#FF6B4A] text-white'
                           : 'bg-white text-slate-600 border border-slate-200'
@@ -1999,11 +2022,21 @@ export default function PracticeStudioShowcase({
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 text-xs sm:text-sm leading-relaxed animate-soft-fade-up text-slate-600">
-                      {faq.answer}
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                    }`}
+                  >
+                    <div className="overflow-hidden min-h-0">
+                      <div className="px-5 sm:px-6 pb-5 pt-0.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+                        {faq.answer}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
@@ -2072,7 +2105,11 @@ export default function PracticeStudioShowcase({
                     </button>
                   </li>
                   <li>
-                    <a href="#faq-section" className="hover:text-[#FF6B4A] transition-colors">
+                    <a
+                      href="#faq-section"
+                      onClick={handleScrollToFaq}
+                      className="hover:text-[#FF6B4A] transition-colors cursor-pointer"
+                    >
                       FAQ
                     </a>
                   </li>
