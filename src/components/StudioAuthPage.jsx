@@ -191,7 +191,7 @@ export default function StudioAuthPage({ onAuthenticated }) {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g. Lavanya Nethala"
+                        placeholder="e.g. Student User"
                         autoComplete="name"
                         className="w-full h-11 pl-10 pr-4 rounded-xl border text-sm focus:border-[#3B66FF] focus:outline-none bg-white border-slate-200 text-[#111827] placeholder:text-slate-400"
                         required
@@ -215,7 +215,7 @@ export default function StudioAuthPage({ onAuthenticated }) {
                         type="text"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        placeholder="lavanya_dev"
+                        placeholder="student_dev"
                         autoComplete="username"
                         className="w-full h-11 pl-8 pr-4 rounded-xl border text-sm font-mono focus:border-[#3B66FF] focus:outline-none bg-white border-slate-200 text-[#111827] placeholder:text-slate-400"
                       />
