@@ -101,13 +101,20 @@ export const FileStore = {
  * Connect to MongoDB with target database "lavanyanethala73_db_user"
  */
 export async function connectDB() {
-  const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/lavanyanethala73_db_user';
-  
+  const mongoUri = String(process.env.MONGODB_URI || '').trim() || 'mongodb://127.0.0.1:27017/lavanyanethala73_db_user';
+  const isAtlasSrv = mongoUri.startsWith('mongodb+srv://');
+
+  if (/<(?:db_)?password>/i.test(mongoUri)) {
+    isMongoLive = false;
+    console.warn('[MongoDB] Replace <db_password> in .env MONGODB_URI before connecting to MongoDB Atlas.');
+    return;
+  }
+
   try {
     await mongoose.connect(mongoUri, {
-      dbName: 'lavanyanethala73_db_user',
-      serverSelectionTimeoutMS: 2000,
-      connectTimeoutMS: 2000
+      dbName: process.env.MONGODB_DB || 'lavanyanethala73_db_user',
+      serverSelectionTimeoutMS: isAtlasSrv ? 10000 : 2500,
+      connectTimeoutMS: isAtlasSrv ? 10000 : 2500
     });
     isMongoLive = true;
     console.log('[MongoDB] Connected to database: lavanyanethala73_db_user');

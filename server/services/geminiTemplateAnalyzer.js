@@ -170,6 +170,45 @@ function isValidDerivedStarter(errorlessHtml, candidateStarter) {
   return true;
 }
 
+function isColorOrBackgroundRelated(item) {
+  if (!item || typeof item !== 'object') return false;
+  const combined = [
+    item.description,
+    item.hint,
+    item.pattern,
+    item.verifyPattern,
+    item.forbidPattern,
+    ...(Array.isArray(item.allPatterns) ? item.allPatterns : []),
+    item.find,
+    item.replace
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  if (/(?:^|[^a-z-])(?:backg?o?u?n?d(?:-?color)?|colo?r)\s*(?::|\\s\*:)/i.test(combined)) {
+    return true;
+  }
+  if (/\b(?:background-color|background color|bg color|text color|font color|foreground color|color mismatch|contrast)\b/i.test(combined)) {
+    return true;
+  }
+  if (/\b(?:bg|text)-(?:primary|secondary|success|danger|warning|info|light|dark|white|black|body|muted|transparent)\b/i.test(combined)) {
+    return true;
+  }
+  return false;
+}
+
+function extractColorSignature(html) {
+  const clean = stripCodeComments(String(html || ''));
+  const cssColorMatches =
+    clean.match(/(?:^|[;\s{"'])(?:background-color|background|color)\s*:\s*[^;}"']+/gi) || [];
+  const bsColorMatches =
+    clean.match(/\b(?:bg|text)-(?:primary|secondary|success|danger|warning|info|light|dark|white|black|body|muted|transparent)\b/gi) || [];
+  return [...cssColorMatches, ...bsColorMatches]
+    .map((s) => s.replace(/\s+/g, '').toLowerCase())
+    .sort()
+    .join('|');
+}
+
 /**
  * Applies structured search/replace mistake mutations onto a verbatim copy
  * of errorlessHtml so the starter template matches every card, section, and word
@@ -187,6 +226,7 @@ function applyMistakesToTemplate(cleanTarget, mistakes = []) {
   for (let idx = 0; idx < mistakes.length; idx += 1) {
     const m = mistakes[idx];
     if (!m || typeof m.find !== 'string' || typeof m.replace !== 'string') continue;
+    if (isColorOrBackgroundRelated(m)) continue;
 
     const findTrim = m.find.trim();
     if (!findTrim || findTrim === m.replace.trim()) continue;
@@ -296,7 +336,12 @@ export function ensureStarterHasMistakes(errorlessHtml, candidateStarter = '', a
 
   if (broken === cleanTarget && trimmedCandidate && isValidDerivedStarter(cleanTarget, trimmedCandidate)) {
     const formattedCandidate = formatHtmlCss(trimmedCandidate);
-    if (stripCodeComments(formattedCandidate).replace(/\s+/g, '') !== stripCodeComments(cleanTarget).replace(/\s+/g, '')) {
+    const sameNormalizedCode =
+      stripCodeComments(formattedCandidate).replace(/\s+/g, '') ===
+      stripCodeComments(cleanTarget).replace(/\s+/g, '');
+    const mutatedColors =
+      extractColorSignature(formattedCandidate) !== extractColorSignature(cleanTarget);
+    if (!sameNormalizedCode && !mutatedColors) {
       broken = formattedCandidate;
     }
   }
@@ -601,6 +646,7 @@ export function sanitizeGeneratedRules(rules, errorlessHtml, starterCode = '', m
 
   const tryAcceptRule = (r) => {
     if (!r || !r.description) return;
+    if (isColorOrBackgroundRelated(r)) return;
     if (!r.pattern && (!Array.isArray(r.allPatterns) || r.allPatterns.length === 0)) return;
 
     const entry = {
@@ -798,6 +844,7 @@ CRITICAL REQUIREMENTS:
    - Never reference external image URLs that can 404; use clean inline <svg> illustrations/icons or CSS gradients.
 2. "mistakes" (3 to 4 SURGICAL edits applied to "errorlessHtml" to build the BOTTOM starter code):
    - Instead of regenerating/truncating the entire HTML, provide 3 to 4 EXACT find-and-replace mutations that break the visual layout or HTML semantics cleanly so the bottom starter has ALL the exact same cards/sections/text but looks visibly broken/misaligned/unstyled until repaired!
+   - IMPORTANT: NEVER create mistakes related to background-color, background, or text color (keep all colors and backgrounds in starter identical to errorlessHtml). Only break HTML tag names, attributes, semantic elements, CSS layout/flex/grid/spacing/border-radius/transforms, or Bootstrap grid/layout classes.
    - Each item MUST have:
      * "id": short slug (e.g. "fix-grid-cols")
      * "find": EXACT verbatim substring copied character-for-character from "errorlessHtml" (for example: "display: grid; grid-template-columns: repeat(3, 1fr);" or a semantic tag "<header class=\\"topbar\\">" or CSS declaration "border-radius: 14px;" or "padding: 12px 20px;")
@@ -821,6 +868,7 @@ CRITICAL REQUIREMENTS:
    - Cleanly format all CSS and HTML across multiple lines with 2-space indentation and box-sizing: border-box / max-width: 100% responsiveness.
 2. "mistakes" (3 to 4 SURGICAL find/replace edits applied onto "errorlessHtml" to produce the broken BOTTOM starter):
    - Every card, section, heading, and label stays intact, while 3 to 4 CSS layout/visual properties or semantic HTML tags are broken so the bottom UI looks unstyled/misaligned until repaired.
+   - IMPORTANT: NEVER introduce background-color, background, or text color mistakes (keep all colors and backgrounds identical to errorlessHtml).
    - Each mistake object needs verbatim "find" from "errorlessHtml", broken "replace" (with brief /* FIX N: ... */ or <!-- FIX N: ... --> comment NOT containing the exact solution property name), "description", "hint", "verifyPattern" (and optional "allPatterns" / "forbidPattern") that passes on "errorlessHtml" and fails after "replace".
 3. "hints", "summary", "objective", "detectedSections", "detectedColors".`;
 
@@ -1806,6 +1854,7 @@ CRITICAL REQUIREMENTS FOR EACH DAY:
    - When a day teaches strictly HTML-only topics (before CSS, e.g., HTML basics, h1-h6, p, a links, img, tables, forms, semantic tags): write PURE HTML ONLY with ZERO <style> blocks, ZERO inline style= CSS attributes, and ZERO CSS class selectors. Use clean HTML tags and standard HTML attributes (href, target, alt, width, height, id, border="1", for, type, name).
    - For CSS, Responsive CSS, or Bootstrap topics: write clean, multi-line 2-space indented HTML + top <style> (or Bootstrap 5 CDN <link> when topic covers Bootstrap) demonstrating EVERY listed sub-topic cleanly, using responsive container CSS (max-width: 100%; box-sizing: border-box; inline SVG/data URLs).
 8. "mistakes": 3 SURGICAL find/replace edits applied to "errorlessHtml" to produce the broken BOTTOM starter template:
+   - NEVER generate background-color, background, or text color errors (keep all colors intact; focus only on HTML tags, attributes, layout/flex/grid/spacing/border-radius, or Bootstrap layout classes).
    - Each mistake MUST copy an EXACT verbatim substring ("find") from "errorlessHtml" and provide broken CSS/HTML ("replace", optionally preceded by a brief /* FIX N: ... */ or <!-- FIX N: ... --> comment NOT leaking exact property names), plus "description", "hint", "verifyPattern" (and optional "allPatterns"/"forbidPattern").
 9. "practiceTasks": 3 short actionable bullet tasks, plus 2 "hints".`;
 

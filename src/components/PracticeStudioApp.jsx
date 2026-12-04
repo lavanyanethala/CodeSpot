@@ -4,12 +4,13 @@ import PracticeStudioNavbar from './PracticeStudioNavbar';
 import PracticeStudioShowcase from './PracticeStudioShowcase';
 import PracticeStudioGrid from './PracticeStudioGrid';
 import PracticeStudioWorkspace from './PracticeStudioWorkspace';
+import FrontendGamesArena from './FrontendGamesArena';
 import TemplateUploadModal from './TemplateUploadModal';
 import StudioAuthPage from './StudioAuthPage';
 import { StudioService } from '../services/studioService';
 
 const EMPTY_METRICS = {
-  totalChallenges: 19,
+  totalChallenges: 16,
   solvedCount: 0,
   solvedIds: [],
   streakDays: 0,
@@ -52,6 +53,23 @@ function parseRouteFromLocation(loc) {
     };
   }
 
+  if (pathname === '/games' || pathname.startsWith('/games/')) {
+    const rawSlug = pathname.slice('/games'.length).replace(/^\/+/, '').toLowerCase();
+    const trackId =
+      rawSlug === 'grid' || rawSlug === 'grid-garden' || rawSlug === 'cssgridgarden'
+        ? 'grid'
+        : rawSlug === 'flexbox' || rawSlug === 'flexbox-pond'
+          ? 'flexbox'
+          : null;
+    return {
+      view: 'games',
+      itemId: trackId,
+      category: validCat,
+      lastHomeView: 'overview',
+      modal
+    };
+  }
+
   if (pathname === '/challenges') {
     return {
       view: 'grid',
@@ -77,6 +95,8 @@ function buildUrlForRoute(route, preserveHash = '') {
 
   if (route.view === 'workspace') {
     path = route.itemId ? `/workspace/${encodeURIComponent(route.itemId)}` : '/workspace';
+  } else if (route.view === 'games') {
+    path = route.itemId === 'grid' ? '/games/grid' : '/games';
   } else if (route.view === 'grid') {
     path = '/challenges';
     if (route.category && route.category !== 'ALL') {
@@ -102,7 +122,7 @@ export default function PracticeStudioApp() {
   const [items, setItems] = useState([]);
   const [metrics, setMetrics] = useState(EMPTY_METRICS);
   const [leaderboard, setLeaderboard] = useState(null);
-  const [currentView, setCurrentView] = useState(initialRoute.view); // 'overview' | 'grid' | 'workspace'
+  const [currentView, setCurrentView] = useState(initialRoute.view); // 'overview' | 'grid' | 'workspace' | 'games'
   const [lastHomeView, setLastHomeView] = useState(initialRoute.lastHomeView); // 'overview' | 'grid'
   const [catalogCategory, setCatalogCategory] = useState(initialRoute.category);
   const [catalogInstanceKey, setCatalogInstanceKey] = useState(0);
@@ -112,6 +132,9 @@ export default function PracticeStudioApp() {
 
   const historyDepthRef = useRef(0);
   const routeRef = useRef(initialRoute);
+  const routeStackRef = useRef([initialRoute]);
+  const backActionSeqRef = useRef(0);
+  const backFallbackTimerRef = useRef(0);
 
   const applyRouteState = useCallback((nextRoute, { scrollTop = false } = {}) => {
     const prevView = routeRef.current?.view;
@@ -130,6 +153,11 @@ export default function PracticeStudioApp() {
   }, []);
 
   const navigateToRoute = useCallback((nextRoute, { replace = false, preserveHash = '' } = {}) => {
+    if (typeof window !== 'undefined' && backFallbackTimerRef.current) {
+      window.clearTimeout(backFallbackTimerRef.current);
+      backFallbackTimerRef.current = 0;
+    }
+
     const prev = routeRef.current;
     const isSameRoute =
       prev &&
@@ -137,6 +165,16 @@ export default function PracticeStudioApp() {
       (prev.itemId || null) === (nextRoute.itemId || null) &&
       (prev.category || 'ALL') === (nextRoute.category || 'ALL') &&
       (prev.modal || null) === (nextRoute.modal || null);
+
+    if (replace || isSameRoute) {
+      if (routeStackRef.current.length === 0) {
+        routeStackRef.current = [nextRoute];
+      } else {
+        routeStackRef.current[routeStackRef.current.length - 1] = nextRoute;
+      }
+    } else {
+      routeStackRef.current = [...routeStackRef.current.slice(-49), nextRoute];
+    }
 
     if (typeof window !== 'undefined') {
       const targetUrl = buildUrlForRoute(nextRoute, preserveHash);
@@ -170,6 +208,12 @@ export default function PracticeStudioApp() {
     );
 
     const handlePopState = (event) => {
+      backActionSeqRef.current += 1;
+      if (backFallbackTimerRef.current) {
+        window.clearTimeout(backFallbackTimerRef.current);
+        backFallbackTimerRef.current = 0;
+      }
+
       const stateRoute = event.state?.__codespot
         ? event.state
         : parseRouteFromLocation(window.location);
@@ -185,11 +229,23 @@ export default function PracticeStudioApp() {
         modal: stateRoute.modal || null
       };
 
+      if (routeStackRef.current.length > 1) {
+        routeStackRef.current = routeStackRef.current.slice(0, -1);
+      }
+      if (routeStackRef.current.length === 0) {
+        routeStackRef.current = [resolved];
+      }
+
       applyRouteState(resolved, { scrollTop: !resolved.modal });
     };
 
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      if (backFallbackTimerRef.current) {
+        window.clearTimeout(backFallbackTimerRef.current);
+      }
+    };
   }, [applyRouteState]);
 
   const openBuilderModal = (tab = 'upload') => {
@@ -208,10 +264,6 @@ export default function PracticeStudioApp() {
   };
 
   const closeBuilderModal = () => {
-    if (typeof window !== 'undefined' && window.history.state?.modal && historyDepthRef.current > 0) {
-      window.history.back();
-      return;
-    }
     const current = routeRef.current || {
       view: currentView,
       itemId: activeItemId,
@@ -219,7 +271,19 @@ export default function PracticeStudioApp() {
       lastHomeView,
       modal: null
     };
-    navigateToRoute({ ...current, modal: null }, { replace: true });
+    const closedRoute = { ...current, modal: null };
+
+    if (typeof window !== 'undefined' && window.history.state?.modal && historyDepthRef.current > 0) {
+      const seq = ++backActionSeqRef.current;
+      window.history.back();
+      backFallbackTimerRef.current = window.setTimeout(() => {
+        if (backActionSeqRef.current === seq) {
+          navigateToRoute(closedRoute, { replace: true });
+        }
+      }, 90);
+      return;
+    }
+    navigateToRoute(closedRoute, { replace: true });
   };
 
   // Fetch full studio data, metrics & Top Performers (authenticated session)
@@ -361,23 +425,43 @@ export default function PracticeStudioApp() {
     }
   };
 
-  // Return cleanly to previous view (uses in-app history depth so it never exits CodeSpot)
+  // Return cleanly to previous view (never leaves user stuck if browser history was absorbed or absent)
   const handleBackFromWorkspace = () => {
-    if (typeof window !== 'undefined' && historyDepthRef.current > 0) {
+    const fallbackView = (currentView === 'workspace' || currentView === 'games') && lastHomeView === 'grid'
+      ? 'grid'
+      : 'overview';
+    const fallbackRoute = {
+      view: fallbackView,
+      itemId: null,
+      category: fallbackView === 'grid' ? catalogCategory : 'ALL',
+      lastHomeView: fallbackView,
+      modal: null
+    };
+
+    const targetPrevRoute =
+      routeStackRef.current.length > 1
+        ? routeStackRef.current[routeStackRef.current.length - 2]
+        : fallbackRoute;
+
+    if (typeof window !== 'undefined' && window.history.state?.__codespot && historyDepthRef.current > 0) {
+      const seq = ++backActionSeqRef.current;
       window.history.back();
+      backFallbackTimerRef.current = window.setTimeout(() => {
+        if (backActionSeqRef.current === seq) {
+          if (routeStackRef.current.length > 1) {
+            routeStackRef.current = routeStackRef.current.slice(0, -1);
+          }
+          navigateToRoute(targetPrevRoute, { replace: true });
+          fetchStudioData();
+        }
+      }, 90);
       return;
     }
-    const fallbackView = currentView === 'workspace' && lastHomeView === 'grid' ? 'grid' : 'overview';
-    navigateToRoute(
-      {
-        view: fallbackView,
-        itemId: null,
-        category: fallbackView === 'grid' ? catalogCategory : 'ALL',
-        lastHomeView: fallbackView,
-        modal: null
-      },
-      { replace: true }
-    );
+
+    if (routeStackRef.current.length > 1) {
+      routeStackRef.current = routeStackRef.current.slice(0, -1);
+    }
+    navigateToRoute(targetPrevRoute, { replace: true });
     fetchStudioData();
   };
 
@@ -409,6 +493,32 @@ export default function PracticeStudioApp() {
     );
   };
 
+  const handleGoGames = (trackId = null) => {
+    const prevHome =
+      currentView === 'overview' || currentView === 'grid' ? currentView : lastHomeView;
+    navigateToRoute({
+      view: 'games',
+      itemId: trackId || null,
+      category: catalogCategory,
+      lastHomeView: prevHome || 'overview',
+      modal: null
+    });
+  };
+
+  const handleGameTrackChange = (nextTrackId) => {
+    if (currentView !== 'games') return;
+    navigateToRoute(
+      {
+        view: 'games',
+        itemId: nextTrackId === 'grid' ? 'grid' : null,
+        category: catalogCategory,
+        lastHomeView,
+        modal: null
+      },
+      { replace: true }
+    );
+  };
+
   // Require user login with their own credentials before entering studio/workspace
   if (!currentUser) {
     return (
@@ -420,7 +530,7 @@ export default function PracticeStudioApp() {
 
   return (
     <div className={`w-full flex flex-col bg-white text-[#111827] relative ${
-      currentView === 'workspace'
+      currentView === 'workspace' || currentView === 'games'
         ? 'min-h-screen lg:h-screen lg:overflow-hidden overflow-x-clip'
         : 'min-h-screen overflow-x-clip'
     }`}>
@@ -433,6 +543,7 @@ export default function PracticeStudioApp() {
         onLogout={handleLogout}
         onGoOverview={handleGoOverview}
         onGoCatalog={() => handleGoCatalog('ALL')}
+        onGoGames={() => handleGoGames()}
         onOpenStudio={handleResumePractice}
         onBackFromWorkspace={handleBackFromWorkspace}
         onOpenUploadModal={() => openBuilderModal('upload')}
@@ -462,9 +573,15 @@ export default function PracticeStudioApp() {
           onOpenPlanner={() => openBuilderModal('planner')}
           onResumePractice={handleResumePractice}
         />
+      ) : currentView === 'games' ? (
+        <FrontendGamesArena
+          initialTrackId={activeItemId === 'grid' ? 'grid' : 'flexbox'}
+          onTrackChange={handleGameTrackChange}
+        />
       ) : (
         <PracticeStudioWorkspace
           itemId={activeItemId}
+          metrics={metrics}
           onTemplateChange={handleWorkspaceTemplateChange}
           onProgressUpdate={fetchStudioData}
         />

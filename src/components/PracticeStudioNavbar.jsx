@@ -3,11 +3,11 @@ import {
   ArrowLeft,
   ChevronRight,
   Code2,
+  Gamepad2,
   Home,
   LayoutGrid,
   LogOut,
   Search,
-  Sparkles,
   Upload
 } from 'lucide-react';
 import CodeSpotLogo from './CodeSpotLogo';
@@ -20,6 +20,7 @@ export default function PracticeStudioNavbar({
   onLogout,
   onGoOverview,
   onGoCatalog,
+  onGoGames,
   onOpenStudio,
   onBackFromWorkspace,
   onOpenUploadModal,
@@ -29,9 +30,9 @@ export default function PracticeStudioNavbar({
 
   const solvedCount = metrics.solvedCount || 0;
   const totalChallenges = metrics.totalChallenges || 19;
-  const isWorkspace = currentView === 'workspace';
+  const isWorkspace = currentView === 'workspace' || currentView === 'games';
   const showBackButton = currentView !== 'overview' && typeof onBackFromWorkspace === 'function';
-  const backLabel = isWorkspace
+  const backLabel = currentView === 'workspace' || currentView === 'games'
     ? lastHomeView === 'grid'
       ? 'Challenges'
       : 'Home'
@@ -77,10 +78,18 @@ export default function PracticeStudioNavbar({
       onClick: onGoCatalog
     },
     {
+      id: 'games',
+      label: 'CSS Games',
+      hint: 'Play Flexbox Pond & Grid Garden',
+      icon: Gamepad2,
+      active: currentView === 'games',
+      onClick: onGoGames
+    },
+    {
       id: 'builder',
       label: 'Builder',
-      hint: 'Custom upload & Day-Wise AI plan',
-      icon: Sparkles,
+      hint: 'Custom upload & day-wise study plan',
+      icon: Upload,
       active: false,
       onClick: onOpenUploadModal
     },
@@ -179,7 +188,7 @@ export default function PracticeStudioNavbar({
               </span>
 
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono tabular-nums border bg-[#F6F8FE] border-[#DCE4FF] text-[#1E293B]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#3B66FF] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#3B66FF]" />
                 <span>
                   <strong className="font-bold text-[#3B66FF]">{solvedCount}</strong>/{totalChallenges} Solved
                 </span>

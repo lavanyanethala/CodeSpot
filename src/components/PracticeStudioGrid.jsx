@@ -599,6 +599,7 @@ export default function PracticeStudioGrid({
                   ) : (
                     <div className="w-full h-full overflow-hidden pointer-events-none select-none">
                       <iframe
+                        key={`${itemId}-${previewHtml?.length || 0}`}
                         title={`${item.title} preview`}
                         srcDoc={buildPreviewSrcDoc(previewHtml, item)}
                         className="w-[166.67%] h-[166.67%] origin-top-left scale-[0.6] border-0 pointer-events-none"

@@ -9,7 +9,6 @@ import {
   Minimize2,
   X,
   ArrowRight,
-  Sparkles,
   Layers,
   Clock,
   CheckCircle2,
@@ -27,15 +26,6 @@ export default function TopicVideoModal({
   onSelectTopic
 }) {
   const [currentTopic, setCurrentTopic] = useState(() => propTopic || SYLLABUS_TOPICS[0]);
-
-  useEffect(() => {
-    if (propTopic) {
-      setCurrentTopic(propTopic);
-    }
-  }, [propTopic]);
-
-  if (!isOpen || !currentTopic) return null;
-
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0); // 0 to 100
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
@@ -43,6 +33,12 @@ export default function TopicVideoModal({
   const [activeChapter, setActiveChapter] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const playerRef = useRef(null);
+
+  useEffect(() => {
+    if (propTopic) {
+      setCurrentTopic(propTopic);
+    }
+  }, [propTopic]);
 
   const chapters = [
     { id: 0, title: "1. Core Mental Model", start: 0, end: 25 },
@@ -53,7 +49,7 @@ export default function TopicVideoModal({
 
   // Auto-progress timeline when playing
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!isOpen || !currentTopic || !isPlaying) return;
     const interval = setInterval(() => {
       setProgress(prev => {
         if (prev >= 100) {
@@ -64,13 +60,15 @@ export default function TopicVideoModal({
       });
     }, 100);
     return () => clearInterval(interval);
-  }, [isPlaying, playbackSpeed]);
+  }, [isOpen, currentTopic, isPlaying, playbackSpeed]);
 
   // Sync active chapter based on progress
   useEffect(() => {
     const chap = chapters.find(c => progress >= c.start && progress < c.end) || chapters[chapters.length - 1];
     setActiveChapter(chap.id);
   }, [progress]);
+
+  if (!isOpen || !currentTopic) return null;
 
   // Handle timeline scrubber click
   const handleScrub = (e) => {
@@ -304,7 +302,7 @@ export default function TopicVideoModal({
             <span className="text-[10px] font-mono text-sky-400 font-bold">container {`{ position: relative; }`}</span>
             {/* Absolute badge */}
             <div
-              className="absolute -top-3 -right-3 px-3 py-1 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold font-mono text-[11px] shadow-lg animate-bounce"
+              className="absolute -top-3 -right-3 px-3 py-1 rounded-full bg-[#FF6B4A] text-white font-bold font-mono text-[11px] shadow-lg"
             >
               position: absolute;
             </div>
@@ -368,10 +366,9 @@ export default function TopicVideoModal({
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                  {currentTopic.category} • HD Video Lesson
+                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#3B66FF]/20 text-[#93C5FD] border border-[#3B66FF]/35">
+                  {currentTopic.category} · Guided Walkthrough
                 </span>
-                <span className="text-[11px] text-slate-400 font-mono">1080p 60fps</span>
               </div>
               <div className="flex items-center gap-2">
                 <select
@@ -403,7 +400,7 @@ export default function TopicVideoModal({
                 onClose();
                 if (onStartPractice) onStartPractice(currentTopic.id);
               }}
-              className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-indigo-500/20 cursor-pointer"
+              className="btn-accent px-3.5 py-1.5 text-xs font-bold cursor-pointer"
             >
               <span>Start Challenge</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -424,7 +421,7 @@ export default function TopicVideoModal({
 
           {/* Active Chapter Watermark Overlay */}
           <div className="absolute top-4 left-6 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-xs font-mono text-slate-300">
-            <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#3B66FF]" />
             <span>Chapter: {chapters[activeChapter].title}</span>
           </div>
 

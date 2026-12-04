@@ -19,6 +19,48 @@ if (!fs.existsSync(DATA_DIR)) {
 
 export let isMongoLive = false;
 
+const mongoStatus = {
+  connected: false,
+  reason: 'not_initialized',
+  message: 'MongoDB has not initialized yet.',
+  isAtlas: false,
+  dbName: ''
+};
+
+/** Returns sanitized MongoDB connection diagnostics without exposing URI secrets. */
+export function getMongoStatus() {
+  return { ...mongoStatus };
+}
+
+function setMongoStatus(next) {
+  Object.assign(mongoStatus, next);
+}
+
+function classifyMongoError(err, isAtlasSrv) {
+  const raw = String(err?.message || 'Connection error')
+    .replace(/mongodb(?:\+srv)?:\/\/\S+/gi, '[redacted-uri]')
+    .trim();
+
+  if (/auth(?:entication)? failed|bad auth|scram/i.test(raw)) {
+    return {
+      reason: 'auth_failed',
+      message: 'MongoDB Atlas authentication failed. Check the database password and URL-encode special characters like @, #, or :.'
+    };
+  }
+  if (/whitelist|network|econnrefused|etimedout|enotfound|querysrv|server selection timed out/i.test(raw)) {
+    return {
+      reason: isAtlasSrv ? 'network_blocked' : 'connection_failed',
+      message: isAtlasSrv
+        ? 'Could not reach MongoDB Atlas (check Network Access allows 0.0.0.0/0 and verify the cluster host).'
+        : `MongoDB server not reachable (${raw}).`
+    };
+  }
+  return {
+    reason: 'connection_failed',
+    message: raw
+  };
+}
+
 // Initialize or read local persistent JSON file
 function readDbFile() {
   try {
@@ -170,27 +212,93 @@ export const FileStore = {
   }
 };
 
+function resolveMongoDbName(uri) {
+  try {
+    const cleaned = String(uri || '').split('?')[0].replace(/\/+$/, '');
+    const afterHost = cleaned.replace(/^mongodb(?:\+srv)?:\/\/[^/]+/i, '');
+    const dbSegment = afterHost.replace(/^\/+/, '').trim();
+    if (dbSegment) return dbSegment;
+  } catch {
+    // fallback to default database name below
+  }
+  return process.env.MONGODB_DB || 'lavanyanethala73_db_user';
+}
+
 export async function connectDB() {
   const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
   const configuredUri = String(process.env.MONGODB_URI || '').trim();
   const mongoUri = configuredUri || 'mongodb://127.0.0.1:27017/codespot_studio';
+  const isAtlasSrv = mongoUri.startsWith('mongodb+srv://');
+  const dbName = resolveMongoDbName(mongoUri);
+
+  if (mongoose.connection.readyState === 1) {
+    isMongoLive = true;
+    setMongoStatus({
+      connected: true,
+      reason: 'connected',
+      message: `Connected to ${isAtlasSrv ? 'MongoDB Atlas' : 'MongoDB'} (${dbName}).`,
+      isAtlas: isAtlasSrv,
+      dbName
+    });
+    return;
+  }
+
+  if (configuredUri && /<(?:db_)?password>/i.test(configuredUri)) {
+    isMongoLive = false;
+    setMongoStatus({
+      connected: false,
+      reason: 'placeholder_password',
+      message: 'MONGODB_URI still contains the <db_password> placeholder. Replace it with your real MongoDB Atlas password.',
+      isAtlas: isAtlasSrv,
+      dbName
+    });
+    console.warn('[MongoDB] Atlas URI detected with placeholder <db_password>. Replace <db_password> in .env MONGODB_URI with your MongoDB Atlas database user password.');
+    console.log(`[MongoDB] Operating with disk-persisted database at ${DB_FILE} until Atlas credentials are completed.`);
+    return;
+  }
 
   if (isServerless && !configuredUri) {
     isMongoLive = false;
+    setMongoStatus({
+      connected: false,
+      reason: 'missing_uri',
+      message: 'MONGODB_URI is not set in Vercel Environment Variables yet.',
+      isAtlas: false,
+      dbName: ''
+    });
     console.log(`[MongoDB] Serverless runtime without MONGODB_URI — using ephemeral fallback at ${DB_FILE}`);
     return;
   }
 
+  const timeoutMs = isAtlasSrv ? 10000 : configuredUri ? 6000 : 2500;
+
   try {
-    // Attempt Mongoose connection (allow extra time for cloud Atlas TLS handshakes)
+    // Attempt Mongoose connection (allow extra time for cloud Atlas SRV & TLS handshakes)
     await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: configuredUri ? 5000 : 2500,
-      connectTimeoutMS: configuredUri ? 5000 : 2500
+      dbName,
+      serverSelectionTimeoutMS: timeoutMs,
+      connectTimeoutMS: timeoutMs,
+      maxPoolSize: isServerless ? 5 : 10
     });
     isMongoLive = true;
-    console.log('[MongoDB] Connected successfully to Mongoose');
+    setMongoStatus({
+      connected: true,
+      reason: 'connected',
+      message: `Connected to ${isAtlasSrv ? 'MongoDB Atlas' : 'MongoDB'} (${dbName}).`,
+      isAtlas: isAtlasSrv,
+      dbName
+    });
+    console.log(`[MongoDB] Connected successfully to Mongoose (${isAtlasSrv ? 'MongoDB Atlas' : 'MongoDB'} · db: ${dbName})`);
   } catch (err) {
     isMongoLive = false;
+    const classified = classifyMongoError(err, isAtlasSrv);
+    setMongoStatus({
+      connected: false,
+      reason: classified.reason,
+      message: classified.message,
+      isAtlas: isAtlasSrv,
+      dbName
+    });
     console.log(`[MongoDB] External MongoDB server not detected (${err.message}).`);
     console.log(`[MongoDB] Operating with disk-persisted database at ${DB_FILE}`);
   }

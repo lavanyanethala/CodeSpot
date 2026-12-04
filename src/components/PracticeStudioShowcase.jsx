@@ -15,7 +15,6 @@ import {
   Play,
   Plus,
   Smartphone,
-  Sparkles,
   Tablet,
   Upload
 } from 'lucide-react';
@@ -170,12 +169,12 @@ const FAQ_ITEMS = [
   {
     question: 'How do challenges work in the CodeSpot Workspace?',
     answer:
-      'Every challenge shows the errorless Target Design on top-left and your live Practice View below it, paired with starter code on the right. Compare the two views, fix the highlighted mistakes in the editor, and click Run & Verify to pass every rule.'
+      'Every challenge shows the Target Design on top-left and your Live Preview below it, paired with starter code on the right. Compare both views, fix the highlighted mistakes in the editor, and click Check Code to pass every check.'
   },
   {
-    question: 'How do editor mistake highlights and AI Assistance help?',
+    question: 'How do editor mistake highlights and Hints work?',
     answer:
-      'Inside the right-side Code Editor, CodeSpot highlights faulty line numbers and displays clickable Tag, CSS Property, Attribute, and Class pills while keeping the Practice View clean. Open AI Assistance anytime for line-by-line explanations of what mismatches the Target Design.'
+      'Inside the Code Editor, CodeSpot highlights faulty line numbers and shows clickable Tag, CSS Property, Attribute, and Class details while keeping the Live Preview clean. Open Code Hints anytime for line-by-line guidance on what mismatches the Target Design.'
   },
   {
     question: 'What is the difference between Home and Challenges?',
@@ -185,7 +184,7 @@ const FAQ_ITEMS = [
   {
     question: 'How does the Custom Template Builder handle uploaded screenshots or code?',
     answer:
-      'Open the upload modal from any Upload button, attach a UI screenshot or HTML/CSS file, and CodeSpot generates target reference markup, broken starter practice code, and rule checks inside the Custom track.'
+      'Open the upload modal from any Upload button, attach a UI screenshot or HTML/CSS file, and CodeSpot creates a target reference preview, broken starter practice code, and layout checks inside the Custom track.'
   },
   {
     question: 'Are my drafts and completion progress saved automatically?',
@@ -412,14 +411,14 @@ const CURRICULUM_DECK_ITEMS = [
   },
   {
     id: 'custom-builder',
-    titleTop: 'CUSTOM AI',
+    titleTop: 'CUSTOM',
     titleBottom: 'TEMPLATE UPLOAD',
-    badge: 'Gemini Builder',
+    badge: 'Custom Track',
     track: 'CUSTOM',
     icon: 'custom',
     arrowBg: '#C7D2FE',
     img: waveCoralImg,
-    description: 'Upload any UI screenshot or HTML prompt to generate a broken starter vs exact goal workspace challenge.'
+    description: 'Upload a UI screenshot or HTML snippet to practice fixing a custom broken starter vs target preview.'
   }
 ];
 
@@ -427,7 +426,7 @@ function DeckCategoryIcon({ icon }) {
   if (icon === 'html') return <Code2 className="w-4 h-4 text-white/80" />;
   if (icon === 'css') return <Layers className="w-4 h-4 text-white/80" />;
   if (icon === 'bs') return <LayoutGrid className="w-4 h-4 text-white/80" />;
-  return <Sparkles className="w-4 h-4 text-white/80" />;
+  return <Upload className="w-4 h-4 text-white/80" />;
 }
 
 function CurriculumCardStack({ items, onSelect }) {
@@ -1097,57 +1096,6 @@ export default function PracticeStudioShowcase({
           onMouseLeave={handleDeckMouseLeave}
           className="cursor-deck-stage relative max-w-5xl mx-auto h-[370px] sm:h-[430px] flex items-center justify-center select-none"
         >
-          {/* Floating Hidden Micro Stickers (Pop outward cleanly on hover/cursor move) */}
-          {/* 1. Top-Left Dark Hexagon */}
-          <div
-            aria-hidden="true"
-            style={{ '--px': '-290px', '--py': '-138px', '--pr': '-18deg' }}
-            className="cursor-pop-badge pointer-events-none absolute left-1/2 top-1/2 -ml-5 -mt-5 w-10 h-10 flex items-center justify-center z-10"
-          >
-            <svg viewBox="0 0 40 40" className="w-9 h-9 drop-shadow-md">
-              <polygon
-                points="20,2 36,11 36,29 20,38 4,29 4,11"
-                fill="#0F172A"
-              />
-            </svg>
-          </div>
-
-          {/* 2. Top-Right Blue Smiley/UI Badge */}
-          <div
-            aria-hidden="true"
-            style={{ '--px': '295px', '--py': '-128px', '--pr': '14deg' }}
-            className="cursor-pop-badge pointer-events-none absolute left-1/2 top-1/2 -ml-5 -mt-5 w-10 h-10 rounded-full bg-[#38BDF8] shadow-[0_10px_22px_rgba(56,189,248,0.35)] flex items-center justify-center z-10"
-          >
-            <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="#0F172A" strokeWidth="2.2" strokeLinecap="round">
-              <circle cx="9" cy="10" r="1" fill="#0F172A" />
-              <circle cx="15" cy="10" r="1" fill="#0F172A" />
-              <path d="M8.5 14.5c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2" />
-            </svg>
-          </div>
-
-          {/* 3. Bottom-Left Violet Blossom */}
-          <div
-            aria-hidden="true"
-            style={{ '--px': '-265px', '--py': '148px', '--pr': '-15deg' }}
-            className="cursor-pop-badge pointer-events-none absolute left-1/2 top-1/2 -ml-5 -mt-5 w-10 h-10 flex items-center justify-center z-10"
-          >
-            <svg viewBox="0 0 36 36" className="w-9 h-9 drop-shadow-md">
-              <circle cx="18" cy="10" r="6.5" fill="#EC4899" />
-              <circle cx="11" cy="22" r="6.5" fill="#A855F7" />
-              <circle cx="25" cy="22" r="6.5" fill="#C084FC" />
-              <circle cx="18" cy="18" r="3" fill="#FFF" />
-            </svg>
-          </div>
-
-          {/* 4. Bottom-Right Coral Code Badge */}
-          <div
-            aria-hidden="true"
-            style={{ '--px': '285px', '--py': '142px', '--pr': '20deg' }}
-            className="cursor-pop-badge pointer-events-none absolute left-1/2 top-1/2 -ml-4 -mt-4 w-9 h-9 rounded-xl bg-[#FF6B4A] shadow-[0_10px_22px_rgba(255,107,74,0.35)] flex items-center justify-center text-white z-10"
-          >
-            <Code2 className="w-4 h-4" />
-          </div>
-
           {/* 1) LEFT HIDDEN VIEW: SMARTPHONE HARDWARE MOCKUP (375px Mobile Screen) */}
           <button
             type="button"
@@ -1401,18 +1349,8 @@ export default function PracticeStudioShowcase({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Coral Transform Stage: Live Code-to-Layout Interactive Demo */}
           <div data-aos="fade-right" className="lg:col-span-6 px-3 sm:px-6 flex justify-center">
-            <div className="relative w-full max-w-[475px] lg:pl-16 perspective-showcase py-3">
-              {/* Left Floating Vertical Tool Dock */}
-              <div className="hidden lg:flex flex-col items-center gap-3 p-2.5 rounded-2xl shadow-lg border bg-white border-slate-100 text-slate-500 absolute top-10 left-0 z-20 animate-float-reverse">
-                <span className="w-7 h-7 rounded-xl bg-[#EEF2FF] text-[#3B66FF] flex items-center justify-center">
-                  <Code2 className="w-3.5 h-3.5" />
-                </span>
-                <LayoutGrid className="w-3.5 h-3.5" />
-                <Eye className="w-3.5 h-3.5" />
-                <Monitor className="w-3.5 h-3.5 text-[#FF6B4A]" />
-              </div>
-
-              <div className="tilted-window-3d relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#FF7552] via-[#FF5E3A] to-[#EA4C2A] p-5 sm:p-6 shadow-[0_28px_64px_rgba(255,94,58,0.28)] border border-white/25">
+            <div className="relative w-full max-w-[475px] py-3">
+              <div className="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#FF7552] via-[#FF5E3A] to-[#EA4C2A] p-5 sm:p-6 shadow-[0_24px_54px_rgba(255,94,58,0.22)] border border-white/25">
                 {/* Interactive Mode Toggle inside Coral Stage */}
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <div className="flex items-center gap-1.5 text-white">
@@ -1433,10 +1371,6 @@ export default function PracticeStudioShowcase({
 
                 {/* Top Code Snippet Window */}
                 <div className="relative rounded-2xl bg-[#0F1624] border border-white/15 p-3.5 font-mono text-[11px] leading-relaxed text-slate-200 overflow-hidden mb-4 shadow-lg">
-                  <div
-                    aria-hidden="true"
-                    className="animate-code-scan pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-transparent via-[#3B66FF]/20 to-transparent"
-                  />
                   <div className="text-slate-400">.studio-nav {'{'}</div>
                   <div className={`pl-3 transition-colors duration-300 ${showStageFixPreview ? 'text-emerald-300' : 'text-rose-300'}`}>
                     display: {showStageFixPreview ? 'flex' : 'block'};
@@ -1453,7 +1387,7 @@ export default function PracticeStudioShowcase({
                 {/* Bottom Animated Live Preview Transformation Box */}
                 <div className="rounded-2xl bg-white p-3.5 shadow-inner border border-white/50">
                   <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2.5">
-                    <span>LIVE RENDER</span>
+                    <span>LIVE PREVIEW</span>
                     <span className={showStageFixPreview ? 'text-emerald-600 font-semibold' : 'text-rose-500 font-semibold'}>
                       {showStageFixPreview ? 'ALIGNED FLEX ROW' : 'UNALIGNED STACK'}
                     </span>
@@ -1485,54 +1419,30 @@ export default function PracticeStudioShowcase({
                 </div>
               </div>
 
-              {/* Clean Floating Status & CSS Hint Pills Beneath the Tilted Card */}
-              <div className="mt-7 relative z-20 flex flex-wrap items-center justify-between gap-3">
-                {/* Equalizer Rule Status */}
-                <div className="rounded-2xl px-3.5 py-2 shadow-lg border bg-white border-slate-100 text-slate-900 flex items-center gap-2.5">
+              {/* Clean Rule Status Strip Beneath Demo Card */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="rounded-2xl px-3.5 py-2 shadow-sm border bg-white border-slate-200/80 text-slate-900 flex items-center gap-2">
                   <span
                     className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
                       showStageFixPreview
-                        ? 'bg-emerald-500/15 text-emerald-500'
+                        ? 'bg-emerald-500/15 text-emerald-600'
                         : 'bg-[#FFF1EE] text-[#FF6B4A]'
                     }`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                   </span>
-                  <div className="flex items-end gap-1 h-4">
-                    {[0, 120, 240, 80, 200, 140].map((delay, idx) => (
-                      <span
-                        key={idx}
-                        style={{ animationDelay: `${delay}ms` }}
-                        className={`w-1 rounded-full animate-eq-bar ${
-                          showStageFixPreview
-                            ? idx < 5
-                              ? 'h-4 bg-emerald-500'
-                              : 'h-2.5 bg-slate-300'
-                            : idx < 2
-                              ? 'h-3 bg-[#FF6B4A]'
-                              : 'h-2 bg-slate-300'
-                        }`}
-                      />
-                    ))}
-                  </div>
                   <span
                     className={`text-[11px] font-mono font-semibold ${
                       showStageFixPreview ? 'text-emerald-600' : 'text-[#FF6B4A]'
                     }`}
                   >
-                    {showStageFixPreview ? '3 / 3 Passed' : '1 / 3 Pending'}
+                    {showStageFixPreview ? '3 / 3 Checks Passed' : '1 / 3 Checks Passed'}
                   </span>
                 </div>
 
-                {/* Live Rule Hint Chip */}
-                <div className="rounded-2xl px-3.5 py-2 shadow-lg border bg-white border-slate-100 text-slate-900 flex items-center gap-2.5 animate-float-slow">
-                  <span className="w-7 h-7 rounded-xl bg-[#FFF1EE] text-[#FF6B4A] flex items-center justify-center shrink-0">
-                    <Code2 className="w-3.5 h-3.5" />
-                  </span>
-                  <div className="text-left">
-                    <div className="text-[11px] font-bold">CSS Hint</div>
-                    <div className="text-[10px] font-mono text-slate-400">display: flex;</div>
-                  </div>
+                <div className="rounded-2xl px-3.5 py-2 shadow-sm border bg-white border-slate-200/80 text-slate-900 flex items-center gap-2">
+                  <Code2 className="w-3.5 h-3.5 text-[#3B66FF] shrink-0" />
+                  <span className="text-[11px] font-mono text-slate-600">display: flex;</span>
                 </div>
               </div>
             </div>
@@ -1644,17 +1554,11 @@ export default function PracticeStudioShowcase({
           />
         </svg>
 
-        {/* Floating Accent Dots */}
-        <span className="hidden sm:block absolute top-16 left-[18%] w-3.5 h-3.5 rounded-full bg-[#3B66FF] animate-float-slow pointer-events-none" />
-        <span className="hidden sm:block absolute top-24 right-[18%] w-3.5 h-3.5 rounded-full bg-[#FF6B4A] animate-float-reverse pointer-events-none" />
-        <span className="hidden sm:block absolute bottom-12 left-[31%] w-2.5 h-2.5 rounded-full bg-[#1E1B4B] animate-float-reverse pointer-events-none" />
-        <span className="hidden sm:block absolute bottom-14 right-[32%] w-2.5 h-2.5 rounded-full bg-[#38BDF8] animate-float-slow pointer-events-none" />
-
         <div data-aos="fade-up" className="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-12 relative z-10">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight max-w-xl mx-auto text-[#111827]">
             Practice core frontend{' '}
-            <span className="font-cursive font-bold text-[1.16em] text-[#FF6B4A]">craft</span> <br />
-            from HTML to React JS
+            <span className="font-cursive font-bold text-[1.16em] text-[#FF6B4A]">skills</span> <br />
+            across HTML, CSS &amp; Bootstrap
           </h2>
 
           <div className="flex flex-wrap justify-center gap-4 sm:gap-5 lg:grid lg:grid-cols-5 items-center pt-2 pb-10">
@@ -1711,14 +1615,6 @@ export default function PracticeStudioShowcase({
             WebkitMaskImage:
               'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)'
           }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[12%] left-[12%] w-[360px] h-[280px] rounded-full bg-[#3B66FF]/5 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-[12%] right-[12%] w-[360px] h-[280px] rounded-full bg-[#FF6B4A]/5 blur-3xl"
         />
 
         <div data-aos="fade-up" className="relative z-10 max-w-[1400px] mx-auto px-2 sm:px-6 space-y-6">
@@ -1887,6 +1783,7 @@ export default function PracticeStudioShowcase({
                   <div className="w-full h-full bg-white p-2.5 flex flex-col">
                     <div className="flex-1 rounded-2xl overflow-hidden border border-slate-100">
                       <iframe
+                        key={`${activeShowcaseTemplate?.id || 'showcase'}-${showLivePreviewCard}`}
                         title={activeShowcaseTemplate?.title || 'Template Target Preview'}
                         srcDoc={buildMiniSrcDoc(
                           activeShowcaseTemplate?.errorlessHtml || '',

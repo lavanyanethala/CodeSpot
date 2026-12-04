@@ -8,6 +8,8 @@ import { analyzeCodeMistakes, buildLocalLineAssistance } from '../utils/codeMist
 
 const STORAGE_CUSTOM_ITEMS = 'codespot_custom_items_v2';
 const STORAGE_PROGRESS_PREFIX = 'codespot_user_progress_v2';
+const STORAGE_TEMPLATE_PACK_VERSION = 'codespot_template_pack_version';
+const CURRENT_TEMPLATE_PACK_VERSION = 'v6-mobile-offcanvas';
 const STORAGE_DAY_WISE_PLAN = 'codespot_day_wise_plan_v1';
 const STORAGE_AUTH_SESSION = 'codespot_auth_session_v1';
 
@@ -77,8 +79,27 @@ function loadLocalProgress() {
   try {
     const raw = localStorage.getItem(getProgressStorageKey());
     if (raw) {
-      return { ...DEFAULT_USER_PROGRESS, ...JSON.parse(raw) };
+      const parsed = { ...DEFAULT_USER_PROGRESS, ...JSON.parse(raw) };
+      if (localStorage.getItem(STORAGE_TEMPLATE_PACK_VERSION) !== CURRENT_TEMPLATE_PACK_VERSION) {
+        const solvedSet = new Set(parsed.solvedChallengeIds || []);
+        const builtInIds = new Set(FRONTEND_TEMPLATES.map((t) => t.id));
+        const nextDrafts = { ...(parsed.savedDrafts || {}) };
+        let changed = false;
+        for (const id of Object.keys(nextDrafts)) {
+          if (builtInIds.has(id) && !solvedSet.has(id)) {
+            delete nextDrafts[id];
+            changed = true;
+          }
+        }
+        parsed.savedDrafts = nextDrafts;
+        if (changed) {
+          localStorage.setItem(getProgressStorageKey(), JSON.stringify(parsed));
+        }
+        localStorage.setItem(STORAGE_TEMPLATE_PACK_VERSION, CURRENT_TEMPLATE_PACK_VERSION);
+      }
+      return parsed;
     }
+    localStorage.setItem(STORAGE_TEMPLATE_PACK_VERSION, CURRENT_TEMPLATE_PACK_VERSION);
   } catch (err) {
     console.warn('Failed to parse progress from storage:', err);
   }

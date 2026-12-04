@@ -7,7 +7,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
 import dotenv from 'dotenv';
-import { connectDB, isMongoLive, FileStore } from './db.js';
+import { connectDB, isMongoLive, getMongoStatus, FileStore } from './db.js';
 import { setTopicMongoLive } from './config/db.js';
 import StudioItem from './models/StudioItem.js';
 import User from './models/User.js';
@@ -64,8 +64,37 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 const isServerlessRuntime = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 let initPromise = null;
+let lastInitAttemptAt = 0;
+const MONGO_RETRY_COOLDOWN_MS = 20000;
+
+function buildMongoDiagnosticNotice(status, isServerless) {
+  switch (status?.reason) {
+    case 'placeholder_password':
+      return isServerless
+        ? 'MONGODB_URI in Vercel still contains the <db_password> placeholder. Replace <db_password> with your real MongoDB Atlas password in Vercel Environment Variables and redeploy.'
+        : 'MONGODB_URI in .env still contains the <db_password> placeholder. Replace it with your real MongoDB Atlas password to store data in Atlas.';
+    case 'auth_failed':
+      return 'MongoDB Atlas authentication failed. Verify your database password in MONGODB_URI (URL-encode special characters like @, #, or :) and redeploy.';
+    case 'network_blocked':
+      return 'Could not reach MongoDB Atlas from this server. In MongoDB Atlas -> Security -> Network Access, allow 0.0.0.0/0 (Allow Access from Anywhere) so Vercel can connect.';
+    case 'connection_failed':
+      return `MongoDB connection failed (${status.message || 'verify MONGODB_URI'}).`;
+    case 'missing_uri':
+    default:
+      return 'MONGODB_URI is not set in Vercel yet, so registered accounts reset when serverless instances recycle. Add a MongoDB Atlas URI in Vercel Settings and redeploy for permanent login persistence.';
+  }
+}
+
 async function ensureInitialized() {
-  if (!initPromise) {
+  const status = getMongoStatus();
+  const canRetryAtlas =
+    !isMongoLive &&
+    status.isAtlas &&
+    (status.reason === 'network_blocked' || status.reason === 'connection_failed') &&
+    Date.now() - lastInitAttemptAt > MONGO_RETRY_COOLDOWN_MS;
+
+  if (!initPromise || canRetryAtlas) {
+    lastInitAttemptAt = Date.now();
     initPromise = (async () => {
       await connectDB();
       setTopicMongoLive(isMongoLive);
@@ -85,11 +114,15 @@ app.use('/api', async (_req, _res, next) => {
 });
 
 app.get('/api/health', (_req, res) => {
+  const mongoStatus = getMongoStatus();
+  const ephemeralAuth = isServerlessRuntime && !isMongoLive;
   res.json({
     status: 'ok',
     service: 'codespot',
     mongoLive: isMongoLive,
-    ephemeralAuth: isServerlessRuntime && !isMongoLive
+    ephemeralAuth,
+    mongoReason: mongoStatus.reason,
+    mongoNotice: !isMongoLive ? buildMongoDiagnosticNotice(mongoStatus, isServerlessRuntime) : mongoStatus.message
   });
 });
 
@@ -469,11 +502,12 @@ app.post('/api/auth/login', async (req, res) => {
     const user = await findUserByIdentifier(identifier);
     if (!user) {
       if (isServerlessRuntime && !isMongoLive) {
+        const mongoStatus = getMongoStatus();
         return res.status(401).json({
           success: false,
           code: 'EPHEMERAL_DB_RESET',
-          message:
-            'Account not found in temporary Vercel storage (MONGODB_URI is not configured yet, so accounts reset between serverless cold starts). Connect MongoDB Atlas MONGODB_URI in Vercel Environment Variables or create a new account.'
+          mongoReason: mongoStatus.reason,
+          message: `Account not found in temporary Vercel storage (${buildMongoDiagnosticNotice(mongoStatus, true)})`
         });
       }
       return res.status(401).json({

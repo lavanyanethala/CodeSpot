@@ -221,9 +221,9 @@ export function formatHtmlCss(rawCode = '') {
     return `\n<!--__CODESPOT_STYLE_${idx}__-->\n`;
   });
 
-  // Tokenize comments, tags (handling > inside quoted attribute strings), and text runs
+  // Tokenize comments, tags (handling > inside quoted attribute strings & empty <> tags), and text runs
   const tokens =
-    withoutStyles.match(/<!--[\s\S]*?-->|<\/?[a-zA-Z0-9!-](?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+/g) || [];
+    withoutStyles.match(/<!--[\s\S]*?-->|<\/?\s*>|<\/?[a-zA-Z0-9!-](?:[^>"']|"[^"]*"|'[^']*')*>|<\s+[^>]*>|[^<]+/g) || [];
 
   const lines = [];
   let depth = 0;
@@ -232,8 +232,14 @@ export function formatHtmlCss(rawCode = '') {
     const trimmed = tok.trim();
     if (trimmed.startsWith('<!--')) return { type: 'comment', text: trimmed };
     if (trimmed.startsWith('<!')) return { type: 'doctype', text: trimmed };
+    if (trimmed === '<>') return { type: 'open', tag: '', text: '<>' };
+    if (trimmed === '</>') return { type: 'close', tag: '', text: '</>' };
     const closeMatch = trimmed.match(/^<\/\s*([a-zA-Z0-9-]+)\s*>$/);
     if (closeMatch) return { type: 'close', tag: closeMatch[1].toLowerCase(), text: trimmed };
+    const openEmptyTag = trimmed.match(/^<\s+([a-zA-Z-]+\s*=[\s\S]*)$/);
+    if (openEmptyTag) {
+      return { type: trimmed.endsWith('/>') ? 'void' : 'open', tag: '', text: trimmed };
+    }
     const openMatch = trimmed.match(/^<\s*([a-zA-Z0-9-]+)/);
     if (openMatch) {
       const tag = openMatch[1].toLowerCase();

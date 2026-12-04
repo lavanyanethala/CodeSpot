@@ -8,9 +8,7 @@ import {
   Eye,
   FileText,
   ListChecks,
-  RotateCcw,
-  Sparkles,
-  Wand2
+  RotateCcw
 } from 'lucide-react';
 import { StudioService } from '../services/studioService';
 
@@ -222,7 +220,7 @@ export default function DayWisePlannerPanel({
                     : 'bg-[#F7F8FC] border-slate-200 text-slate-700 hover:border-[#3B66FF]/50'
                 }`}
               >
-                <Sparkles className="w-3 h-3" />
+                <CalendarDays className="w-3 h-3" />
                 <span>{preset.label}</span>
               </button>
             ))}
@@ -326,11 +324,10 @@ export default function DayWisePlannerPanel({
             disabled={isGenerating}
             className="btn-accent px-6 py-2.5 text-xs font-semibold cursor-pointer disabled:opacity-60"
           >
-            <Wand2 className="w-3.5 h-3.5" />
             <span>
               {isGenerating
-                ? 'Designing Day-Wise Templates...'
-                : 'Generate Day-Wise Plan & Templates'}
+                ? 'Creating Day-Wise Templates...'
+                : 'Create Day-Wise Plan & Templates'}
             </span>
             {!isGenerating && <ArrowRight className="w-3.5 h-3.5" />}
           </button>

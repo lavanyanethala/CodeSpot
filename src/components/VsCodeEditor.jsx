@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo, useCallback, useEffect } from 'react';
+import React, { useState, useRef, useMemo, useCallback, useEffect, useLayoutEffect } from 'react';
 import {
   Copy,
   Check,
@@ -6,7 +6,7 @@ import {
   ChevronRight,
   AlignLeft,
   AlertTriangle,
-  Sparkles,
+  Eye,
   CheckCircle2
 } from 'lucide-react';
 import { formatHtmlCss } from '../utils/formatHtmlCss';
@@ -121,10 +121,18 @@ function tokenizeHtmlCss(code) {
         tokens.push({ type: 'tag-bracket', text: '>' });
         i++;
 
-        // If this was an opening <style> tag, parse body as CSS
+        // If this was an opening <style> tag, parse body as CSS safely (even if </style> is misspelled)
         if (!isClosing && tagName === 'style') {
-          const closeTagIdx = code.toLowerCase().indexOf('</style', i);
-          const cssBody = closeTagIdx === -1 ? code.slice(i) : code.slice(i, closeTagIdx);
+          const restLower = code.toLowerCase();
+          const closeStyleIdx = restLower.indexOf('</style', i);
+          const fallbackStop = restLower.slice(i).search(/<\/(?:st[a-z]{1,4}|head|body)\b|<body\b/i);
+          const stopOffset =
+            closeStyleIdx !== -1
+              ? closeStyleIdx
+              : fallbackStop !== -1
+                ? i + fallbackStop
+                : len;
+          const cssBody = code.slice(i, stopOffset);
           tokenizeCssBlock(cssBody, tokens);
           i += cssBody.length;
         }
@@ -161,6 +169,31 @@ function tokenizeHtmlCss(code) {
   return tokens;
 }
 
+function findMatchingCssBrace(css, openIndex) {
+  let depth = 0;
+  let inComment = false;
+  for (let k = openIndex; k < css.length; k += 1) {
+    if (inComment) {
+      if (css[k] === '*' && css[k + 1] === '/') {
+        inComment = false;
+        k += 1;
+      }
+      continue;
+    }
+    if (css[k] === '/' && css[k + 1] === '*') {
+      inComment = true;
+      k += 1;
+      continue;
+    }
+    if (css[k] === '{') depth += 1;
+    else if (css[k] === '}') {
+      depth -= 1;
+      if (depth === 0) return k;
+    }
+  }
+  return -1;
+}
+
 function tokenizeCssBlock(css, tokens) {
   let j = 0;
   const len = css.length;
@@ -189,9 +222,13 @@ function tokenizeCssBlock(css, tokens) {
       tokens.push({ type: 'operator', text: '{' });
       j = braceIdx + 1;
 
-      let closeBrace = css.indexOf('}', j);
-      let ruleBody = closeBrace === -1 ? css.slice(j) : css.slice(j, closeBrace);
-      tokenizeCssString(ruleBody, tokens);
+      const closeBrace = findMatchingCssBrace(css, braceIdx);
+      const ruleBody = closeBrace === -1 ? css.slice(j) : css.slice(j, closeBrace);
+      if (ruleBody.includes('{')) {
+        tokenizeCssBlock(ruleBody, tokens);
+      } else {
+        tokenizeCssString(ruleBody, tokens);
+      }
       j += ruleBody.length;
 
       if (j < len && css[j] === '}') {
@@ -467,22 +504,26 @@ export default function VsCodeEditor({
   lineMap = {},
   highlightEnabled = true,
   onToggleHighlight,
+  onQuickFixMistake = null,
   allPassed = false,
   jumpRequest = null,
   className = ''
 }) {
+  const normalizedCode = useMemo(() => String(code || '').replace(/\r\n?/g, '\n'), [code]);
   const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
   const [copied, setCopied] = useState(false);
   const textareaRef = useRef(null);
   const preRef = useRef(null);
   const lineLayerRef = useRef(null);
   const gutterRef = useRef(null);
+  const codeRef = useRef(normalizedCode);
+  const lastHandledJumpRef = useRef(null);
 
   // Split code into lines for gutter
-  const codeLines = useMemo(() => code.split('\n'), [code]);
+  const codeLines = useMemo(() => normalizedCode.split('\n'), [normalizedCode]);
 
   // Synchronized tokenization + inline mistake spans
-  const rawTokens = useMemo(() => tokenizeHtmlCss(code), [code]);
+  const rawTokens = useMemo(() => tokenizeHtmlCss(normalizedCode), [normalizedCode]);
   const highlightedSegments = useMemo(
     () => buildHighlightedTokenSegments(rawTokens, lineMap, highlightEnabled),
     [rawTokens, lineMap, highlightEnabled]
@@ -490,8 +531,9 @@ export default function VsCodeEditor({
 
   // Scroll sync between textarea, highlighted pre, line layer, and gutter
   const handleScroll = useCallback(() => {
-    if (!textareaRef.current) return;
-    const { scrollTop, scrollLeft } = textareaRef.current;
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+    const { scrollTop, scrollLeft } = textarea;
     if (preRef.current) {
       preRef.current.scrollTop = scrollTop;
       preRef.current.scrollLeft = scrollLeft;
@@ -504,53 +546,61 @@ export default function VsCodeEditor({
     }
   }, []);
 
-  // Update cursor position Ln, Col
+  // Keep ref and scroll layers in sync after React commits code changes
+  useLayoutEffect(() => {
+    codeRef.current = normalizedCode;
+    handleScroll();
+  }, [normalizedCode, handleScroll]);
+
+  // Update cursor position Ln, Col directly from live textarea value (never stale props)
   const updateCursorPosition = useCallback(() => {
-    if (!textareaRef.current) return;
-    const pos = textareaRef.current.selectionStart || 0;
-    const textBefore = code.slice(0, pos);
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+    const val = textarea.value || '';
+    const pos = Math.min(textarea.selectionStart || 0, val.length);
+    const textBefore = val.slice(0, pos);
     const lines = textBefore.split('\n');
     const line = lines.length;
     const col = lines[lines.length - 1].length + 1;
     setCursorPos({ line, col });
-  }, [code]);
+  }, []);
 
-  const jumpToLine = useCallback(
-    (targetLine, targetCol = 1) => {
-      const textarea = textareaRef.current;
-      if (!textarea) return;
-      const lines = code.split('\n');
-      const clampedLine = Math.max(1, Math.min(targetLine, lines.length));
-      let offset = 0;
-      for (let i = 0; i < clampedLine - 1; i += 1) {
-        offset += lines[i].length + 1;
-      }
-      const lineLen = lines[clampedLine - 1].length;
-      const colOffset = Math.max(0, Math.min(targetCol - 1, lineLen));
-      const finalPos = offset + colOffset;
+  const jumpToLine = useCallback((targetLine, targetCol = 1) => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+    const val = textarea.value || codeRef.current || '';
+    const lines = val.split('\n');
+    const clampedLine = Math.max(1, Math.min(targetLine, lines.length));
+    let offset = 0;
+    for (let i = 0; i < clampedLine - 1; i += 1) {
+      offset += lines[i].length + 1;
+    }
+    const lineLen = lines[clampedLine - 1].length;
+    const colOffset = Math.max(0, Math.min(targetCol - 1, lineLen));
+    const finalPos = offset + colOffset;
 
-      textarea.focus();
-      textarea.setSelectionRange(finalPos, finalPos);
-      setCursorPos({ line: clampedLine, col: colOffset + 1 });
+    textarea.focus();
+    textarea.setSelectionRange(finalPos, finalPos);
+    setCursorPos({ line: clampedLine, col: colOffset + 1 });
 
-      const targetScrollTop = Math.max(0, (clampedLine - 4) * 22);
-      textarea.scrollTop = targetScrollTop;
-      if (preRef.current) preRef.current.scrollTop = targetScrollTop;
-      if (lineLayerRef.current) lineLayerRef.current.scrollTop = targetScrollTop;
-      if (gutterRef.current) gutterRef.current.scrollTop = targetScrollTop;
-    },
-    [code]
-  );
+    const targetScrollTop = Math.max(0, (clampedLine - 4) * 22);
+    textarea.scrollTop = targetScrollTop;
+    if (preRef.current) preRef.current.scrollTop = targetScrollTop;
+    if (lineLayerRef.current) lineLayerRef.current.scrollTop = targetScrollTop;
+    if (gutterRef.current) gutterRef.current.scrollTop = targetScrollTop;
+  }, []);
 
   useEffect(() => {
     if (!jumpRequest?.line) return undefined;
+    if (jumpRequest.ts && lastHandledJumpRef.current === jumpRequest.ts) return undefined;
+    lastHandledJumpRef.current = jumpRequest.ts || `${jumpRequest.line}:${jumpRequest.col || 1}`;
     const rafId = window.requestAnimationFrame(() => {
       jumpToLine(jumpRequest.line, jumpRequest.col || 1);
     });
     return () => window.cancelAnimationFrame(rafId);
   }, [jumpRequest, jumpToLine]);
 
-  // Key handler for VS Code-like Tab indentation
+  // Key handler for VS Code-like Tab / Shift+Tab indentation
   const handleKeyDown = (e) => {
     if (e.key === 'Tab') {
       e.preventDefault();
@@ -558,6 +608,20 @@ export default function VsCodeEditor({
       const start = target.selectionStart;
       const end = target.selectionEnd;
       const val = target.value;
+
+      if (e.shiftKey) {
+        const lineStart = val.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+        if (val.slice(lineStart, lineStart + 2) === '  ') {
+          const updated = val.slice(0, lineStart) + val.slice(lineStart + 2);
+          if (onChange) onChange(updated);
+          requestAnimationFrame(() => {
+            const nextPos = Math.max(lineStart, start - 2);
+            target.selectionStart = target.selectionEnd = nextPos;
+            updateCursorPosition();
+          });
+        }
+        return;
+      }
 
       const updated = val.substring(0, start) + '  ' + val.substring(end);
       if (onChange) onChange(updated);
@@ -612,7 +676,7 @@ export default function VsCodeEditor({
               }`}
               title={highlightEnabled ? 'Hide mistake highlights' : 'Highlight tag & CSS mistakes'}
             >
-              <Sparkles className="w-3 h-3" />
+              <Eye className="w-3 h-3" />
               <span className="hidden sm:inline">Highlights</span>
             </button>
           )}
@@ -653,12 +717,12 @@ export default function VsCodeEditor({
 
       {/* 2. BREADCRUMB + HIGHLIGHTED MISTAKES STRIP */}
       <div className="border-b bg-[#19242B] border-white/[0.06] shrink-0 select-none">
-        <div className="h-6 px-3 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 overflow-hidden whitespace-nowrap">
+        <div className="h-6 px-2.5 sm:px-3 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 overflow-hidden whitespace-nowrap">
           <div className="flex items-center gap-1 min-w-0">
-            <span className="shrink-0">codespot</span>
-            <ChevronRight className="w-3 h-3 opacity-60 shrink-0" />
-            <span className="shrink-0">bottom-preview</span>
-            <ChevronRight className="w-3 h-3 opacity-60 shrink-0" />
+            <span className="hidden sm:inline shrink-0">codespot</span>
+            <ChevronRight className="hidden sm:inline w-3 h-3 opacity-60 shrink-0" />
+            <span className="hidden sm:inline shrink-0">bottom-preview</span>
+            <ChevronRight className="hidden sm:inline w-3 h-3 opacity-60 shrink-0" />
             <span className="font-medium truncate text-slate-200">{title}</span>
           </div>
 
@@ -675,46 +739,56 @@ export default function VsCodeEditor({
           ) : null}
         </div>
 
-        {highlightEnabled && mistakes.length > 0 && (
-          <div className="px-3 pb-2 pt-0.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            {mistakes.map((m) => {
-              const style = getMistakeStyle(m.kind);
-              const kindTitle =
-                m.kind === 'css'
-                  ? 'CSS Property'
-                  : m.kind === 'tag'
-                    ? 'Tag Mistake'
-                    : m.kind === 'attribute'
-                      ? 'Attribute'
-                      : 'Class';
-              const shortLabel = m.severity === 'error' ? m.message : kindTitle;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => jumpToLine(m.line, m.col)}
-                  title={m.severity === 'error' ? m.message : `Jump to Line ${m.line} (${kindTitle})`}
-                  className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[10px] font-mono shrink-0 transition-colors cursor-pointer ${style.chip}`}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
-                  <span className="font-bold">Ln {m.line}</span>
-                  <span className="opacity-85 truncate max-w-[190px]">· {shortLabel}</span>
-                </button>
-              );
-            })}
+        {highlightEnabled && (
+          <div className="h-8 px-3 border-t border-white/[0.04] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            {mistakes.length === 0 ? (
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
+                <CheckCircle2 className="w-3 h-3 shrink-0" />
+                <span>All highlighted syntax and rule checks look clean</span>
+              </span>
+            ) : (
+              mistakes.map((m) => {
+                const style = getMistakeStyle(m.kind);
+                const kindTitle =
+                  m.kind === 'css'
+                    ? 'CSS Property'
+                    : m.kind === 'tag'
+                      ? 'Tag Mistake'
+                      : m.kind === 'attribute'
+                        ? 'Attribute'
+                        : 'Class';
+                const shortLabel = m.shortLabel || (m.severity === 'error' ? m.message : kindTitle);
+                const isCursorLine = m.line === cursorPos.line;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => jumpToLine(m.line, m.col)}
+                    title={`${m.message}${m.hint ? ` — Tip: ${m.hint}` : ''}`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-mono shrink-0 transition-all cursor-pointer ${style.chip} ${
+                      isCursorLine ? 'ring-1 ring-white/40 font-semibold' : ''
+                    }`}
+                  >
+                    <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
+                    <span className="font-bold">Ln {m.line}</span>
+                    <span className="opacity-90 truncate max-w-[210px]">· {shortLabel}</span>
+                  </button>
+                );
+              })
+            )}
           </div>
         )}
       </div>
 
       {/* 3. EDITOR WORKSPACE */}
       <div
-        className="vscode-code-surface flex-1 min-h-0 flex overflow-hidden relative font-mono text-[14px] bg-[#19242B]"
+        className="vscode-code-surface flex-1 min-h-0 flex overflow-hidden relative font-mono text-[12.5px] sm:text-[14px] bg-[#19242B]"
         style={{ fontFamily: "Consolas, 'Cascadia Code', 'Segoe UI Mono', 'Courier New', monospace" }}
       >
         {/* Line Numbers Gutter */}
         <div
           ref={gutterRef}
-          className="w-14 select-none overflow-hidden shrink-0 text-right pr-2.5 pt-3 pb-6 border-r text-[13px] font-mono leading-[22px] bg-[#162026] border-white/[0.06] text-slate-500"
+          className="w-10 sm:w-14 select-none overflow-hidden shrink-0 text-right pr-2 sm:pr-2.5 pt-3 pb-10 border-r text-[12px] sm:text-[13px] font-mono leading-[22px] bg-[#162026] border-white/[0.06] text-slate-500"
           style={{ fontFamily: "Consolas, 'Cascadia Code', 'Segoe UI Mono', 'Courier New', monospace" }}
         >
           {codeLines.map((_, i) => {
@@ -761,7 +835,7 @@ export default function VsCodeEditor({
           <div
             ref={lineLayerRef}
             aria-hidden="true"
-            className="absolute inset-0 pt-3 pb-6 pointer-events-none select-none overflow-hidden"
+            className="absolute inset-0 pt-3 pb-10 pointer-events-none select-none overflow-hidden"
           >
             {codeLines.map((_, i) => {
               const lineNum = i + 1;
@@ -781,10 +855,9 @@ export default function VsCodeEditor({
           <pre
             ref={preRef}
             aria-hidden="true"
-            className="absolute inset-0 m-0 pt-3 px-3 pb-6 pointer-events-none select-none whitespace-pre font-mono text-[14px] leading-[22px] overflow-hidden font-normal text-[#D4D4D4]"
+            className="absolute inset-0 m-0 pt-3 pl-2 sm:pl-3 pr-10 pb-10 pointer-events-none select-none whitespace-pre font-mono text-[12.5px] sm:text-[14px] leading-[22px] overflow-hidden font-normal text-[#D4D4D4]"
             style={{
               tabSize: 2,
-              scrollbarGutter: 'stable',
               fontFamily: "Consolas, 'Cascadia Code', 'Segoe UI Mono', 'Courier New', monospace"
             }}
           >
@@ -803,14 +876,14 @@ export default function VsCodeEditor({
                 );
               })}
               {/* Extra newline buffer to ensure identical scroll height */}
-              {code.endsWith('\n') && '\n '}
+              {normalizedCode.endsWith('\n') && '\n '}
             </code>
           </pre>
 
           {/* Editable Transparent Foreground (<textarea>) */}
           <textarea
             ref={textareaRef}
-            value={code}
+            value={normalizedCode}
             onChange={(e) => {
               if (onChange) onChange(e.target.value);
               updateCursorPosition();
@@ -823,15 +896,63 @@ export default function VsCodeEditor({
             autoCapitalize="off"
             autoComplete="off"
             autoCorrect="off"
-            className="absolute inset-0 w-full h-full m-0 pt-3 px-3 pb-6 bg-transparent text-transparent outline-none resize-none whitespace-pre font-mono text-[14px] leading-[22px] overflow-auto border-none font-normal caret-[#60A5FA] selection:bg-[#3B66FF]/35"
+            className="select-text absolute inset-0 w-full h-full m-0 pt-3 pl-2 sm:pl-3 pr-8 pb-8 bg-transparent text-transparent selection:text-transparent outline-none resize-none whitespace-pre font-mono text-[12.5px] sm:text-[14px] leading-[22px] overflow-auto border-none font-normal caret-[#60A5FA] selection:bg-[#3B66FF]/35"
             style={{
               tabSize: 2,
-              scrollbarGutter: 'stable',
               fontFamily: "Consolas, 'Cascadia Code', 'Segoe UI Mono', 'Courier New', monospace"
             }}
           />
         </div>
       </div>
+
+      {/* 3.5 FIXED-HEIGHT ACTIVE LINE DIAGNOSTIC BAR (No vertical jump on Backspace) */}
+      {highlightEnabled && (
+        <div className="h-8 px-3 border-t border-white/[0.06] bg-[#162026] flex items-center justify-between gap-2 text-[11px] shrink-0">
+          {Array.isArray(lineMap[cursorPos.line]) && lineMap[cursorPos.line].length > 0 ? (
+            <>
+              <div className="min-w-0 flex items-center gap-2 text-slate-200 truncate">
+                <span
+                  className={`px-1.5 py-0.5 rounded font-mono text-[10px] font-bold shrink-0 ${
+                    getMistakeStyle(lineMap[cursorPos.line][0].kind).chip
+                  }`}
+                >
+                  Ln {cursorPos.line}
+                </span>
+                <span className="truncate font-medium">
+                  {lineMap[cursorPos.line][0].message}
+                </span>
+                {lineMap[cursorPos.line][0].hint && (
+                  <span className="hidden md:inline text-slate-400 truncate">
+                    — {lineMap[cursorPos.line][0].hint}
+                  </span>
+                )}
+              </div>
+              {onQuickFixMistake && (
+                <button
+                  type="button"
+                  onClick={() => onQuickFixMistake(lineMap[cursorPos.line][0])}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#3B66FF] hover:bg-[#2F56E0] text-white text-[10px] font-semibold shrink-0 cursor-pointer transition-colors"
+                  title="Apply single-line fix for this mistake"
+                >
+                  <Check className="w-2.5 h-2.5" />
+                  <span>Fix Line</span>
+                </button>
+              )}
+            </>
+          ) : (
+            <div className="min-w-0 flex items-center gap-2 text-slate-400 truncate">
+              <span className="px-1.5 py-0.5 rounded font-mono text-[10px] bg-white/[0.05] text-slate-300 shrink-0">
+                Ln {cursorPos.line}
+              </span>
+              <span className="truncate">
+                {mistakes.length > 0
+                  ? 'Line syntax looks clean — click any pill above or move cursor to an underlined line for tips.'
+                  : 'All checks passed on this line! Click Check Code above to complete.'}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 4. EDITOR STATUS BAR */}
       <div className="h-7 border-t px-3 flex items-center justify-between gap-2 text-[11px] font-mono shrink-0 select-none overflow-hidden bg-[#141C21] border-white/[0.08] text-slate-400">
