@@ -15,13 +15,11 @@ import {
   Play,
   Plus,
   Smartphone,
-  Tablet,
-  Upload
+  Tablet
 } from 'lucide-react';
 import { FRONTEND_TEMPLATES } from '../data/frontendTemplatesData';
 import CodeSpotLogo from './CodeSpotLogo';
 
-import waveCoralImg from '../assets/showcase/wave-coral.jpg';
 import bentoTabletEmeraldImg from '../assets/showcase/bento-tablet-emerald.jpg';
 import mosaicUiImg from '../assets/showcase/mosaic-ui.jpg';
 
@@ -408,25 +406,13 @@ const CURRICULUM_DECK_ITEMS = [
     arrowBg: '#FFC6B8',
     img: bentoTabletEmeraldImg,
     description: 'Reorder responsive columns with order-md-* utilities, nested row-cols-2 grids, and centered offset-md-2 rows.'
-  },
-  {
-    id: 'custom-builder',
-    titleTop: 'CUSTOM',
-    titleBottom: 'TEMPLATE UPLOAD',
-    badge: 'Custom Track',
-    track: 'CUSTOM',
-    icon: 'custom',
-    arrowBg: '#C7D2FE',
-    img: waveCoralImg,
-    description: 'Upload a UI screenshot or HTML snippet to practice fixing a custom broken starter vs target preview.'
   }
 ];
 
 function DeckCategoryIcon({ icon }) {
   if (icon === 'html') return <Code2 className="w-4 h-4 text-white/80" />;
   if (icon === 'css') return <Layers className="w-4 h-4 text-white/80" />;
-  if (icon === 'bs') return <LayoutGrid className="w-4 h-4 text-white/80" />;
-  return <Upload className="w-4 h-4 text-white/80" />;
+  return <LayoutGrid className="w-4 h-4 text-white/80" />;
 }
 
 function CurriculumCardStack({ items, onSelect }) {
@@ -848,7 +834,6 @@ function buildMiniSrcDoc(html, includeBootstrap = false) {
 export default function PracticeStudioShowcase({
   metrics = {},
   onOpenItem,
-  onOpenUploadModal,
   onOpenCatalog,
   onResumePractice
 }) {
@@ -920,9 +905,7 @@ export default function PracticeStudioShowcase({
   const activePreviewImage = GENRE_BG_IMAGES[activeShowcaseTemplate?.id] || cssFlexboxCardImg;
 
   const handleHeroTileClick = (tileId) => {
-    if (tileId === 'custom-builder') {
-      if (onOpenUploadModal) onOpenUploadModal();
-    } else if (onOpenItem) {
+    if (onOpenItem) {
       onOpenItem(tileId);
     } else {
       onResumePractice();
@@ -934,10 +917,6 @@ export default function PracticeStudioShowcase({
     const raw = heroCommandQuery.trim().toLowerCase();
     if (!raw) {
       onResumePractice();
-      return;
-    }
-    if (raw.includes('upload') || raw.includes('custom')) {
-      if (onOpenUploadModal) onOpenUploadModal();
       return;
     }
     if (raw.includes('html') || raw.includes('css') || raw.includes('bootstrap')) {
@@ -1043,17 +1022,6 @@ export default function PracticeStudioShowcase({
               className="hover:text-[#FF6B4A] transition-colors cursor-pointer"
             >
               Browse Templates
-            </button>
-            <span aria-hidden="true" className="opacity-40">
-              ·
-            </span>
-            <button
-              type="button"
-              onClick={onOpenUploadModal}
-              className="inline-flex items-center gap-1.5 hover:text-[#FF6B4A] transition-colors cursor-pointer"
-            >
-              <Upload className="w-3 h-3 text-[#FF6B4A]" />
-              <span>Upload Custom UI</span>
             </button>
             <span aria-hidden="true" className="opacity-40">
               ·
@@ -1463,8 +1431,7 @@ export default function PracticeStudioShowcase({
 
             <p className="text-sm sm:text-base leading-relaxed max-w-lg text-slate-500">
               Open any HTML, CSS, or Bootstrap template to repair alignment bugs on the left while
-              comparing the Target Reference and responsive Live Preview on the right — or upload your
-              own UI screenshot to practice directly.
+              comparing the Target Reference and responsive Live Preview on the right.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
@@ -1475,22 +1442,13 @@ export default function PracticeStudioShowcase({
               >
                 Open Workspace
               </button>
-
-              <button
-                type="button"
-                onClick={onOpenUploadModal}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-[#3B66FF]/50 cursor-pointer transition-colors"
-              >
-                <Upload className="w-4 h-4 text-[#3B66FF]" />
-                <span>Upload Custom Template</span>
-              </button>
             </div>
 
             <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
                 { label: 'Target vs Live diff', icon: LayoutGrid, tint: 'bg-[#EEF2FF] text-[#3B66FF]' },
                 { label: 'Desktop & 375px testing', icon: Eye, tint: 'bg-[#FFF1EE] text-[#FF6B4A]' },
-                { label: 'Screenshot & HTML upload', icon: Upload, tint: 'bg-[#E6FBFC] text-[#0891B2]' }
+                { label: 'HTML, CSS & Bootstrap', icon: Code2, tint: 'bg-[#E6FBFC] text-[#0891B2]' }
               ].map((item, idx) => {
                 const Icon = item.icon;
                 return (
@@ -1635,9 +1593,7 @@ export default function PracticeStudioShowcase({
           <CurriculumCardStack
             items={CURRICULUM_DECK_ITEMS}
             onSelect={(id) => {
-              if (id === 'custom-builder') {
-                if (onOpenUploadModal) onOpenUploadModal();
-              } else if (onOpenItem) {
+              if (onOpenItem) {
                 onOpenItem(id);
               } else {
                 onResumePractice();
@@ -2028,15 +1984,6 @@ export default function PracticeStudioShowcase({
                       className="hover:text-[#60A5FA] transition-colors cursor-pointer"
                     >
                       Bootstrap Track
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={onOpenUploadModal}
-                      className="hover:text-[#60A5FA] transition-colors cursor-pointer"
-                    >
-                      Custom Builder
                     </button>
                   </li>
                 </ul>

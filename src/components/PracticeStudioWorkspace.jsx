@@ -9,7 +9,6 @@ import {
   ChevronDown,
   Code2,
   X,
-  Image as ImageIcon,
   AlertTriangle,
   Send,
   RefreshCw,
@@ -81,15 +80,7 @@ export default function PracticeStudioWorkspace({
     });
   };
 
-  const customTemplates = useMemo(() => {
-    void itemId;
-    return StudioService.getCustomItems();
-  }, [itemId]);
-
-  const allTemplates = useMemo(
-    () => [...FRONTEND_TEMPLATES, ...customTemplates],
-    [customTemplates]
-  );
+  const allTemplates = FRONTEND_TEMPLATES;
 
   const resolveTemplateId = (id, list = allTemplates) => {
     if (!id) return null;
@@ -105,7 +96,7 @@ export default function PracticeStudioWorkspace({
   };
 
   const [selectedCategory, setSelectedCategory] = useState(() => {
-    const initialList = [...FRONTEND_TEMPLATES, ...StudioService.getCustomItems()];
+    const initialList = FRONTEND_TEMPLATES;
     if (itemId) {
       const mapped = resolveTemplateId(itemId, initialList);
       const match = initialList.find((t) => t.id === (mapped || itemId) || t._id === (mapped || itemId));
@@ -122,7 +113,7 @@ export default function PracticeStudioWorkspace({
   );
 
   const [selectedSubtopicId, setSelectedSubtopicId] = useState(() => {
-    const initialList = [...FRONTEND_TEMPLATES, ...StudioService.getCustomItems()];
+    const initialList = FRONTEND_TEMPLATES;
     if (itemId) {
       const mapped = resolveTemplateId(itemId, initialList);
       const match = initialList.find((t) => t.id === (mapped || itemId) || t._id === (mapped || itemId));
@@ -191,7 +182,6 @@ export default function PracticeStudioWorkspace({
   const [isHelpDrawerOpen, setIsHelpDrawerOpen] = useState(false);
   const [viewport, setViewport] = useState('desktop'); // 'desktop' | 'tablet' | 'mobile'
   const [previewMode, setPreviewMode] = useState('split'); // 'split' | 'live' | 'target'
-  const [targetViewMode, setTargetViewMode] = useState('preview'); // 'preview' | 'image'
   const [highlightMistakes, setHighlightMistakes] = useState(true);
   const [aiGuideData, setAiGuideData] = useState(null);
   const [isAiLoading, setIsAiLoading] = useState(false);
@@ -726,7 +716,7 @@ export default function PracticeStudioWorkspace({
                 isDark ? 'bg-[#19242B] border-white/10' : 'bg-[#F7F8FC] border-slate-200/80'
               }`}
             >
-              {['HTML', 'CSS', 'BOOTSTRAP', ...(customTemplates.length > 0 ? ['CUSTOM'] : [])].map((cat) => (
+              {['HTML', 'CSS', 'BOOTSTRAP'].map((cat) => (
                 <button
                   key={cat}
                   type="button"
@@ -1077,17 +1067,6 @@ export default function PracticeStudioWorkspace({
                     <div className="flex items-center gap-2 min-w-0">
                       <Target className="w-3.5 h-3.5 shrink-0 text-[#3B66FF]" />
                       <span className="font-bold tracking-tight truncate">Target Goal Template</span>
-                      {activeTemplate.isCustom && (
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${
-                            isDark
-                              ? 'bg-[#3B66FF]/20 text-[#93C5FD] border-[#3B66FF]/40'
-                              : 'bg-[#EEF2FF] text-[#3B66FF] border-[#DCE4FF]'
-                          }`}
-                        >
-                          Custom
-                        </span>
-                      )}
                       {detectedPalette.length > 0 && (
                         <div className="hidden sm:flex items-center gap-1 ml-1 shrink-0" title="Detected Design Palette">
                           {detectedPalette.map((hex, i) => (
@@ -1103,42 +1082,6 @@ export default function PracticeStudioWorkspace({
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      {activeTemplate.uploadedImageDataUrl && (
-                        <div
-                          className={`p-0.5 rounded-full border flex items-center ${
-                            isDark ? 'bg-[#141C21] border-white/10' : 'bg-[#F7F8FC] border-slate-200'
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => setTargetViewMode('preview')}
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold cursor-pointer ${
-                              targetViewMode === 'preview'
-                                ? 'bg-[#3B66FF] text-white'
-                                : isDark
-                                  ? 'text-slate-400'
-                                  : 'text-slate-600'
-                            }`}
-                          >
-                            Generated
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setTargetViewMode('image')}
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold cursor-pointer ${
-                              targetViewMode === 'image'
-                                ? 'bg-[#FF6B4A] text-white'
-                                : isDark
-                                  ? 'text-slate-400'
-                                  : 'text-slate-600'
-                            }`}
-                          >
-                            <ImageIcon className="w-2.5 h-2.5" />
-                            <span>Uploaded</span>
-                          </button>
-                        </div>
-                      )}
-
                       <span
                         className={`inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider border whitespace-nowrap ${
                           isDark
@@ -1152,25 +1095,15 @@ export default function PracticeStudioWorkspace({
                     </div>
                   </div>
 
-                  {targetViewMode === 'image' && activeTemplate.uploadedImageDataUrl ? (
-                    <div className="flex-1 min-h-0 p-2 overflow-auto flex items-center justify-center">
-                      <img
-                        src={activeTemplate.uploadedImageDataUrl}
-                        alt={activeTemplate.title || 'Uploaded template design'}
-                        className="max-h-full max-w-full object-contain rounded-xl border border-slate-200/70"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex-1 min-h-0 p-1.5 sm:p-2 overflow-hidden flex flex-col">
-                      <iframe
-                        key={`target-${activeTemplateId}`}
-                        title="Target Reference Preview"
-                        srcDoc={getIframeDoc(activeTemplate.errorlessHtml || activeTemplate.targetHtml || '')}
-                        className="w-full flex-1 rounded-xl border border-slate-200/60 bg-white"
-                        sandbox="allow-scripts"
-                      />
-                    </div>
-                  )}
+                  <div className="flex-1 min-h-0 p-1.5 sm:p-2 overflow-hidden flex flex-col">
+                    <iframe
+                      key={`target-${activeTemplateId}`}
+                      title="Target Reference Preview"
+                      srcDoc={getIframeDoc(activeTemplate.errorlessHtml || activeTemplate.targetHtml || '')}
+                      className="w-full flex-1 rounded-xl border border-slate-200/60 bg-white"
+                      sandbox="allow-scripts"
+                    />
+                  </div>
                 </div>
               )}
 

@@ -5,7 +5,6 @@ import PracticeStudioShowcase from './PracticeStudioShowcase';
 import PracticeStudioGrid from './PracticeStudioGrid';
 import PracticeStudioWorkspace from './PracticeStudioWorkspace';
 import FrontendGamesArena from './FrontendGamesArena';
-import TemplateUploadModal from './TemplateUploadModal';
 import StudioAuthPage from './StudioAuthPage';
 import { StudioService } from '../services/studioService';
 
@@ -28,16 +27,13 @@ function parseRouteFromLocation(loc) {
       view: 'overview',
       itemId: null,
       category: 'ALL',
-      lastHomeView: 'overview',
-      modal: null
+      lastHomeView: 'overview'
     };
   }
   const pathname = String(loc.pathname || '/').replace(/\/+$/, '') || '/';
   const params = new URLSearchParams(loc.search || '');
-  const modalParam = params.get('modal');
-  const modal = modalParam === 'upload' || modalParam === 'planner' ? modalParam : null;
   const catParam = String(params.get('category') || 'ALL').toUpperCase();
-  const validCat = ['ALL', 'HTML', 'CSS', 'BOOTSTRAP', 'CUSTOM'].includes(catParam)
+  const validCat = ['ALL', 'HTML', 'CSS', 'BOOTSTRAP'].includes(catParam)
     ? catParam
     : 'ALL';
 
@@ -48,8 +44,7 @@ function parseRouteFromLocation(loc) {
       view: 'workspace',
       itemId: decodedId || null,
       category: validCat,
-      lastHomeView: 'grid',
-      modal
+      lastHomeView: 'grid'
     };
   }
 
@@ -104,19 +99,15 @@ function buildUrlForRoute(route, preserveHash = '') {
     }
   }
 
-  if (route.modal === 'upload' || route.modal === 'planner') {
-    params.set('modal', route.modal);
-  }
-
   const query = params.toString();
-  const hash = route.view === 'overview' && !route.modal ? preserveHash : '';
+  const hash = route.view === 'overview' ? preserveHash : '';
   return `${path}${query ? `?${query}` : ''}${hash}`;
 }
 
 export default function PracticeStudioApp() {
   const initialRoute = typeof window !== 'undefined'
     ? parseRouteFromLocation(window.location)
-    : { view: 'overview', itemId: null, category: 'ALL', lastHomeView: 'overview', modal: null };
+    : { view: 'overview', itemId: null, category: 'ALL', lastHomeView: 'overview' };
 
   const [currentUser, setCurrentUser] = useState(() => StudioService.getCurrentUser());
   const [items, setItems] = useState([]);
@@ -127,8 +118,6 @@ export default function PracticeStudioApp() {
   const [catalogCategory, setCatalogCategory] = useState(initialRoute.category);
   const [catalogInstanceKey, setCatalogInstanceKey] = useState(0);
   const [activeItemId, setActiveItemId] = useState(initialRoute.itemId);
-  const [isUploadModalOpen, setIsUploadModalOpen] = useState(Boolean(initialRoute.modal));
-  const [builderInitialTab, setBuilderInitialTab] = useState(initialRoute.modal || 'upload');
 
   const historyDepthRef = useRef(0);
   const routeRef = useRef(initialRoute);
@@ -143,10 +132,6 @@ export default function PracticeStudioApp() {
     setLastHomeView(nextRoute.lastHomeView || 'overview');
     setCatalogCategory(nextRoute.category || 'ALL');
     setActiveItemId(nextRoute.itemId || null);
-    setIsUploadModalOpen(Boolean(nextRoute.modal));
-    if (nextRoute.modal) {
-      setBuilderInitialTab(nextRoute.modal);
-    }
     if (scrollTop && prevView !== nextRoute.view && typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -247,44 +232,6 @@ export default function PracticeStudioApp() {
       }
     };
   }, [applyRouteState]);
-
-  const openBuilderModal = (tab = 'upload') => {
-    const cleanTab = tab === 'planner' ? 'planner' : 'upload';
-    const current = routeRef.current || {
-      view: currentView,
-      itemId: activeItemId,
-      category: catalogCategory,
-      lastHomeView,
-      modal: null
-    };
-    navigateToRoute({
-      ...current,
-      modal: cleanTab
-    });
-  };
-
-  const closeBuilderModal = () => {
-    const current = routeRef.current || {
-      view: currentView,
-      itemId: activeItemId,
-      category: catalogCategory,
-      lastHomeView,
-      modal: null
-    };
-    const closedRoute = { ...current, modal: null };
-
-    if (typeof window !== 'undefined' && window.history.state?.modal && historyDepthRef.current > 0) {
-      const seq = ++backActionSeqRef.current;
-      window.history.back();
-      backFallbackTimerRef.current = window.setTimeout(() => {
-        if (backActionSeqRef.current === seq) {
-          navigateToRoute(closedRoute, { replace: true });
-        }
-      }, 90);
-      return;
-    }
-    navigateToRoute(closedRoute, { replace: true });
-  };
 
   // Fetch full studio data, metrics & Top Performers (authenticated session)
   const fetchStudioData = useCallback(async () => {
@@ -403,26 +350,6 @@ export default function PracticeStudioApp() {
     }
     const firstUnsolved = items.find(i => !i.isSolved) || items[0];
     handleOpenItem(firstUnsolved?.id || firstUnsolved?._id || 'html-table-basic');
-  };
-
-  // When custom template is uploaded, open it straight into the workspace
-  const handleTemplateUploaded = (newItem) => {
-    if (newItem && (newItem.id || newItem._id)) {
-      fetchStudioData();
-      const targetId = newItem.id || newItem._id;
-      const prevHome =
-        currentView === 'overview' || currentView === 'grid' ? currentView : lastHomeView;
-      navigateToRoute(
-        {
-          view: 'workspace',
-          itemId: targetId,
-          category: catalogCategory,
-          lastHomeView: prevHome || 'overview',
-          modal: null
-        },
-        { replace: Boolean(window.history.state?.modal) }
-      );
-    }
   };
 
   // Return cleanly to previous view (never leaves user stuck if browser history was absorbed or absent)
@@ -546,7 +473,6 @@ export default function PracticeStudioApp() {
         onGoGames={() => handleGoGames()}
         onOpenStudio={handleResumePractice}
         onBackFromWorkspace={handleBackFromWorkspace}
-        onOpenUploadModal={() => openBuilderModal('upload')}
         onLogoClick={handleGoOverview}
       />
 
@@ -556,7 +482,6 @@ export default function PracticeStudioApp() {
           metrics={metrics}
           onOpenItem={handleOpenItem}
           onOpenCatalog={handleGoCatalog}
-          onOpenUploadModal={() => openBuilderModal('upload')}
           onResumePractice={handleResumePractice}
         />
       ) : currentView === 'grid' ? (
@@ -569,8 +494,6 @@ export default function PracticeStudioApp() {
           leaderboard={leaderboard}
           onCategoryChange={handleGridCategoryChange}
           onOpenItem={handleOpenItem}
-          onOpenUploadModal={() => openBuilderModal('upload')}
-          onOpenPlanner={() => openBuilderModal('planner')}
           onResumePractice={handleResumePractice}
         />
       ) : currentView === 'games' ? (
@@ -586,31 +509,6 @@ export default function PracticeStudioApp() {
           onProgressUpdate={fetchStudioData}
         />
       )}
-
-      {/* Builder Modal (Template Upload + Day-Wise Planner) */}
-      <TemplateUploadModal
-        isOpen={isUploadModalOpen}
-        initialTab={builderInitialTab}
-        solvedIds={metrics.solvedIds || []}
-        onClose={closeBuilderModal}
-        onUploaded={handleTemplateUploaded}
-        onPlanUpdated={fetchStudioData}
-        onStartDayPractice={(templateId) => {
-          fetchStudioData();
-          const prevHome =
-            currentView === 'overview' || currentView === 'grid' ? currentView : lastHomeView;
-          navigateToRoute(
-            {
-              view: 'workspace',
-              itemId: templateId,
-              category: catalogCategory,
-              lastHomeView: prevHome || 'overview',
-              modal: null
-            },
-            { replace: Boolean(window.history.state?.modal) }
-          );
-        }}
-      />
     </div>
   );
 }

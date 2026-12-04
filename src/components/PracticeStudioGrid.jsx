@@ -1,17 +1,14 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   ArrowRight,
-  CalendarDays,
   CheckCircle2,
   Crown,
   Flame,
   Layers,
   Lock,
-  Plus,
   Search,
   Target,
   Trophy,
-  Upload,
   Users
 } from 'lucide-react';
 import { FRONTEND_TEMPLATES } from '../data/frontendTemplatesData';
@@ -21,8 +18,7 @@ const CATEGORY_TABS = [
   { id: 'ALL', label: 'All' },
   { id: 'HTML', label: 'HTML' },
   { id: 'CSS', label: 'CSS' },
-  { id: 'BOOTSTRAP', label: 'Bootstrap' },
-  { id: 'CUSTOM', label: 'Custom' }
+  { id: 'BOOTSTRAP', label: 'Bootstrap' }
 ];
 
 function buildPreviewSrcDoc(html, item = {}) {
@@ -102,8 +98,6 @@ export default function PracticeStudioGrid({
   leaderboard: initialLeaderboard = null,
   onCategoryChange,
   onOpenItem,
-  onOpenUploadModal,
-  onOpenPlanner,
   onResumePractice
 }) {
   const [activeCategory, setActiveCategory] = useState(initialCategory || 'ALL');
@@ -132,15 +126,7 @@ export default function PracticeStudioGrid({
     };
   }, [currentUser]);
 
-  const customCount = metrics.totalChallenges || 0;
-  const customTemplates = useMemo(() => {
-    void customCount;
-    return StudioService.getCustomItems();
-  }, [customCount]);
-  const allTemplates = useMemo(
-    () => [...customTemplates, ...FRONTEND_TEMPLATES],
-    [customTemplates]
-  );
+  const allTemplates = FRONTEND_TEMPLATES;
 
   const solvedSet = useMemo(
     () => new Set(metrics.solvedIds || []),
@@ -245,26 +231,6 @@ export default function PracticeStudioGrid({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              {onOpenPlanner && (
-                <button
-                  type="button"
-                  onClick={onOpenPlanner}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border bg-white border-slate-200 text-slate-800 hover:border-[#3B66FF]/50 shadow-2xs transition-colors cursor-pointer"
-                >
-                  <CalendarDays className="w-4 h-4 text-[#FF6B4A]" />
-                  <span>Day-Wise Planner</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={onOpenUploadModal}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border bg-white border-slate-200 text-slate-800 hover:border-[#3B66FF]/50 shadow-2xs transition-colors cursor-pointer"
-              >
-                <Upload className="w-4 h-4 text-[#3B66FF]" />
-                <span>Upload Template</span>
-              </button>
-
               <button
                 type="button"
                 onClick={onResumePractice}
@@ -670,29 +636,6 @@ export default function PracticeStudioGrid({
             );
           })}
 
-          {/* Create Custom Template Card */}
-          {(activeCategory === 'ALL' || activeCategory === 'CUSTOM') && !searchQuery.trim() && (
-            <button
-              type="button"
-              data-aos="fade-up"
-              onClick={onOpenUploadModal}
-              className="studio-card min-h-[300px] p-6 border-2 border-dashed bg-[#FFF7F5]/70 border-[#FFD5CB] hover:border-[#FF6B4A] hover:bg-[#FFF5F2] flex flex-col items-center justify-center text-center gap-3 cursor-pointer transition-colors"
-            >
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#FF6B4A] text-white shadow-[0_10px_22px_rgba(255,107,74,0.28)]">
-                <Plus className="w-5 h-5" />
-              </div>
-              <div className="space-y-1.5 max-w-xs">
-                <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#FF6B4A] font-semibold">
-                  <Upload className="w-3 h-3" />
-                  <span>Custom Builder</span>
-                </div>
-                <h3 className="text-base font-bold text-[#111827]">Upload Custom Template</h3>
-                <p className="text-xs leading-relaxed text-slate-500">
-                  Upload any UI screenshot or HTML/CSS snippet to inspect its layout and load starter and target code.
-                </p>
-              </div>
-            </button>
-          )}
         </div>
 
         {filteredTemplates.length === 0 && (
@@ -700,16 +643,6 @@ export default function PracticeStudioGrid({
             <p className="text-sm text-slate-500">
               No challenges match your filter yet.
             </p>
-            {activeCategory === 'CUSTOM' && (
-              <button
-                type="button"
-                onClick={onOpenUploadModal}
-                className="btn-accent px-5 py-2.5 text-xs font-semibold cursor-pointer"
-              >
-                <Upload className="w-3.5 h-3.5" />
-                <span>Upload Your First Template</span>
-              </button>
-            )}
           </div>
         )}
       </section>

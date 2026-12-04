@@ -7,8 +7,7 @@ import {
   Home,
   LayoutGrid,
   LogOut,
-  Search,
-  Upload
+  Search
 } from 'lucide-react';
 import CodeSpotLogo from './CodeSpotLogo';
 
@@ -23,7 +22,6 @@ export default function PracticeStudioNavbar({
   onGoGames,
   onOpenStudio,
   onBackFromWorkspace,
-  onOpenUploadModal,
   onLogoClick
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -84,14 +82,6 @@ export default function PracticeStudioNavbar({
       icon: Gamepad2,
       active: currentView === 'games',
       onClick: onGoGames
-    },
-    {
-      id: 'builder',
-      label: 'Builder',
-      hint: 'Custom upload & day-wise study plan',
-      icon: Upload,
-      active: false,
-      onClick: onOpenUploadModal
     },
     {
       id: 'workspace',
@@ -253,26 +243,15 @@ export default function PracticeStudioNavbar({
             </div>
 
             {/* Quick Tools */}
-            <div className="grid grid-cols-2 gap-2 pt-1">
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={() => runAndClose(onGoCatalog)}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200/90 bg-[#FAFBFD] text-xs font-medium text-slate-700 hover:border-[#3B66FF]/40 hover:bg-[#EEF2FF]/70 hover:text-[#3B66FF] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200/90 bg-[#FAFBFD] text-xs font-medium text-slate-700 hover:border-[#3B66FF]/40 hover:bg-[#EEF2FF]/70 hover:text-[#3B66FF] transition-colors cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5" />
-                <span>Search</span>
+                <span>Search Challenges</span>
               </button>
-
-              {onOpenUploadModal && (
-                <button
-                  type="button"
-                  onClick={() => runAndClose(onOpenUploadModal)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200/90 bg-[#FAFBFD] text-xs font-medium text-slate-700 hover:border-[#FF6B4A]/40 hover:bg-[#FFF1EE]/80 hover:text-[#FF6B4A] transition-colors cursor-pointer"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Upload</span>
-                </button>
-              )}
             </div>
 
             {/* Signed-In User & Logout */}
