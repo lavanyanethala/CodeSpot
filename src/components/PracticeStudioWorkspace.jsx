@@ -712,7 +712,7 @@ export default function PracticeStudioWorkspace({
           {/* Left: Track Pills + Template Dropdown */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0">
             <div
-              className={`h-9 inline-flex items-center gap-1 p-1 rounded-full border shrink-0 overflow-x-auto max-w-full ${
+              className={`inline-flex items-center gap-1 p-1 rounded-full border shrink-0 max-w-full ${
                 isDark ? 'bg-[#19242B] border-white/10' : 'bg-[#F7F8FC] border-slate-200/80'
               }`}
             >
