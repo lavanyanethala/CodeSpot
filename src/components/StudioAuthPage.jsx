@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Eye,
@@ -21,26 +21,6 @@ export default function StudioAuthPage({ onAuthenticated }) {
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [isEphemeralAuth, setIsEphemeralAuth] = useState(false);
-  const [ephemeralNotice, setEphemeralNotice] = useState('');
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/health')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && data?.ephemeralAuth) {
-          setIsEphemeralAuth(true);
-          if (data?.mongoNotice) {
-            setEphemeralNotice(data.mongoNotice);
-          }
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const switchMode = (nextMode) => {
     setMode(nextMode);
@@ -184,21 +164,6 @@ export default function StudioAuthPage({ onAuthenticated }) {
                 Create Account
               </button>
             </div>
-
-            {isEphemeralAuth && (
-              <div
-                role="status"
-                className="mb-4 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-800 text-[11px] leading-relaxed"
-              >
-                <strong>Temporary Vercel Storage:</strong>{' '}
-                {ephemeralNotice || (
-                  <>
-                    <code>MONGODB_URI</code> is not set in Vercel yet, so registered accounts reset when serverless
-                    instances recycle. Add a MongoDB Atlas URI in Vercel Settings for permanent login persistence.
-                  </>
-                )}
-              </div>
-            )}
 
             {errorMsg && (
               <div

@@ -225,6 +225,20 @@ function resolveMongoDbName(uri) {
 }
 
 export async function connectDB() {
+  const useMongo = String(process.env.USE_MONGO || '').toLowerCase() === 'true';
+  if (!useMongo) {
+    isMongoLive = false;
+    setMongoStatus({
+      connected: false,
+      reason: 'json_store',
+      message: `Using JSON file storage at ${DB_FILE}.`,
+      isAtlas: false,
+      dbName: ''
+    });
+    console.log(`[JSON Store] Active at ${DB_FILE}`);
+    return;
+  }
+
   const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
   const configuredUri = String(process.env.MONGODB_URI || '').trim();
   const mongoUri = configuredUri || 'mongodb://127.0.0.1:27017/codespot_studio';

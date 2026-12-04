@@ -62,28 +62,9 @@ app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-const isServerlessRuntime = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 let initPromise = null;
 let lastInitAttemptAt = 0;
 const MONGO_RETRY_COOLDOWN_MS = 20000;
-
-function buildMongoDiagnosticNotice(status, isServerless) {
-  switch (status?.reason) {
-    case 'placeholder_password':
-      return isServerless
-        ? 'MONGODB_URI in Vercel still contains the <db_password> placeholder. Replace <db_password> with your real MongoDB Atlas password in Vercel Environment Variables and redeploy.'
-        : 'MONGODB_URI in .env still contains the <db_password> placeholder. Replace it with your real MongoDB Atlas password to store data in Atlas.';
-    case 'auth_failed':
-      return 'MongoDB Atlas authentication failed. Verify your database password in MONGODB_URI (URL-encode special characters like @, #, or :) and redeploy.';
-    case 'network_blocked':
-      return 'Could not reach MongoDB Atlas from this server. In MongoDB Atlas -> Security -> Network Access, allow 0.0.0.0/0 (Allow Access from Anywhere) so Vercel can connect.';
-    case 'connection_failed':
-      return `MongoDB connection failed (${status.message || 'verify MONGODB_URI'}).`;
-    case 'missing_uri':
-    default:
-      return 'MONGODB_URI is not set in Vercel yet, so registered accounts reset when serverless instances recycle. Add a MongoDB Atlas URI in Vercel Settings and redeploy for permanent login persistence.';
-  }
-}
 
 async function ensureInitialized() {
   const status = getMongoStatus();
@@ -114,15 +95,10 @@ app.use('/api', async (_req, _res, next) => {
 });
 
 app.get('/api/health', (_req, res) => {
-  const mongoStatus = getMongoStatus();
-  const ephemeralAuth = isServerlessRuntime && !isMongoLive;
   res.json({
     status: 'ok',
     service: 'codespot',
-    mongoLive: isMongoLive,
-    ephemeralAuth,
-    mongoReason: mongoStatus.reason,
-    mongoNotice: !isMongoLive ? buildMongoDiagnosticNotice(mongoStatus, isServerlessRuntime) : mongoStatus.message
+    storage: isMongoLive ? 'mongodb' : 'json'
   });
 });
 
@@ -501,15 +477,6 @@ app.post('/api/auth/login', async (req, res) => {
 
     const user = await findUserByIdentifier(identifier);
     if (!user) {
-      if (isServerlessRuntime && !isMongoLive) {
-        const mongoStatus = getMongoStatus();
-        return res.status(401).json({
-          success: false,
-          code: 'EPHEMERAL_DB_RESET',
-          mongoReason: mongoStatus.reason,
-          message: `Account not found in temporary Vercel storage (${buildMongoDiagnosticNotice(mongoStatus, true)})`
-        });
-      }
       return res.status(401).json({
         success: false,
         message: 'Invalid email/username or password.'
