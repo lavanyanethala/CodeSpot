@@ -14,7 +14,6 @@ import CodeSpotLogo from './CodeSpotLogo';
 export default function StudioAuthPage({ onAuthenticated }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [name, setName] = useState('');
-  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -29,7 +28,7 @@ export default function StudioAuthPage({ onAuthenticated }) {
 
   const previewHandle =
     mode === 'register'
-      ? (name.trim() || username.trim() || 'New Learner')
+      ? (name.trim() || email.trim() || 'New Learner')
       : (identifier.trim() || 'Your Studio Profile');
 
   const handleSubmit = async (e) => {
@@ -52,7 +51,6 @@ export default function StudioAuthPage({ onAuthenticated }) {
         mode === 'register'
           ? await StudioService.register({
               name: name.trim(),
-              username: username.trim(),
               email: email.trim(),
               password
             })
@@ -118,7 +116,7 @@ export default function StudioAuthPage({ onAuthenticated }) {
           <p className="text-xs sm:text-sm text-slate-500">
             {mode === 'login'
               ? 'Enter your own studio credentials to open the workspace'
-              : 'Choose a username and credentials for your CodeSpot profile'}
+              : 'Set up your credentials for your CodeSpot profile'}
           </p>
         </div>
 
@@ -195,29 +193,6 @@ export default function StudioAuthPage({ onAuthenticated }) {
                         autoComplete="name"
                         className="w-full h-11 pl-10 pr-4 rounded-xl border text-sm focus:border-[#3B66FF] focus:outline-none bg-white border-slate-200 text-[#111827] placeholder:text-slate-400"
                         required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="auth-username"
-                      className="block text-xs font-semibold text-slate-700"
-                    >
-                      Username <span className="text-slate-400 font-normal">(optional handle)</span>
-                    </label>
-                    <div className="relative">
-                      <span className="text-xs font-mono text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
-                        @
-                      </span>
-                      <input
-                        id="auth-username"
-                        type="text"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        placeholder="student_dev"
-                        autoComplete="username"
-                        className="w-full h-11 pl-8 pr-4 rounded-xl border text-sm font-mono focus:border-[#3B66FF] focus:outline-none bg-white border-slate-200 text-[#111827] placeholder:text-slate-400"
                       />
                     </div>
                   </div>
