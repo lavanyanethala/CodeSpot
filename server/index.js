@@ -1208,8 +1208,8 @@ if (fs.existsSync(DIST_DIR)) {
 // Start standalone HTTP server outside serverless runtimes
 if (!process.env.VERCEL && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
   ensureInitialized().then(() => {
-    app.listen(PORT, '0.0.0.0', () => {
-      console.log(`[CodeSpot API] Server listening on http://127.0.0.1:${PORT}`);
+    app.listen(PORT, () => {
+      console.log(`[CodeSpot API] Server listening on http://localhost:${PORT}`);
     });
   });
 }

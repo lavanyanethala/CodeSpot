@@ -252,7 +252,6 @@ export default function PracticeStudioWorkspace({
     setAllPassed(initiallySolved);
     winTriggeredForTemplateRef.current = initiallySolved ? templateId : null;
     setDiagnosticsMsg('');
-    setTargetViewMode('preview');
     setAiQuestion('');
     setShowWinModal(false);
     setElapsedSeconds(0);

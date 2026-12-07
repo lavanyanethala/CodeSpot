@@ -60,8 +60,7 @@ function parseRouteFromLocation(loc) {
       view: 'games',
       itemId: trackId,
       category: validCat,
-      lastHomeView: 'overview',
-      modal
+      lastHomeView: 'overview'
     };
   }
 
@@ -70,8 +69,7 @@ function parseRouteFromLocation(loc) {
       view: 'grid',
       itemId: null,
       category: validCat,
-      lastHomeView: 'grid',
-      modal
+      lastHomeView: 'grid'
     };
   }
 
@@ -79,8 +77,7 @@ function parseRouteFromLocation(loc) {
     view: 'overview',
     itemId: null,
     category: 'ALL',
-    lastHomeView: 'overview',
-    modal
+    lastHomeView: 'overview'
   };
 }
 

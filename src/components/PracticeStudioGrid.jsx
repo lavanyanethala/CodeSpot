@@ -281,8 +281,8 @@ export default function PracticeStudioGrid({
 
             <div className="p-4 sm:px-5 flex items-center justify-between gap-3">
               <div>
-                <div className="text-[11px] font-medium text-slate-500">Custom Templates</div>
-                <div className="text-2xl font-bold tabular-nums mt-0.5 text-[#111827]">{customTemplates.length}</div>
+                <div className="text-[11px] font-medium text-slate-500">Templates</div>
+                <div className="text-2xl font-bold tabular-nums mt-0.5 text-[#111827]">{FRONTEND_TEMPLATES.length}</div>
               </div>
               <div className="w-10 h-10 rounded-full flex items-center justify-center bg-[#EFEFFE] text-[#5B4DF7]">
                 <Layers className="w-4 h-4" />
@@ -661,13 +661,6 @@ export default function PracticeStudioGrid({
                 className="hover:text-[#FF6B4A] transition-colors cursor-pointer"
               >
                 Open Workspace
-              </button>
-              <button
-                type="button"
-                onClick={onOpenUploadModal}
-                className="hover:text-[#60A5FA] transition-colors cursor-pointer"
-              >
-                Custom Template Builder
               </button>
             </div>
           </div>
