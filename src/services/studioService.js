@@ -630,6 +630,44 @@ export const StudioService = {
 
       for (const p of cachedData?.performers || []) addPerformer(p);
       for (const p of serverData?.performers || []) addPerformer(p);
+
+      // Ensure every user who has registered/logged in locally also appears in Top Performers
+      for (const acc of loadLocalAccounts()) {
+        const accEmail = String(acc.email || '').trim().toLowerCase();
+        const accHandle = String(acc.username || accEmail.split('@')[0] || '').trim().toLowerCase();
+        if (!accEmail && !accHandle) continue;
+        let accProg = null;
+        try {
+          const rawAccProg = localStorage.getItem(`${STORAGE_PROGRESS_PREFIX}_${accEmail || accHandle}`);
+          accProg = rawAccProg ? JSON.parse(rawAccProg) : null;
+        } catch {
+          accProg = null;
+        }
+        const accSolved = Array.from(new Set(((accProg && accProg.solvedChallengeIds) || []).map(String)));
+        const accAttempts = Number(accProg?.totalAttempts) || 0;
+        const accPasses = Number(accProg?.successfulPasses) || 0;
+        const accAccuracy = accAttempts > 0
+          ? Math.min(100, Math.round((accPasses / accAttempts) * 100))
+          : (accSolved.length > 0 ? 100 : 0);
+        addPerformer({
+          id: accEmail || accHandle,
+          name: acc.name || accHandle || 'Learner',
+          username: accHandle,
+          email: accEmail,
+          avatarColor: '#3B66FF',
+          solvedIds: accSolved,
+          solvedCount: accSolved.length,
+          totalAttempts: accAttempts,
+          successfulPasses: accPasses,
+          accuracyPercentage: accAccuracy,
+          streakDays: Number(accProg?.streakDays) || 0,
+          isCurrentUser: Boolean(
+            (user.email && String(user.email).trim().toLowerCase() === accEmail) ||
+            (user.username && String(user.username).trim().toLowerCase() === accHandle)
+          )
+        });
+      }
+
       base.performers = Array.from(seenMap.values());
 
       if (uid) {
