@@ -30,17 +30,16 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
-        background: #f8fafc;
+      font-family: sans-serif;
+      padding: 20px;
+      background: #f8fafc;
       }
-
       .card {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 12px;
-        padding: 16px;
-        color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      color: #0f172a;
       }
     </style>
   </head>
@@ -56,18 +55,17 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
-        background: #f8fafc;
+      font-family: sans-serif;
+      padding: 20px;
+      background: #f8fafc;
       }
-
       /* BUG: Missing dot (.) before class name */
       card {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 12px;
-        padding: 16px;
-        color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      color: #0f172a;
       }
     </style>
   </head>
@@ -97,21 +95,19 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       .badge {
-        display: inline-block;
-        padding: 6px 14px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 700;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
       }
-
       .badge-primary {
-        background: #3b66ff;
-        color: #ffffff;
+      background: #3b66ff;
+      color: #ffffff;
       }
     </style>
   </head>
@@ -124,22 +120,20 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       .badge {
-        display: inline-block;
-        padding: 6px 14px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 700;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
       }
-
       /* BUG: Using #id selector instead of .class selector */
       #badge-primary {
-        background: #3b66ff;
-        color: #ffffff;
+      background: #3b66ff;
+      color: #ffffff;
       }
     </style>
   </head>
@@ -166,21 +160,19 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       .btn {
-        padding: 10px 20px;
-        border: none;
-        border-radius: 10px;
-        font-weight: 700;
-        cursor: pointer;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
       }
-
       .btn.btn-coral {
-        background: #ff6b4a;
-        color: #ffffff;
+      background: #ff6b4a;
+      color: #ffffff;
       }
     </style>
   </head>
@@ -193,22 +185,20 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       .btn {
-        padding: 10px 20px;
-        border: none;
-        border-radius: 10px;
-        font-weight: 700;
-        cursor: pointer;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
       }
-
       /* BUG: Space between .btn and .btn-coral targets a child instead of the same element */
       .btn .btn-coral {
-        background: #ff6b4a;
-        color: #ffffff;
+      background: #ff6b4a;
+      color: #ffffff;
       }
     </style>
   </head>
@@ -237,21 +227,19 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 16px;
+      font-family: sans-serif;
+      padding: 16px;
       }
-
       .nav {
-        background: #0f172a;
-        padding: 12px 16px;
-        border-radius: 10px;
+      background: #0f172a;
+      padding: 12px 16px;
+      border-radius: 10px;
       }
-
       .nav a {
-        color: #ffffff;
-        margin-right: 14px;
-        text-decoration: none;
-        font-weight: 600;
+      color: #ffffff;
+      margin-right: 14px;
+      text-decoration: none;
+      font-weight: 600;
       }
     </style>
   </head>
@@ -270,22 +258,20 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 16px;
+      font-family: sans-serif;
+      padding: 16px;
       }
-
       .nav {
-        background: #0f172a;
-        padding: 12px 16px;
-        border-radius: 10px;
+      background: #0f172a;
+      padding: 12px 16px;
+      border-radius: 10px;
       }
-
       /* BUG: Comma targets .nav AND all <a> tags everywhere */
       .nav, a {
-        color: #ffffff;
-        margin-right: 14px;
-        text-decoration: none;
-        font-weight: 600;
+      color: #ffffff;
+      margin-right: 14px;
+      text-decoration: none;
+      font-weight: 600;
       }
     </style>
   </head>
@@ -318,24 +304,21 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       .feature-card {
-        background: #eef2ff;
-        padding: 16px;
-        border-radius: 12px;
+      background: #eef2ff;
+      padding: 16px;
+      border-radius: 12px;
       }
-
       .feature-card h3 {
-        color: #1e3a8a;
-        margin: 0 0 6px;
+      color: #1e3a8a;
+      margin: 0 0 6px;
       }
-
       .feature-card p {
-        color: #475569;
-        margin: 0;
+      color: #475569;
+      margin: 0;
       }
     </style>
   </head>
@@ -353,25 +336,22 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       .feature-card {
-        background: #eef2ff;
-        padding: 16px;
-        border-radius: 12px;
+      background: #eef2ff;
+      padding: 16px;
+      border-radius: 12px;
       }
-
       .feature-card h3 {
-        color: #1e3a8a;
-        margin: 0 0 6px;
+      color: #1e3a8a;
+      margin: 0 0 6px;
       }
-
       /* BUG: Missing .feature-card parent selector */
       p {
-        color: #475569;
-        margin: 0;
+      color: #475569;
+      margin: 0;
       }
     </style>
   </head>
@@ -403,29 +383,26 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        display: flex;
-        gap: 16px;
-        padding: 16px;
+      font-family: sans-serif;
+      display: flex;
+      gap: 16px;
+      padding: 16px;
       }
-
       .sidebar {
-        background: #0f172a;
-        padding: 14px;
-        border-radius: 10px;
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 10px;
       }
-
       .sidebar ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
+      list-style: none;
+      padding: 0;
+      margin: 0;
       }
-
       .sidebar ul li a {
-        color: #38bdf8;
-        text-decoration: none;
-        display: block;
-        padding: 4px 0;
+      color: #38bdf8;
+      text-decoration: none;
+      display: block;
+      padding: 4px 0;
       }
     </style>
   </head>
@@ -450,30 +427,27 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        display: flex;
-        gap: 16px;
-        padding: 16px;
+      font-family: sans-serif;
+      display: flex;
+      gap: 16px;
+      padding: 16px;
       }
-
       .sidebar {
-        background: #0f172a;
-        padding: 14px;
-        border-radius: 10px;
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 10px;
       }
-
       .sidebar ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
+      list-style: none;
+      padding: 0;
+      margin: 0;
       }
-
       /* BUG: Typo in descendant chain (.sidebar ul il a) */
       .sidebar ul il a {
-        color: #38bdf8;
-        text-decoration: none;
-        display: block;
-        padding: 4px 0;
+      color: #38bdf8;
+      text-decoration: none;
+      display: block;
+      padding: 4px 0;
       }
     </style>
   </head>
@@ -514,21 +488,19 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 24px;
+      font-family: sans-serif;
+      padding: 24px;
       }
-
       .cta-btn {
-        background: #3b66ff;
-        color: #fff;
-        border: none;
-        padding: 10px 18px;
-        border-radius: 999px;
-        cursor: pointer;
+      background: #3b66ff;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
       }
-
       .cta-btn:hover {
-        background: #ff6b4a;
+      background: #ff6b4a;
       }
     </style>
   </head>
@@ -541,22 +513,20 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 24px;
+      font-family: sans-serif;
+      padding: 24px;
       }
-
       .cta-btn {
-        background: #3b66ff;
-        color: #fff;
-        border: none;
-        padding: 10px 18px;
-        border-radius: 999px;
-        cursor: pointer;
+      background: #3b66ff;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
       }
-
       /* BUG: Space before :hover targets children instead of the button */
       .cta-btn :hover {
-        background: #ff6b4a;
+      background: #ff6b4a;
       }
     </style>
   </head>
@@ -583,20 +553,18 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 24px;
+      font-family: sans-serif;
+      padding: 24px;
       }
-
       .info-card {
-        padding: 16px;
-        border: 2px solid #e2e8f0;
-        border-radius: 14px;
-        transition: all 0.2s ease;
+      padding: 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      transition: all 0.2s ease;
       }
-
       .info-card:hover {
-        border-color: #3b66ff;
-        transform: translateY(-4px);
+      border-color: #3b66ff;
+      transform: translateY(-4px);
       }
     </style>
   </head>
@@ -612,21 +580,19 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 24px;
+      font-family: sans-serif;
+      padding: 24px;
       }
-
       .info-card {
-        padding: 16px;
-        border: 2px solid #e2e8f0;
-        border-radius: 14px;
-        transition: all 0.2s ease;
+      padding: 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      transition: all 0.2s ease;
       }
-
       /* BUG: Pseudo-class uses single colon (:hover), not ::hover */
       .info-card::hover {
-        border-color: #3b66ff;
-        transform: translateY(-4px);
+      border-color: #3b66ff;
+      transform: translateY(-4px);
       }
     </style>
   </head>
@@ -656,27 +622,24 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 24px;
+      font-family: sans-serif;
+      padding: 24px;
       }
-
       .tile {
-        padding: 18px;
-        border-radius: 14px;
-        background: #0f172a;
-        color: #fff;
-        cursor: pointer;
+      padding: 18px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #fff;
+      cursor: pointer;
       }
-
       .tile-tag {
-        opacity: 0.2;
-        color: #38bdf8;
-        font-size: 12px;
-        transition: opacity 0.2s;
+      opacity: 0.2;
+      color: #38bdf8;
+      font-size: 12px;
+      transition: opacity 0.2s;
       }
-
       .tile:hover .tile-tag {
-        opacity: 1;
+      opacity: 1;
       }
     </style>
   </head>
@@ -692,28 +655,25 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 24px;
+      font-family: sans-serif;
+      padding: 24px;
       }
-
       .tile {
-        padding: 18px;
-        border-radius: 14px;
-        background: #0f172a;
-        color: #fff;
-        cursor: pointer;
+      padding: 18px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #fff;
+      cursor: pointer;
       }
-
       .tile-tag {
-        opacity: 0.2;
-        color: #38bdf8;
-        font-size: 12px;
-        transition: opacity 0.2s;
+      opacity: 0.2;
+      color: #38bdf8;
+      font-size: 12px;
+      transition: opacity 0.2s;
       }
-
       /* BUG: :hover is on .tile-tag instead of .tile */
       .tile .tile-tag:hover {
-        opacity: 1;
+      opacity: 1;
       }
     </style>
   </head>
@@ -745,11 +705,11 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .banner {
-        background-color: #0f172a;
-        color: #ffffff;
-        padding: 20px;
-        border-radius: 12px;
-        font-family: sans-serif;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      font-family: sans-serif;
       }
     </style>
   </head>
@@ -765,11 +725,11 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .banner {
-        bgcolor: #0f172a;
-        text-color: #ffffff;
-        padding: 20px;
-        border-radius: 12px;
-        font-family: sans-serif;
+      bgcolor: #0f172a;
+      text-color: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      font-family: sans-serif;
       }
     </style>
   </head>
@@ -799,16 +759,15 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 16px;
+      font-family: sans-serif;
+      padding: 16px;
       }
-
       .alert-ok {
-        background-color: #d1fae5;
-        color: #065f46;
-        padding: 12px 16px;
-        border-radius: 10px;
-        font-weight: 600;
+      background-color: #d1fae5;
+      color: #065f46;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
       }
     </style>
   </head>
@@ -821,16 +780,15 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 16px;
+      font-family: sans-serif;
+      padding: 16px;
       }
-
       .alert-ok {
-        background-colour: #d1fae5;
-        colour: #065f46;
-        padding: 12px 16px;
-        border-radius: 10px;
-        font-weight: 600;
+      background-colour: #d1fae5;
+      colour: #065f46;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
       }
     </style>
   </head>
@@ -857,16 +815,15 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 24px;
-        background: #e0f2fe;
+      font-family: sans-serif;
+      padding: 24px;
+      background: #e0f2fe;
       }
-
       .glass-box {
-        background-color: rgba(15, 23, 42, 0.85);
-        color: #f8fafc;
-        padding: 20px;
-        border-radius: 14px;
+      background-color: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      padding: 20px;
+      border-radius: 14px;
       }
     </style>
   </head>
@@ -882,16 +839,15 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 24px;
-        background: #e0f2fe;
+      font-family: sans-serif;
+      padding: 24px;
+      background: #e0f2fe;
       }
-
       .glass-box {
-        background-color: rgba(15, 23, 42);
-        color: #0f172a;
-        padding: 20px;
-        border-radius: 14px;
+      background-color: rgba(15, 23, 42);
+      color: #0f172a;
+      padding: 20px;
+      border-radius: 14px;
       }
     </style>
   </head>
@@ -923,16 +879,17 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .hero {
-        height: 180px;
-        background-color: #1e293b;
-        background-image: url("https://picsum.photos/400/200");
-        background-repeat: no-repeat;
-        border-radius: 12px;
+      height: 180px;
+      background-color: #1e293b;
+      background-image: url("https://picsum.photos/400/200");
+      background-repeat: no-repeat;
+      border-radius: 12px;
       }
     </style>
   </head>
   <body>
-    <div class="hero"></div>
+    <div class="hero">
+    </div>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
@@ -940,16 +897,17 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .hero {
-        height: 180px;
-        background-color: #1e293b;
-        background-image: "https://picsum.photos/400/200";
-        background-repeat: none;
-        border-radius: 12px;
+      height: 180px;
+      background-color: #1e293b;
+      background-image: "https://picsum.photos/400/200";
+      background-repeat: none;
+      border-radius: 12px;
       }
     </style>
   </head>
   <body>
-    <div class="hero"></div>
+    <div class="hero">
+    </div>
   </body>
 </html>`,
     expectedRules: [
@@ -971,18 +929,19 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .banner {
-        height: 200px;
-        background-color: #0f172a;
-        background-image: url("https://picsum.photos/600/300");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        border-radius: 14px;
+      height: 200px;
+      background-color: #0f172a;
+      background-image: url("https://picsum.photos/600/300");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 14px;
       }
     </style>
   </head>
   <body>
-    <div class="banner"></div>
+    <div class="banner">
+    </div>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
@@ -990,18 +949,19 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .banner {
-        height: 200px;
-        background-color: #0f172a;
-        background-image: url("https://picsum.photos/600/300");
-        background-size: full;
-        background-position: middle;
-        background-repeat: no-repeat;
-        border-radius: 14px;
+      height: 200px;
+      background-color: #0f172a;
+      background-image: url("https://picsum.photos/600/300");
+      background-size: full;
+      background-position: middle;
+      background-repeat: no-repeat;
+      border-radius: 14px;
       }
     </style>
   </head>
   <body>
-    <div class="banner"></div>
+    <div class="banner">
+    </div>
   </body>
 </html>`,
     expectedRules: [
@@ -1023,16 +983,16 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .stage {
-        height: 220px;
-        padding: 24px;
-        color: #fff;
-        font-family: sans-serif;
-        border-radius: 16px;
-        background-color: #0f172a;
-        background-image: url("https://picsum.photos/700/350");
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center;
+      height: 220px;
+      padding: 24px;
+      color: #fff;
+      font-family: sans-serif;
+      border-radius: 16px;
+      background-color: #0f172a;
+      background-image: url("https://picsum.photos/700/350");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
       }
     </style>
   </head>
@@ -1047,15 +1007,15 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .stage {
-        height: 220px;
-        padding: 24px;
-        color: #fff;
-        font-family: sans-serif;
-        border-radius: 16px;
-        background-color: #0f172a;
-        background-image: url("https://picsum.photos/700/350");
-        background-size: 100%;
-        background-repeat: repeat-none;
+      height: 220px;
+      padding: 24px;
+      color: #fff;
+      font-family: sans-serif;
+      border-radius: 16px;
+      background-color: #0f172a;
+      background-image: url("https://picsum.photos/700/350");
+      background-size: 100%;
+      background-repeat: repeat-none;
       }
     </style>
   </head>
@@ -1086,10 +1046,10 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .box {
-        font-family: sans-serif;
-        padding: 16px;
-        border: 2px solid #3b66ff;
-        margin: 12px;
+      font-family: sans-serif;
+      padding: 16px;
+      border: 2px solid #3b66ff;
+      margin: 12px;
       }
     </style>
   </head>
@@ -1102,10 +1062,10 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .box {
-        font-family: sans-serif;
-        pading: 16px;
-        border: 2px #3b66ff;
-        margin: 12px;
+      font-family: sans-serif;
+      pading: 16px;
+      border: 2px #3b66ff;
+      margin: 12px;
       }
     </style>
   </head>
@@ -1132,12 +1092,12 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .panel {
-        font-family: sans-serif;
-        width: 320px;
-        padding: 20px;
-        border: 2px solid #cbd5e1;
-        margin: 24px auto;
-        box-sizing: border-box;
+      font-family: sans-serif;
+      width: 320px;
+      padding: 20px;
+      border: 2px solid #cbd5e1;
+      margin: 24px auto;
+      box-sizing: border-box;
       }
     </style>
   </head>
@@ -1150,11 +1110,11 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .panel {
-        font-family: sans-serif;
-        width: 320px;
-        padding: 20px;
-        border: 2px solid #cbd5e1;
-        margin: 24px 0;
+      font-family: sans-serif;
+      width: 320px;
+      padding: 20px;
+      border: 2px solid #cbd5e1;
+      margin: 24px 0;
       }
     </style>
   </head>
@@ -1181,11 +1141,11 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .callout {
-        font-family: sans-serif;
-        background: #fff1ee;
-        padding: 14px 20px;
-        margin-bottom: 16px;
-        border-left: 4px solid #ff6b4a;
+      font-family: sans-serif;
+      background: #fff1ee;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      border-left: 4px solid #ff6b4a;
       }
     </style>
   </head>
@@ -1198,11 +1158,11 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .callout {
-        font-family: sans-serif;
-        background: #fff1ee;
-        padding: 14px 20px;
-        margin-bottom: 16px;
-        border-left: 4px #ff6b4a;
+      font-family: sans-serif;
+      background: #fff1ee;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      border-left: 4px #ff6b4a;
       }
     </style>
   </head>
@@ -1231,10 +1191,10 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .card {
-        font-family: sans-serif;
-        background: #eef2ff;
-        padding: 20px;
-        border-radius: 16px;
+      font-family: sans-serif;
+      background: #eef2ff;
+      padding: 20px;
+      border-radius: 16px;
       }
     </style>
   </head>
@@ -1247,10 +1207,10 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .card {
-        font-family: sans-serif;
-        background: #eef2ff;
-        padding: 20px;
-        border-curve: 16px;
+      font-family: sans-serif;
+      background: #eef2ff;
+      padding: 20px;
+      border-curve: 16px;
       }
     </style>
   </head>
@@ -1277,25 +1237,24 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .avatar {
-        width: 56px;
-        height: 56px;
-        background: #3b66ff;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        font-family: sans-serif;
-        font-weight: 700;
+      width: 56px;
+      height: 56px;
+      background: #3b66ff;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-family: sans-serif;
+      font-weight: 700;
       }
-
       .pill {
-        margin-top: 12px;
-        padding: 8px 18px;
-        background: #ff6b4a;
-        color: #fff;
-        border: none;
-        border-radius: 9999px;
+      margin-top: 12px;
+      padding: 8px 18px;
+      background: #ff6b4a;
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
       }
     </style>
   </head>
@@ -1309,25 +1268,24 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .avatar {
-        width: 56px;
-        height: 56px;
-        background: #3b66ff;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        font-family: sans-serif;
-        font-weight: 700;
+      width: 56px;
+      height: 56px;
+      background: #3b66ff;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-family: sans-serif;
+      font-weight: 700;
       }
-
       .pill {
-        margin-top: 12px;
-        padding: 8px 18px;
-        background: #ff6b4a;
-        color: #fff;
-        border: none;
-        border-radius: 4px;
+      margin-top: 12px;
+      padding: 8px 18px;
+      background: #ff6b4a;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
       }
     </style>
   </head>
@@ -1355,11 +1313,11 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .leaf-card {
-        font-family: sans-serif;
-        background: #ecfdf5;
-        border: 2px solid #10b981;
-        padding: 20px;
-        border-radius: 24px 4px 24px 4px;
+      font-family: sans-serif;
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      padding: 20px;
+      border-radius: 24px 4px 24px 4px;
       }
     </style>
   </head>
@@ -1372,11 +1330,11 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .leaf-card {
-        font-family: sans-serif;
-        background: #ecfdf5;
-        border: 2px solid #10b981;
-        padding: 20px;
-        border-radius: 8px;
+      font-family: sans-serif;
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      padding: 20px;
+      border-radius: 8px;
       }
     </style>
   </head>
@@ -1405,10 +1363,10 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .hero {
-        font-family: sans-serif;
-        text-align: center;
-        padding: 24px;
-        background: #f8fafc;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 24px;
+      background: #f8fafc;
       }
     </style>
   </head>
@@ -1424,10 +1382,10 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .hero {
-        font-family: sans-serif;
-        align: center;
-        padding: 24px;
-        background: #f8fafc;
+      font-family: sans-serif;
+      align: center;
+      padding: 24px;
+      background: #f8fafc;
       }
     </style>
   </head>
@@ -1457,18 +1415,16 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 16px;
+      font-family: sans-serif;
+      padding: 16px;
       }
-
       .title {
-        text-align: center;
+      text-align: center;
       }
-
       .amount {
-        text-align: right;
-        font-weight: 700;
-        color: #3b66ff;
+      text-align: right;
+      font-weight: 700;
+      color: #3b66ff;
       }
     </style>
   </head>
@@ -1482,18 +1438,16 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 16px;
+      font-family: sans-serif;
+      padding: 16px;
       }
-
       .title {
-        text-align: left;
+      text-align: left;
       }
-
       .amount {
-        text-align: left;
-        font-weight: 700;
-        color: #3b66ff;
+      text-align: left;
+      font-weight: 700;
+      color: #3b66ff;
       }
     </style>
   </head>
@@ -1521,18 +1475,16 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       h2 {
-        text-align: center;
+      text-align: center;
       }
-
       .article-body {
-        text-align: justify;
-        line-height: 1.6;
-        color: #334155;
+      text-align: justify;
+      line-height: 1.6;
+      color: #334155;
       }
     </style>
   </head>
@@ -1548,18 +1500,16 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       h2 {
-        text-align: left;
+      text-align: left;
       }
-
       .article-body {
-        text-align: left;
-        line-height: 1.6;
-        color: #334155;
+      text-align: left;
+      line-height: 1.6;
+      color: #334155;
       }
     </style>
   </head>
@@ -1591,10 +1541,10 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .nav-link {
-        font-family: sans-serif;
-        color: #3b66ff;
-        font-weight: 600;
-        text-decoration: none;
+      font-family: sans-serif;
+      color: #3b66ff;
+      font-weight: 600;
+      text-decoration: none;
       }
     </style>
   </head>
@@ -1607,10 +1557,10 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .nav-link {
-        font-family: sans-serif;
-        color: #3b66ff;
-        font-weight: 600;
-        underline: none;
+      font-family: sans-serif;
+      color: #3b66ff;
+      font-weight: 600;
+      underline: none;
       }
     </style>
   </head>
@@ -1637,19 +1587,17 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 16px;
+      font-family: sans-serif;
+      padding: 16px;
       }
-
       .old-price {
-        text-decoration: line-through;
-        color: #94a3b8;
-        margin-right: 8px;
+      text-decoration: line-through;
+      color: #94a3b8;
+      margin-right: 8px;
       }
-
       .new-price {
-        font-weight: 700;
-        color: #10b981;
+      font-weight: 700;
+      color: #10b981;
       }
     </style>
   </head>
@@ -1663,19 +1611,17 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 16px;
+      font-family: sans-serif;
+      padding: 16px;
       }
-
       .old-price {
-        text-decoration: strike-through;
-        color: #94a3b8;
-        margin-right: 8px;
+      text-decoration: strike-through;
+      color: #94a3b8;
+      margin-right: 8px;
       }
-
       .new-price {
-        font-weight: 700;
-        color: #10b981;
+      font-weight: 700;
+      color: #10b981;
       }
     </style>
   </head>
@@ -1703,14 +1649,13 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       .highlight-link {
-        color: #0f172a;
-        font-weight: 700;
-        text-decoration: underline wavy #ff6b4a;
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: underline wavy #ff6b4a;
       }
     </style>
   </head>
@@ -1723,14 +1668,13 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       body {
-        font-family: sans-serif;
-        padding: 20px;
+      font-family: sans-serif;
+      padding: 20px;
       }
-
       .highlight-link {
-        color: #0f172a;
-        font-weight: 700;
-        text-decoration: none;
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
       }
     </style>
   </head>
@@ -1759,14 +1703,14 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .navbar {
-        font-family: sans-serif;
-        background: #0f172a;
-        color: #fff;
-        padding: 12px 18px;
-        border-radius: 10px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+      font-family: sans-serif;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       }
     </style>
   </head>
@@ -1782,12 +1726,12 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .navbar {
-        font-family: sans-serif;
-        background: #0f172a;
-        color: #fff;
-        padding: 12px 18px;
-        border-radius: 10px;
-        display: block;
+      font-family: sans-serif;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: block;
       }
     </style>
   </head>
@@ -1817,14 +1761,14 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .card {
-        font-family: sans-serif;
-        height: 180px;
-        padding: 16px;
-        border: 1px solid #cbd5e1;
-        border-radius: 12px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+      font-family: sans-serif;
+      height: 180px;
+      padding: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       }
     </style>
   </head>
@@ -1843,13 +1787,13 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .card {
-        font-family: sans-serif;
-        height: 180px;
-        padding: 16px;
-        border: 1px solid #cbd5e1;
-        border-radius: 12px;
-        display: flex;
-        flex-direction: row;
+      font-family: sans-serif;
+      height: 180px;
+      padding: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: row;
       }
     </style>
   </head>
@@ -1882,22 +1826,21 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .stage {
-        height: 200px;
-        background: #eef2ff;
-        border-radius: 14px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 12px;
-        font-family: sans-serif;
+      height: 200px;
+      background: #eef2ff;
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-family: sans-serif;
       }
-
       .pill {
-        padding: 10px 16px;
-        background: #3b66ff;
-        color: #fff;
-        border-radius: 10px;
-        font-weight: 700;
+      padding: 10px 16px;
+      background: #3b66ff;
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 700;
       }
     </style>
   </head>
@@ -1913,21 +1856,20 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .stage {
-        height: 200px;
-        background: #eef2ff;
-        border-radius: 14px;
-        display: flex;
-        justify-content: flex-start;
-        align-items: flex-start;
-        font-family: sans-serif;
+      height: 200px;
+      background: #eef2ff;
+      border-radius: 14px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      font-family: sans-serif;
       }
-
       .pill {
-        padding: 10px 16px;
-        background: #3b66ff;
-        color: #fff;
-        border-radius: 10px;
-        font-weight: 700;
+      padding: 10px 16px;
+      background: #3b66ff;
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 700;
       }
     </style>
   </head>
@@ -1959,22 +1901,20 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .row {
-        display: flex;
-        gap: 12px;
-        font-family: sans-serif;
+      display: flex;
+      gap: 12px;
+      font-family: sans-serif;
       }
-
       .box {
-        flex: 1;
-        padding: 16px;
-        background: #dbeafe;
-        border-radius: 10px;
+      flex: 1;
+      padding: 16px;
+      background: #dbeafe;
+      border-radius: 10px;
       }
-
       @media (max-width: 600px) {
-        .row {
-          flex-direction: column;
-        }
+      .row {
+      flex-direction: column;
+      }
       }
     </style>
   </head>
@@ -1990,23 +1930,21 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .row {
-        display: flex;
-        gap: 12px;
-        font-family: sans-serif;
+      display: flex;
+      gap: 12px;
+      font-family: sans-serif;
       }
-
       .box {
-        flex: 1;
-        padding: 16px;
-        background: #dbeafe;
-        border-radius: 10px;
+      flex: 1;
+      padding: 16px;
+      background: #dbeafe;
+      border-radius: 10px;
       }
-
       /* BUG: Missing colon after max-width */
       @media (max-width 600px) {
-        .row {
-          flex-direction: column;
-        }
+      .row {
+      flex-direction: column;
+      }
       }
     </style>
   </head>
@@ -2036,22 +1974,20 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 12px;
-        font-family: sans-serif;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      font-family: sans-serif;
       }
-
       .item {
-        padding: 16px;
-        background: #eef2ff;
-        border-radius: 10px;
+      padding: 16px;
+      background: #eef2ff;
+      border-radius: 10px;
       }
-
       @media (min-width: 768px) {
-        .grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
+      .grid {
+      grid-template-columns: repeat(2, 1fr);
+      }
       }
     </style>
   </head>
@@ -2067,23 +2003,21 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 12px;
-        font-family: sans-serif;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      font-family: sans-serif;
       }
-
       .item {
-        padding: 16px;
-        background: #eef2ff;
-        border-radius: 10px;
+      padding: 16px;
+      background: #eef2ff;
+      border-radius: 10px;
       }
-
       /* BUG: Using max-width instead of min-width for mobile-first tablet */
       @media (max-width: 768px) {
-        .grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
+      .grid {
+      grid-template-columns: repeat(2, 1fr);
+      }
       }
     </style>
   </head>
@@ -2113,28 +2047,25 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .cards {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 12px;
-        font-family: sans-serif;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      font-family: sans-serif;
       }
-
       .card {
-        padding: 16px;
-        background: #ecfdf5;
-        border-radius: 10px;
+      padding: 16px;
+      background: #ecfdf5;
+      border-radius: 10px;
       }
-
       @media (min-width: 768px) {
-        .cards {
-          grid-template-columns: repeat(2, 1fr);
-        }
+      .cards {
+      grid-template-columns: repeat(2, 1fr);
       }
-
+      }
       @media (min-width: 1024px) {
-        .cards {
-          grid-template-columns: repeat(3, 1fr);
-        }
+      .cards {
+      grid-template-columns: repeat(3, 1fr);
+      }
       }
     </style>
   </head>
@@ -2151,24 +2082,21 @@ export const CSS_TEMPLATES = [
   <head>
     <style>
       .cards {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 12px;
-        font-family: sans-serif;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      font-family: sans-serif;
       }
-
       .card {
-        padding: 16px;
-        background: #ecfdf5;
-        border-radius: 10px;
+      padding: 16px;
+      background: #ecfdf5;
+      border-radius: 10px;
       }
-
       @media (min-width: 768px) {
-        .cards {
-          grid-template-columns: repeat(2, 1fr);
-        }
+      .cards {
+      grid-template-columns: repeat(2, 1fr);
       }
-
+      }
       /* TODO: Add @media (min-width: 1024px) for 3 columns */
     </style>
   </head>

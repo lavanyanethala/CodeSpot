@@ -1221,7 +1221,8 @@ export const HTML_TEMPLATES = [
       <p>
         <label for="fb-msg">Feedback:</label>
         <br />
-        <textarea id="fb-msg" rows="4" placeholder="Write your feedback"></textarea>
+        <textarea id="fb-msg" rows="4" placeholder="Write your feedback">
+        </textarea>
       </p>
       <p>
         <label>

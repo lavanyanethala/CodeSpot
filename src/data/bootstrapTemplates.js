@@ -350,13 +350,15 @@ export const BOOTSTRAP_TEMPLATES = [
     errorlessHtml: `<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 rounded">
   <a class="navbar-brand" href="#">CodeSpot</a>
   <button class="navbar-toggler" type="button">
-    <span class="navbar-toggler-icon"></span>
+    <span class="navbar-toggler-icon">
+    </span>
   </button>
 </nav>`,
     starterCode: `<nav class="navbar navbar-expand-lg bg-dark px-3 rounded">
   <a class="navbar-brand" href="#">CodeSpot</a>
   <button class="nav-toggle" type="button">
-    <span class="navbar-toggler-icon"></span>
+    <span class="navbar-toggler-icon">
+    </span>
   </button>
 </nav>`,
     expectedRules: [
@@ -784,10 +786,12 @@ export const BOOTSTRAP_TEMPLATES = [
     </div>
   </div>
   <button class="carousel-control-prev" type="button" data-bs-target="#heroSlide" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon"></span>
+    <span class="carousel-control-prev-icon">
+    </span>
   </button>
   <button class="carousel-control-next" type="button" data-bs-target="#heroSlide" data-bs-slide="next">
-    <span class="carousel-control-next-icon"></span>
+    <span class="carousel-control-next-icon">
+    </span>
   </button>
 </div>`,
     starterCode: `<div id="heroSlide" class="carousel slide bg-primary text-white rounded p-4 position-relative">
@@ -797,10 +801,12 @@ export const BOOTSTRAP_TEMPLATES = [
     </div>
   </div>
   <button class="carousel-control-prev" type="button" data-target="#heroSlide" data-slide="prev">
-    <span class="carousel-control-prev-icon"></span>
+    <span class="carousel-control-prev-icon">
+    </span>
   </button>
   <button class="carousel-control-next" type="button" data-target="#heroSlide" data-slide="next">
-    <span class="carousel-control-next-icon"></span>
+    <span class="carousel-control-next-icon">
+    </span>
   </button>
 </div>`,
     expectedRules: [
@@ -819,7 +825,8 @@ export const BOOTSTRAP_TEMPLATES = [
     objective: 'Include `carousel-indicators` and `carousel-caption` on the active slide.',
     errorlessHtml: `<div id="capCarousel" class="carousel slide bg-dark text-white rounded p-4">
   <div class="carousel-indicators">
-    <button type="button" data-bs-target="#capCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#capCarousel" data-bs-slide-to="0" class="active">
+    </button>
   </div>
   <div class="carousel-inner">
     <div class="carousel-item active text-center py-5">
@@ -832,7 +839,8 @@ export const BOOTSTRAP_TEMPLATES = [
 </div>`,
     starterCode: `<div id="capCarousel" class="carousel slide bg-dark text-white rounded p-4">
   <div class="indicators">
-    <button type="button" data-bs-target="#capCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#capCarousel" data-bs-slide-to="0" class="active">
+    </button>
   </div>
   <div class="carousel-inner">
     <div class="carousel-item active text-center py-5">
