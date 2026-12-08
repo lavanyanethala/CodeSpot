@@ -593,9 +593,17 @@ export const StudioService = {
         : { performers: [], templateBreakdown: {} };
 
       if (uid) {
-        const existingIdx = base.performers.findIndex(
-          (p) => String(p.id) === uid || (user.email && String(p.email || '').toLowerCase() === String(user.email).toLowerCase())
-        );
+        const userEmail = String(user.email || '').trim().toLowerCase();
+        const userHandle = String(user.username || userEmail.split('@')[0] || '').trim().toLowerCase();
+        const existingIdx = base.performers.findIndex((p) => {
+          const pEmail = String(p.email || '').trim().toLowerCase();
+          const pHandle = String(p.username || '').trim().toLowerCase();
+          return (
+            String(p.id) === uid ||
+            (userEmail && pEmail && pEmail === userEmail) ||
+            (userHandle && pHandle && pHandle === userHandle)
+          );
+        });
         const totalAttempts = Number(localProg.totalAttempts) || 0;
         const successfulPasses = Number(localProg.successfulPasses) || 0;
         const accuracyPercentage = totalAttempts > 0
@@ -634,7 +642,10 @@ export const StudioService = {
 
         for (const tid of localSolved) {
           const tb = base.templateBreakdown[tid] || { solveCount: 0, solvers: [] };
-          const alreadyListed = (tb.solvers || []).some((s) => String(s.id) === uid);
+          const userHandle = String(user.username || String(user.email || '').split('@')[0] || '').trim().toLowerCase();
+          const alreadyListed = (tb.solvers || []).some(
+            (s) => String(s.id) === uid || (userHandle && String(s.username || '').trim().toLowerCase() === userHandle)
+          );
           if (!alreadyListed) {
             base.templateBreakdown[tid] = {
               solveCount: (tb.solveCount || 0) + 1,
