@@ -731,53 +731,8 @@ export default function VsCodeEditor({
               <CheckCircle2 className="w-3 h-3" />
               <span>0 Mistakes • Fixed</span>
             </span>
-          ) : mistakes.length > 0 ? (
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#FFA28D] shrink-0">
-              <AlertTriangle className="w-3 h-3 text-[#FF6B4A]" />
-              <span>Click pill to jump</span>
-            </span>
           ) : null}
         </div>
-
-        {highlightEnabled && (
-          <div className="h-8 px-3 border-t border-white/[0.04] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-            {mistakes.length === 0 ? (
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
-                <CheckCircle2 className="w-3 h-3 shrink-0" />
-                <span>All highlighted syntax and rule checks look clean</span>
-              </span>
-            ) : (
-              mistakes.map((m) => {
-                const style = getMistakeStyle(m.kind);
-                const kindTitle =
-                  m.kind === 'css'
-                    ? 'CSS Property'
-                    : m.kind === 'tag'
-                      ? 'Tag Mistake'
-                      : m.kind === 'attribute'
-                        ? 'Attribute'
-                        : 'Class';
-                const shortLabel = m.shortLabel || (m.severity === 'error' ? m.message : kindTitle);
-                const isCursorLine = m.line === cursorPos.line;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => jumpToLine(m.line, m.col)}
-                    title={`${m.message}${m.hint ? ` — Tip: ${m.hint}` : ''}`}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-mono shrink-0 transition-all cursor-pointer ${style.chip} ${
-                      isCursorLine ? 'ring-1 ring-white/40 font-semibold' : ''
-                    }`}
-                  >
-                    <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
-                    <span className="font-bold">Ln {m.line}</span>
-                    <span className="opacity-90 truncate max-w-[210px]">· {shortLabel}</span>
-                  </button>
-                );
-              })
-            )}
-          </div>
-        )}
       </div>
 
       {/* 3. EDITOR WORKSPACE */}
