@@ -26,18 +26,58 @@ export const CSS_TEMPLATES = [
     summary: 'Fix a CSS class selector missing the leading dot (.) so the card styles apply.',
     objective: 'Change `card {` to `.card {` in the <style> block.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; background: #f8fafc; }
-  .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; color: #0f172a; }
-</style></head>
-<body><div class="card"><h3>Class Selector</h3><p>Styled with .card</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        background: #f8fafc;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 16px;
+        color: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h3>Class Selector</h3>
+      <p>Styled with .card</p>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; background: #f8fafc; }
-  /* BUG: Missing dot (.) before class name */
-  card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; color: #0f172a; }
-</style></head>
-<body><div class="card"><h3>Class Selector</h3><p>Styled with .card</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        background: #f8fafc;
+      }
+
+      /* BUG: Missing dot (.) before class name */
+      card {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 16px;
+        color: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h3>Class Selector</h3>
+      <p>Styled with .card</p>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'cls-b1', shortLabel: 'Add . before card', description: 'Use .card { ... } class selector', hint: 'Prefix card with a dot: .card {', pattern: '\\.card\\s*\\{' }
     ],
@@ -53,20 +93,60 @@ export const CSS_TEMPLATES = [
     summary: 'Fix mismatched class names between HTML and CSS for primary and pill badges.',
     objective: 'Match `.badge` and `.badge-primary` in CSS with `<span class="badge badge-primary">`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-  .badge-primary { background: #3b66ff; color: #ffffff; }
-</style></head>
-<body><span class="badge badge-primary">Active Track</span></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .badge-primary {
+        background: #3b66ff;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <span class="badge badge-primary">Active Track</span>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-  /* BUG: Using #id selector instead of .class selector */
-  #badge-primary { background: #3b66ff; color: #ffffff; }
-</style></head>
-<body><span class="badge badge-primary">Active Track</span></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* BUG: Using #id selector instead of .class selector */
+      #badge-primary {
+        background: #3b66ff;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <span class="badge badge-primary">Active Track</span>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'cls-m1', shortLabel: 'Use .badge-primary', description: 'Change #badge-primary to .badge-primary', hint: 'Replace #badge-primary with .badge-primary.', pattern: '\\.badge-primary\\s*\\{', forbidPattern: '#badge-primary' }
     ],
@@ -82,20 +162,60 @@ export const CSS_TEMPLATES = [
     summary: 'Style a button using a chained class selector `.btn.btn-coral` and fix HTML class typos.',
     objective: 'Use `.btn.btn-coral` in CSS and `class="btn btn-coral"` in HTML.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  .btn { padding: 10px 20px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
-  .btn.btn-coral { background: #ff6b4a; color: #ffffff; }
-</style></head>
-<body><button class="btn btn-coral">Start Challenge</button></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn.btn-coral {
+        background: #ff6b4a;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="btn btn-coral">Start Challenge</button>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  .btn { padding: 10px 20px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
-  /* BUG: Space between .btn and .btn-coral targets a child instead of the same element */
-  .btn .btn-coral { background: #ff6b4a; color: #ffffff; }
-</style></head>
-<body><button class="btn btn-coral">Start Challenge</button></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /* BUG: Space between .btn and .btn-coral targets a child instead of the same element */
+      .btn .btn-coral {
+        background: #ff6b4a;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="btn btn-coral">Start Challenge</button>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'cls-h1', shortLabel: 'Chain .btn.btn-coral', description: 'Remove space between .btn and .btn-coral', hint: 'Write .btn.btn-coral { without a space.', pattern: '\\.btn\\.btn-coral\\s*\\{' }
     ],
@@ -113,26 +233,72 @@ export const CSS_TEMPLATES = [
     summary: 'Target only `<a>` tags inside `.nav` without affecting links outside.',
     objective: 'Fix `.nav, a` to `.nav a` so only navbar links turn white.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 16px; }
-  .nav { background: #0f172a; padding: 12px 16px; border-radius: 10px; }
-  .nav a { color: #ffffff; margin-right: 14px; text-decoration: none; font-weight: 600; }
-</style></head>
-<body>
-  <div class="nav"><a href="#">Home</a><a href="#">Docs</a></div>
-  <p><a href="#">External Link</a></p>
-</body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 16px;
+      }
+
+      .nav {
+        background: #0f172a;
+        padding: 12px 16px;
+        border-radius: 10px;
+      }
+
+      .nav a {
+        color: #ffffff;
+        margin-right: 14px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <a href="#">Home</a>
+      <a href="#">Docs</a>
+    </div>
+    <p>
+      <a href="#">External Link</a>
+    </p>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 16px; }
-  .nav { background: #0f172a; padding: 12px 16px; border-radius: 10px; }
-  /* BUG: Comma targets .nav AND all <a> tags everywhere */
-  .nav, a { color: #ffffff; margin-right: 14px; text-decoration: none; font-weight: 600; }
-</style></head>
-<body>
-  <div class="nav"><a href="#">Home</a><a href="#">Docs</a></div>
-  <p><a href="#">External Link</a></p>
-</body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 16px;
+      }
+
+      .nav {
+        background: #0f172a;
+        padding: 12px 16px;
+        border-radius: 10px;
+      }
+
+      /* BUG: Comma targets .nav AND all <a> tags everywhere */
+      .nav, a {
+        color: #ffffff;
+        margin-right: 14px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <a href="#">Home</a>
+      <a href="#">Docs</a>
+    </div>
+    <p>
+      <a href="#">External Link</a>
+    </p>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'desc-b1', shortLabel: 'Use .nav a', description: 'Remove comma to make .nav a a descendant selector', hint: 'Change .nav, a { to .nav a {.', pattern: '\\.nav\\s+a\\s*\\{' }
     ],
@@ -148,22 +314,76 @@ export const CSS_TEMPLATES = [
     summary: 'Style `h3` and `p` inside `.feature-card` using descendant selectors.',
     objective: 'Fix `.feature-card>h3` / missing `.feature-card p` so both heading and paragraph inside `.feature-card` are styled.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  .feature-card { background: #eef2ff; padding: 16px; border-radius: 12px; }
-  .feature-card h3 { color: #1e3a8a; margin: 0 0 6px; }
-  .feature-card p { color: #475569; margin: 0; }
-</style></head>
-<body><div class="feature-card"><div><h3>Fast Preview</h3><p>Updates as you type.</p></div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      .feature-card {
+        background: #eef2ff;
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      .feature-card h3 {
+        color: #1e3a8a;
+        margin: 0 0 6px;
+      }
+
+      .feature-card p {
+        color: #475569;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="feature-card">
+      <div>
+        <h3>Fast Preview</h3>
+        <p>Updates as you type.</p>
+      </div>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  .feature-card { background: #eef2ff; padding: 16px; border-radius: 12px; }
-  .feature-card h3 { color: #1e3a8a; margin: 0 0 6px; }
-  /* BUG: Missing .feature-card parent selector */
-  p { color: #475569; margin: 0; }
-</style></head>
-<body><div class="feature-card"><div><h3>Fast Preview</h3><p>Updates as you type.</p></div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      .feature-card {
+        background: #eef2ff;
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      .feature-card h3 {
+        color: #1e3a8a;
+        margin: 0 0 6px;
+      }
+
+      /* BUG: Missing .feature-card parent selector */
+      p {
+        color: #475569;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="feature-card">
+      <div>
+        <h3>Fast Preview</h3>
+        <p>Updates as you type.</p>
+      </div>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'desc-m1', shortLabel: 'Use .feature-card p', description: 'Scope paragraph styling with .feature-card p', hint: 'Change p { to .feature-card p {.', pattern: '\\.feature-card\\s+p\\s*\\{' }
     ],
@@ -179,28 +399,100 @@ export const CSS_TEMPLATES = [
     summary: 'Style `.sidebar ul li a` without affecting `.content a` links.',
     objective: 'Write `.sidebar ul li a { color: #38bdf8; text-decoration: none; }` and fix the broken selector.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; display: flex; gap: 16px; padding: 16px; }
-  .sidebar { background: #0f172a; padding: 14px; border-radius: 10px; }
-  .sidebar ul { list-style: none; padding: 0; margin: 0; }
-  .sidebar ul li a { color: #38bdf8; text-decoration: none; display: block; padding: 4px 0; }
-</style></head>
-<body>
-  <aside class="sidebar"><ul><li><a href="#">Overview</a></li><li><a href="#">Tasks</a></li></ul></aside>
-  <main class="content"><a href="#">Read Guide</a></main>
-</body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .sidebar {
+        background: #0f172a;
+        padding: 14px;
+        border-radius: 10px;
+      }
+
+      .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .sidebar ul li a {
+        color: #38bdf8;
+        text-decoration: none;
+        display: block;
+        padding: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <ul>
+        <li>
+          <a href="#">Overview</a>
+        </li>
+        <li>
+          <a href="#">Tasks</a>
+        </li>
+      </ul>
+    </aside>
+    <main class="content">
+      <a href="#">Read Guide</a>
+    </main>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; display: flex; gap: 16px; padding: 16px; }
-  .sidebar { background: #0f172a; padding: 14px; border-radius: 10px; }
-  .sidebar ul { list-style: none; padding: 0; margin: 0; }
-  /* BUG: Typo in descendant chain (.sidebar ul il a) */
-  .sidebar ul il a { color: #38bdf8; text-decoration: none; display: block; padding: 4px 0; }
-</style></head>
-<body>
-  <aside class="sidebar"><ul><li><a href="#">Overview</a></li><li><a href="#">Tasks</a></li></ul></aside>
-  <main class="content"><a href="#">Read Guide</a></main>
-</body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .sidebar {
+        background: #0f172a;
+        padding: 14px;
+        border-radius: 10px;
+      }
+
+      .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      /* BUG: Typo in descendant chain (.sidebar ul il a) */
+      .sidebar ul il a {
+        color: #38bdf8;
+        text-decoration: none;
+        display: block;
+        padding: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <ul>
+        <li>
+          <a href="#">Overview</a>
+        </li>
+        <li>
+          <a href="#">Tasks</a>
+        </li>
+      </ul>
+    </aside>
+    <main class="content">
+      <a href="#">Read Guide</a>
+    </main>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'desc-h1', shortLabel: 'Fix .sidebar ul li a', description: 'Fix il typo to li in .sidebar ul li a', hint: 'Change .sidebar ul il a to .sidebar ul li a.', pattern: '\\.sidebar\\s+ul\\s+li\\s+a\\s*\\{' }
     ],
@@ -218,20 +510,60 @@ export const CSS_TEMPLATES = [
     summary: 'Fix a `:hover` pseudo-class syntax typo (space before `:hover` or wrong colon).',
     objective: 'Change `.cta-btn :hover` to `.cta-btn:hover` so the button itself changes color on hover.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 24px; }
-  .cta-btn { background: #3b66ff; color: #fff; border: none; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
-  .cta-btn:hover { background: #ff6b4a; }
-</style></head>
-<body><button class="cta-btn">Hover Me</button></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 24px;
+      }
+
+      .cta-btn {
+        background: #3b66ff;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .cta-btn:hover {
+        background: #ff6b4a;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="cta-btn">Hover Me</button>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 24px; }
-  .cta-btn { background: #3b66ff; color: #fff; border: none; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
-  /* BUG: Space before :hover targets children instead of the button */
-  .cta-btn :hover { background: #ff6b4a; }
-</style></head>
-<body><button class="cta-btn">Hover Me</button></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 24px;
+      }
+
+      .cta-btn {
+        background: #3b66ff;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      /* BUG: Space before :hover targets children instead of the button */
+      .cta-btn :hover {
+        background: #ff6b4a;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="cta-btn">Hover Me</button>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'hov-b1', shortLabel: 'Use .cta-btn:hover', description: 'Remove space before :hover', hint: 'Write .cta-btn:hover { with no space before :hover.', pattern: '\\.cta-btn:hover\\s*\\{' }
     ],
@@ -247,20 +579,64 @@ export const CSS_TEMPLATES = [
     summary: 'Add smooth transition and `:hover` border/transform on `.info-card`.',
     objective: 'Fix `.info-card::hover` (double colon) to `.info-card:hover`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 24px; }
-  .info-card { padding: 16px; border: 2px solid #e2e8f0; border-radius: 14px; transition: all 0.2s ease; }
-  .info-card:hover { border-color: #3b66ff; transform: translateY(-4px); }
-</style></head>
-<body><div class="info-card"><h4>Interactive Card</h4><p>Hover to highlight</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 24px;
+      }
+
+      .info-card {
+        padding: 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 14px;
+        transition: all 0.2s ease;
+      }
+
+      .info-card:hover {
+        border-color: #3b66ff;
+        transform: translateY(-4px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="info-card">
+      <h4>Interactive Card</h4>
+      <p>Hover to highlight</p>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 24px; }
-  .info-card { padding: 16px; border: 2px solid #e2e8f0; border-radius: 14px; transition: all 0.2s ease; }
-  /* BUG: Pseudo-class uses single colon (:hover), not ::hover */
-  .info-card::hover { border-color: #3b66ff; transform: translateY(-4px); }
-</style></head>
-<body><div class="info-card"><h4>Interactive Card</h4><p>Hover to highlight</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 24px;
+      }
+
+      .info-card {
+        padding: 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 14px;
+        transition: all 0.2s ease;
+      }
+
+      /* BUG: Pseudo-class uses single colon (:hover), not ::hover */
+      .info-card::hover {
+        border-color: #3b66ff;
+        transform: translateY(-4px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="info-card">
+      <h4>Interactive Card</h4>
+      <p>Hover to highlight</p>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'hov-m1', shortLabel: 'Use single colon :hover', description: 'Change ::hover to :hover', hint: 'Replace .info-card::hover with .info-card:hover.', pattern: '\\.info-card:hover\\s*\\{', forbidPattern: '::hover' }
     ],
@@ -276,22 +652,78 @@ export const CSS_TEMPLATES = [
     summary: 'Combine `:hover` with a descendant selector (`.tile:hover .tile-tag`) to reveal a badge.',
     objective: 'Fix `.tile .tile-tag:hover` to `.tile:hover .tile-tag` so hovering anywhere on `.tile` reveals `.tile-tag`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 24px; }
-  .tile { padding: 18px; border-radius: 14px; background: #0f172a; color: #fff; cursor: pointer; }
-  .tile-tag { opacity: 0.2; color: #38bdf8; font-size: 12px; transition: opacity 0.2s; }
-  .tile:hover .tile-tag { opacity: 1; }
-</style></head>
-<body><div class="tile"><h4>Hover Card</h4><span class="tile-tag">Unlocked!</span></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 24px;
+      }
+
+      .tile {
+        padding: 18px;
+        border-radius: 14px;
+        background: #0f172a;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .tile-tag {
+        opacity: 0.2;
+        color: #38bdf8;
+        font-size: 12px;
+        transition: opacity 0.2s;
+      }
+
+      .tile:hover .tile-tag {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <h4>Hover Card</h4>
+      <span class="tile-tag">Unlocked!</span>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 24px; }
-  .tile { padding: 18px; border-radius: 14px; background: #0f172a; color: #fff; cursor: pointer; }
-  .tile-tag { opacity: 0.2; color: #38bdf8; font-size: 12px; transition: opacity 0.2s; }
-  /* BUG: :hover is on .tile-tag instead of .tile */
-  .tile .tile-tag:hover { opacity: 1; }
-</style></head>
-<body><div class="tile"><h4>Hover Card</h4><span class="tile-tag">Unlocked!</span></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 24px;
+      }
+
+      .tile {
+        padding: 18px;
+        border-radius: 14px;
+        background: #0f172a;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .tile-tag {
+        opacity: 0.2;
+        color: #38bdf8;
+        font-size: 12px;
+        transition: opacity 0.2s;
+      }
+
+      /* BUG: :hover is on .tile-tag instead of .tile */
+      .tile .tile-tag:hover {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <h4>Hover Card</h4>
+      <span class="tile-tag">Unlocked!</span>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'hov-h1', shortLabel: 'Use .tile:hover .tile-tag', description: 'Move :hover onto .tile', hint: 'Change .tile .tile-tag:hover to .tile:hover .tile-tag.', pattern: '\\.tile:hover\\s+\\.tile-tag\\s*\\{' }
     ],
@@ -309,19 +741,45 @@ export const CSS_TEMPLATES = [
     summary: 'Fix `text-color` (invalid) and `bgcolor` (invalid CSS) to `color` and `background-color`.',
     objective: 'Use `color: #ffffff;` and `background-color: #0f172a;` inside `.banner`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .banner { background-color: #0f172a; color: #ffffff; padding: 20px; border-radius: 12px; font-family: sans-serif; }
-</style></head>
-<body><div class="banner"><h3>Dark Banner</h3><p>Readable contrast</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .banner {
+        background-color: #0f172a;
+        color: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        font-family: sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      <h3>Dark Banner</h3>
+      <p>Readable contrast</p>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .banner {
-    bgcolor: #0f172a;
-    text-color: #ffffff;
-    padding: 20px; border-radius: 12px; font-family: sans-serif;
-  }
-</style></head>
-<body><div class="banner"><h3>Dark Banner</h3><p>Readable contrast</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .banner {
+        bgcolor: #0f172a;
+        text-color: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        font-family: sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      <h3>Dark Banner</h3>
+      <p>Readable contrast</p>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'clr-b1', shortLabel: 'Use background-color and color', description: 'Replace bgcolor and text-color with background-color and color', hint: 'Use background-color: #0f172a; and color: #ffffff;.', allPatterns: ['background-color\\s*:', '(?:^|[;\\s{])color\\s*:'], forbidPattern: '\\b(bgcolor|text-color)\\s*:' }
     ],
@@ -337,17 +795,49 @@ export const CSS_TEMPLATES = [
     summary: 'Apply accessible foreground and background colors to success and warning alerts.',
     objective: 'Fix `background-colour` spelling and set `color: #065f46;` on `.alert-ok`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 16px; }
-  .alert-ok { background-color: #d1fae5; color: #065f46; padding: 12px 16px; border-radius: 10px; font-weight: 600; }
-</style></head>
-<body><div class="alert-ok">All checks passed!</div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 16px;
+      }
+
+      .alert-ok {
+        background-color: #d1fae5;
+        color: #065f46;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="alert-ok">All checks passed!</div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 16px; }
-  .alert-ok { background-colour: #d1fae5; colour: #065f46; padding: 12px 16px; border-radius: 10px; font-weight: 600; }
-</style></head>
-<body><div class="alert-ok">All checks passed!</div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 16px;
+      }
+
+      .alert-ok {
+        background-colour: #d1fae5;
+        colour: #065f46;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="alert-ok">All checks passed!</div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'clr-m1', shortLabel: 'Fix American spelling color', description: 'Replace colour with color', hint: 'Use background-color and color (no "u").', allPatterns: ['background-color\\s*:', '(?:^|[;\\s{])color\\s*:'], forbidPattern: 'colour' }
     ],
@@ -363,17 +853,55 @@ export const CSS_TEMPLATES = [
     summary: 'Use `rgba()` for a translucent overlay card and high-contrast text.',
     objective: 'Fix `rgb(15, 23, 42, 0.85)` to `rgba(15, 23, 42, 0.85)` and set `color: #f8fafc;`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 24px; background: #e0f2fe; }
-  .glass-box { background-color: rgba(15, 23, 42, 0.85); color: #f8fafc; padding: 20px; border-radius: 14px; }
-</style></head>
-<body><div class="glass-box"><h4>Translucent Card</h4><p>85% dark slate background</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 24px;
+        background: #e0f2fe;
+      }
+
+      .glass-box {
+        background-color: rgba(15, 23, 42, 0.85);
+        color: #f8fafc;
+        padding: 20px;
+        border-radius: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glass-box">
+      <h4>Translucent Card</h4>
+      <p>85% dark slate background</p>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 24px; background: #e0f2fe; }
-  .glass-box { background-color: rgba(15, 23, 42); color: #0f172a; padding: 20px; border-radius: 14px; }
-</style></head>
-<body><div class="glass-box"><h4>Translucent Card</h4><p>85% dark slate background</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 24px;
+        background: #e0f2fe;
+      }
+
+      .glass-box {
+        background-color: rgba(15, 23, 42);
+        color: #0f172a;
+        padding: 20px;
+        border-radius: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glass-box">
+      <h4>Translucent Card</h4>
+      <p>85% dark slate background</p>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'clr-h1', shortLabel: 'Use 4-arg rgba() & light text', description: 'Set rgba(15, 23, 42, 0.85) and light color #f8fafc', hint: 'Use background-color: rgba(15, 23, 42, 0.85); and color: #f8fafc;.', allPatterns: ['rgba\\(\\s*15\\s*,\\s*23\\s*,\\s*42\\s*,\\s*0\\.85\\s*\\)', 'color\\s*:\\s*#f8fafc'] }
     ],
@@ -391,21 +919,39 @@ export const CSS_TEMPLATES = [
     summary: 'Fix `background-image` URL syntax and stop the background from repeating.',
     objective: 'Set `background-image: url("https://picsum.photos/400/200");` and `background-repeat: no-repeat;`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .hero { height: 180px; background-color: #1e293b; background-image: url("https://picsum.photos/400/200"); background-repeat: no-repeat; border-radius: 12px; }
-</style></head>
-<body><div class="hero"></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .hero {
+        height: 180px;
+        background-color: #1e293b;
+        background-image: url("https://picsum.photos/400/200");
+        background-repeat: no-repeat;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero"></div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .hero {
-    height: 180px;
-    background-color: #1e293b;
-    background-image: "https://picsum.photos/400/200";
-    background-repeat: none;
-    border-radius: 12px;
-  }
-</style></head>
-<body><div class="hero"></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .hero {
+        height: 180px;
+        background-color: #1e293b;
+        background-image: "https://picsum.photos/400/200";
+        background-repeat: none;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero"></div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'bg-b1', shortLabel: 'Use url(...) & no-repeat', description: 'Wrap image in url(...) and use no-repeat', hint: 'Use background-image: url("https://picsum.photos/400/200"); and background-repeat: no-repeat;.', allPatterns: ['background-image\\s*:\\s*url\\(', 'background-repeat\\s*:\\s*no-repeat'] }
     ],
@@ -421,23 +967,43 @@ export const CSS_TEMPLATES = [
     summary: 'Make a hero background image fill the container cleanly without stretching.',
     objective: 'Set `background-size: cover;` and `background-position: center;`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .banner { height: 200px; background-color: #0f172a; background-image: url("https://picsum.photos/600/300"); background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 14px; }
-</style></head>
-<body><div class="banner"></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .banner {
+        height: 200px;
+        background-color: #0f172a;
+        background-image: url("https://picsum.photos/600/300");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        border-radius: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner"></div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .banner {
-    height: 200px;
-    background-color: #0f172a;
-    background-image: url("https://picsum.photos/600/300");
-    background-size: full;
-    background-position: middle;
-    background-repeat: no-repeat;
-    border-radius: 14px;
-  }
-</style></head>
-<body><div class="banner"></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .banner {
+        height: 200px;
+        background-color: #0f172a;
+        background-image: url("https://picsum.photos/600/300");
+        background-size: full;
+        background-position: middle;
+        background-repeat: no-repeat;
+        border-radius: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner"></div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'bg-m1', shortLabel: 'Use cover and center', description: 'Set background-size: cover and background-position: center', hint: 'Replace full with cover and middle with center.', allPatterns: ['background-size\\s*:\\s*cover', 'background-position\\s*:\\s*center'] }
     ],
@@ -453,21 +1019,52 @@ export const CSS_TEMPLATES = [
     summary: 'Configure color, image, size, repeat, and position together on a hero card.',
     objective: 'Set `background-color`, `background-image`, `background-size: cover`, `background-repeat: no-repeat`, and `background-position: center`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .stage { height: 220px; padding: 24px; color: #fff; font-family: sans-serif; border-radius: 16px; background-color: #0f172a; background-image: url("https://picsum.photos/700/350"); background-size: cover; background-repeat: no-repeat; background-position: center; }
-</style></head>
-<body><div class="stage"><h3>Hero Stage</h3></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .stage {
+        height: 220px;
+        padding: 24px;
+        color: #fff;
+        font-family: sans-serif;
+        border-radius: 16px;
+        background-color: #0f172a;
+        background-image: url("https://picsum.photos/700/350");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <h3>Hero Stage</h3>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .stage {
-    height: 220px; padding: 24px; color: #fff; font-family: sans-serif; border-radius: 16px;
-    background-color: #0f172a;
-    background-image: url("https://picsum.photos/700/350");
-    background-size: 100%;
-    background-repeat: repeat-none;
-  }
-</style></head>
-<body><div class="stage"><h3>Hero Stage</h3></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .stage {
+        height: 220px;
+        padding: 24px;
+        color: #fff;
+        font-family: sans-serif;
+        border-radius: 16px;
+        background-color: #0f172a;
+        background-image: url("https://picsum.photos/700/350");
+        background-size: 100%;
+        background-repeat: repeat-none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <h3>Hero Stage</h3>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'bg-h1', shortLabel: 'Set all 5 background properties', description: 'Use cover, no-repeat, and center position', hint: 'Set background-size: cover; background-repeat: no-repeat; background-position: center;.', allPatterns: ['background-color\\s*:', 'background-image\\s*:', 'background-size\\s*:\\s*cover', 'background-repeat\\s*:\\s*no-repeat', 'background-position\\s*:\\s*center'] }
     ],
@@ -485,15 +1082,37 @@ export const CSS_TEMPLATES = [
     summary: 'Add breathing room inside a card with `padding` and a visible `border`.',
     objective: 'Fix `pading` typo to `padding: 16px;` and `border: 2px solid #3b66ff;`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .box { font-family: sans-serif; padding: 16px; border: 2px solid #3b66ff; margin: 12px; }
-</style></head>
-<body><div class="box">Box Model Card</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .box {
+        font-family: sans-serif;
+        padding: 16px;
+        border: 2px solid #3b66ff;
+        margin: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">Box Model Card</div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .box { font-family: sans-serif; pading: 16px; border: 2px #3b66ff; margin: 12px; }
-</style></head>
-<body><div class="box">Box Model Card</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .box {
+        font-family: sans-serif;
+        pading: 16px;
+        border: 2px #3b66ff;
+        margin: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">Box Model Card</div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'box-b1', shortLabel: 'Fix padding & solid border', description: 'Fix pading → padding and add solid to border', hint: 'Use padding: 16px; and border: 2px solid #3b66ff;.', allPatterns: ['padding\\s*:\\s*16px', 'border\\s*:\\s*2px\\s+solid'], forbidPattern: 'pading' }
     ],
@@ -509,15 +1128,40 @@ export const CSS_TEMPLATES = [
     summary: 'Center a fixed-width card horizontally using `margin: 24px auto;` and `box-sizing: border-box;`.',
     objective: 'Set `margin: 24px auto;` and `box-sizing: border-box;` on `.panel`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .panel { font-family: sans-serif; width: 320px; padding: 20px; border: 2px solid #cbd5e1; margin: 24px auto; box-sizing: border-box; }
-</style></head>
-<body><div class="panel">Centered Box</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .panel {
+        font-family: sans-serif;
+        width: 320px;
+        padding: 20px;
+        border: 2px solid #cbd5e1;
+        margin: 24px auto;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">Centered Box</div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .panel { font-family: sans-serif; width: 320px; padding: 20px; border: 2px solid #cbd5e1; margin: 24px 0; }
-</style></head>
-<body><div class="panel">Centered Box</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .panel {
+        font-family: sans-serif;
+        width: 320px;
+        padding: 20px;
+        border: 2px solid #cbd5e1;
+        margin: 24px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">Centered Box</div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'box-m1', shortLabel: 'Use margin: 24px auto & border-box', description: 'Center with margin: 24px auto and add box-sizing: border-box', hint: 'Set margin: 24px auto; and box-sizing: border-box;.', allPatterns: ['margin\\s*:\\s*24px\\s+auto', 'box-sizing\\s*:\\s*border-box'] }
     ],
@@ -533,15 +1177,39 @@ export const CSS_TEMPLATES = [
     summary: 'Apply directional padding, margin, and a left accent border.',
     objective: 'Set `padding: 14px 20px;`, `margin-bottom: 16px;`, and `border-left: 4px solid #ff6b4a;`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .callout { font-family: sans-serif; background: #fff1ee; padding: 14px 20px; margin-bottom: 16px; border-left: 4px solid #ff6b4a; }
-</style></head>
-<body><div class="callout">Important tip for learners!</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .callout {
+        font-family: sans-serif;
+        background: #fff1ee;
+        padding: 14px 20px;
+        margin-bottom: 16px;
+        border-left: 4px solid #ff6b4a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="callout">Important tip for learners!</div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .callout { font-family: sans-serif; background: #fff1ee; padding: 14px 20px; margin-bottom: 16px; border-left: 4px #ff6b4a; }
-</style></head>
-<body><div class="callout">Important tip for learners!</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .callout {
+        font-family: sans-serif;
+        background: #fff1ee;
+        padding: 14px 20px;
+        margin-bottom: 16px;
+        border-left: 4px #ff6b4a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="callout">Important tip for learners!</div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'box-h1', shortLabel: 'Fix border-left style', description: 'Include solid in border-left: 4px solid #ff6b4a', hint: 'Change border-left: 4px #ff6b4a; to border-left: 4px solid #ff6b4a;.', pattern: 'border-left\\s*:\\s*4px\\s+solid\\s+#ff6b4a' }
     ],
@@ -559,15 +1227,37 @@ export const CSS_TEMPLATES = [
     summary: 'Fix the `border-curve` typo to `border-radius: 16px;`.',
     objective: 'Replace `border-curve: 16px;` with `border-radius: 16px;`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .card { font-family: sans-serif; background: #eef2ff; padding: 20px; border-radius: 16px; }
-</style></head>
-<body><div class="card">Rounded Card</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .card {
+        font-family: sans-serif;
+        background: #eef2ff;
+        padding: 20px;
+        border-radius: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">Rounded Card</div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .card { font-family: sans-serif; background: #eef2ff; padding: 20px; border-curve: 16px; }
-</style></head>
-<body><div class="card">Rounded Card</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .card {
+        font-family: sans-serif;
+        background: #eef2ff;
+        padding: 20px;
+        border-curve: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">Rounded Card</div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'rad-b1', shortLabel: 'Use border-radius: 16px', description: 'Replace border-curve with border-radius', hint: 'Change border-curve: 16px; to border-radius: 16px;.', pattern: 'border-radius\\s*:\\s*16px', forbidPattern: 'border-curve' }
     ],
@@ -583,17 +1273,69 @@ export const CSS_TEMPLATES = [
     summary: 'Turn a square box into a circle (`50%`) and a button into a pill (`9999px`).',
     objective: 'Set `border-radius: 50%;` on `.avatar` and `border-radius: 9999px;` on `.pill`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .avatar { width: 56px; height: 56px; background: #3b66ff; color: #fff; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-family: sans-serif; font-weight: 700; }
-  .pill { margin-top: 12px; padding: 8px 18px; background: #ff6b4a; color: #fff; border: none; border-radius: 9999px; }
-</style></head>
-<body><div class="avatar">CS</div><button class="pill">Pill CTA</button></body></html>`,
+<html>
+  <head>
+    <style>
+      .avatar {
+        width: 56px;
+        height: 56px;
+        background: #3b66ff;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-family: sans-serif;
+        font-weight: 700;
+      }
+
+      .pill {
+        margin-top: 12px;
+        padding: 8px 18px;
+        background: #ff6b4a;
+        color: #fff;
+        border: none;
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="avatar">CS</div>
+    <button class="pill">Pill CTA</button>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .avatar { width: 56px; height: 56px; background: #3b66ff; color: #fff; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-family: sans-serif; font-weight: 700; }
-  .pill { margin-top: 12px; padding: 8px 18px; background: #ff6b4a; color: #fff; border: none; border-radius: 4px; }
-</style></head>
-<body><div class="avatar">CS</div><button class="pill">Pill CTA</button></body></html>`,
+<html>
+  <head>
+    <style>
+      .avatar {
+        width: 56px;
+        height: 56px;
+        background: #3b66ff;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-family: sans-serif;
+        font-weight: 700;
+      }
+
+      .pill {
+        margin-top: 12px;
+        padding: 8px 18px;
+        background: #ff6b4a;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="avatar">CS</div>
+    <button class="pill">Pill CTA</button>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'rad-m1', shortLabel: 'Use 50% and 9999px', description: 'Set 50% on .avatar and 9999px on .pill', hint: 'Use border-radius: 50%; for .avatar and border-radius: 9999px; for .pill.', allPatterns: ['\\.avatar[\\s\\S]*?border-radius\\s*:\\s*50%', '\\.pill[\\s\\S]*?border-radius\\s*:\\s*9999px'] }
     ],
@@ -609,15 +1351,39 @@ export const CSS_TEMPLATES = [
     summary: 'Apply different radii to top-left/bottom-right vs top-right/bottom-left.',
     objective: 'Set `border-radius: 24px 4px 24px 4px;` on `.leaf-card`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .leaf-card { font-family: sans-serif; background: #ecfdf5; border: 2px solid #10b981; padding: 20px; border-radius: 24px 4px 24px 4px; }
-</style></head>
-<body><div class="leaf-card">Asymmetric Corners</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .leaf-card {
+        font-family: sans-serif;
+        background: #ecfdf5;
+        border: 2px solid #10b981;
+        padding: 20px;
+        border-radius: 24px 4px 24px 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="leaf-card">Asymmetric Corners</div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .leaf-card { font-family: sans-serif; background: #ecfdf5; border: 2px solid #10b981; padding: 20px; border-radius: 8px; }
-</style></head>
-<body><div class="leaf-card">Asymmetric Corners</div></body></html>`,
+<html>
+  <head>
+    <style>
+      .leaf-card {
+        font-family: sans-serif;
+        background: #ecfdf5;
+        border: 2px solid #10b981;
+        padding: 20px;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="leaf-card">Asymmetric Corners</div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'rad-h1', shortLabel: 'Use 4-corner radius', description: 'Set border-radius: 24px 4px 24px 4px', hint: 'Change border-radius: 8px; to border-radius: 24px 4px 24px 4px;.', pattern: 'border-radius\\s*:\\s*24px\\s+4px\\s+24px\\s+4px' }
     ],
@@ -635,15 +1401,43 @@ export const CSS_TEMPLATES = [
     summary: 'Fix `align: center;` to `text-align: center;`.',
     objective: 'Replace `align: center;` with `text-align: center;` inside `.hero`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .hero { font-family: sans-serif; text-align: center; padding: 24px; background: #f8fafc; }
-</style></head>
-<body><div class="hero"><h2>Centered Title</h2><p>Subtitle text</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .hero {
+        font-family: sans-serif;
+        text-align: center;
+        padding: 24px;
+        background: #f8fafc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <h2>Centered Title</h2>
+      <p>Subtitle text</p>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .hero { font-family: sans-serif; align: center; padding: 24px; background: #f8fafc; }
-</style></head>
-<body><div class="hero"><h2>Centered Title</h2><p>Subtitle text</p></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .hero {
+        font-family: sans-serif;
+        align: center;
+        padding: 24px;
+        background: #f8fafc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <h2>Centered Title</h2>
+      <p>Subtitle text</p>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'ta-b1', shortLabel: 'Use text-align: center', description: 'Replace align: center with text-align: center', hint: 'Change align: center; to text-align: center;.', pattern: 'text-align\\s*:\\s*center', forbidPattern: '(?:^|[;\\s{])align\\s*:' }
     ],
@@ -659,19 +1453,55 @@ export const CSS_TEMPLATES = [
     summary: 'Align a price right and a title left inside a summary box.',
     objective: 'Set `text-align: right;` on `.amount` and `text-align: center;` on `.title`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 16px; }
-  .title { text-align: center; }
-  .amount { text-align: right; font-weight: 700; color: #3b66ff; }
-</style></head>
-<body><h3 class="title">Invoice</h3><p class="amount">$29.00</p></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 16px;
+      }
+
+      .title {
+        text-align: center;
+      }
+
+      .amount {
+        text-align: right;
+        font-weight: 700;
+        color: #3b66ff;
+      }
+    </style>
+  </head>
+  <body>
+    <h3 class="title">Invoice</h3>
+    <p class="amount">$29.00</p>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 16px; }
-  .title { text-align: left; }
-  .amount { text-align: left; font-weight: 700; color: #3b66ff; }
-</style></head>
-<body><h3 class="title">Invoice</h3><p class="amount">$29.00</p></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 16px;
+      }
+
+      .title {
+        text-align: left;
+      }
+
+      .amount {
+        text-align: left;
+        font-weight: 700;
+        color: #3b66ff;
+      }
+    </style>
+  </head>
+  <body>
+    <h3 class="title">Invoice</h3>
+    <p class="amount">$29.00</p>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'ta-m1', shortLabel: 'Center title & right-align amount', description: 'Use text-align: center on .title and text-align: right on .amount', hint: 'Update .title to center and .amount to right.', allPatterns: ['\\.title[\\s\\S]*?text-align\\s*:\\s*center', '\\.amount[\\s\\S]*?text-align\\s*:\\s*right'] }
     ],
@@ -687,19 +1517,59 @@ export const CSS_TEMPLATES = [
     summary: 'Use `text-align: justify;` for article body and `text-align: center;` for the heading.',
     objective: 'Set `text-align: center;` on `h2` and `text-align: justify;` on `.article-body`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  h2 { text-align: center; }
-  .article-body { text-align: justify; line-height: 1.6; color: #334155; }
-</style></head>
-<body><h2>Editorial</h2><p class="article-body">Consistent daily practice helps frontend developers build clean layouts, understand responsive breakpoints, and debug CSS faster.</p></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      .article-body {
+        text-align: justify;
+        line-height: 1.6;
+        color: #334155;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Editorial</h2>
+    <p class="article-body">
+      Consistent daily practice helps frontend developers build clean layouts, understand responsive breakpoints, and debug CSS faster.
+    </p>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  h2 { text-align: left; }
-  .article-body { text-align: left; line-height: 1.6; color: #334155; }
-</style></head>
-<body><h2>Editorial</h2><p class="article-body">Consistent daily practice helps frontend developers build clean layouts, understand responsive breakpoints, and debug CSS faster.</p></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      h2 {
+        text-align: left;
+      }
+
+      .article-body {
+        text-align: left;
+        line-height: 1.6;
+        color: #334155;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Editorial</h2>
+    <p class="article-body">
+      Consistent daily practice helps frontend developers build clean layouts, understand responsive breakpoints, and debug CSS faster.
+    </p>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'ta-h1', shortLabel: 'Use center & justify', description: 'Center h2 and justify .article-body', hint: 'Set h2 { text-align: center; } and .article-body { text-align: justify; }.', allPatterns: ['h2[\\s\\S]*?text-align\\s*:\\s*center', '\\.article-body[\\s\\S]*?text-align\\s*:\\s*justify'] }
     ],
@@ -717,15 +1587,37 @@ export const CSS_TEMPLATES = [
     summary: 'Remove the default underline on `.nav-link` using `text-decoration: none;`.',
     objective: 'Fix `underline: none;` to `text-decoration: none;`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .nav-link { font-family: sans-serif; color: #3b66ff; font-weight: 600; text-decoration: none; }
-</style></head>
-<body><a class="nav-link" href="#">Open Workspace</a></body></html>`,
+<html>
+  <head>
+    <style>
+      .nav-link {
+        font-family: sans-serif;
+        color: #3b66ff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="nav-link" href="#">Open Workspace</a>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .nav-link { font-family: sans-serif; color: #3b66ff; font-weight: 600; underline: none; }
-</style></head>
-<body><a class="nav-link" href="#">Open Workspace</a></body></html>`,
+<html>
+  <head>
+    <style>
+      .nav-link {
+        font-family: sans-serif;
+        color: #3b66ff;
+        font-weight: 600;
+        underline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="nav-link" href="#">Open Workspace</a>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'dec-b1', shortLabel: 'Use text-decoration: none', description: 'Replace underline: none with text-decoration: none', hint: 'Change underline: none; to text-decoration: none;.', pattern: 'text-decoration\\s*:\\s*none', forbidPattern: '\\bunderline\\s*:' }
     ],
@@ -741,19 +1633,57 @@ export const CSS_TEMPLATES = [
     summary: 'Use `line-through` on `.old-price` and `underline` on `.link:hover`.',
     objective: 'Fix `strike-through` to `line-through` on `.old-price`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 16px; }
-  .old-price { text-decoration: line-through; color: #94a3b8; margin-right: 8px; }
-  .new-price { font-weight: 700; color: #10b981; }
-</style></head>
-<body><span class="old-price">$49</span><span class="new-price">$19</span></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 16px;
+      }
+
+      .old-price {
+        text-decoration: line-through;
+        color: #94a3b8;
+        margin-right: 8px;
+      }
+
+      .new-price {
+        font-weight: 700;
+        color: #10b981;
+      }
+    </style>
+  </head>
+  <body>
+    <span class="old-price">$49</span>
+    <span class="new-price">$19</span>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 16px; }
-  .old-price { text-decoration: strike-through; color: #94a3b8; margin-right: 8px; }
-  .new-price { font-weight: 700; color: #10b981; }
-</style></head>
-<body><span class="old-price">$49</span><span class="new-price">$19</span></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 16px;
+      }
+
+      .old-price {
+        text-decoration: strike-through;
+        color: #94a3b8;
+        margin-right: 8px;
+      }
+
+      .new-price {
+        font-weight: 700;
+        color: #10b981;
+      }
+    </style>
+  </head>
+  <body>
+    <span class="old-price">$49</span>
+    <span class="new-price">$19</span>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'dec-m1', shortLabel: 'Use line-through', description: 'Replace strike-through with line-through', hint: 'Change text-decoration: strike-through; to text-decoration: line-through;.', pattern: 'text-decoration\\s*:\\s*line-through' }
     ],
@@ -769,17 +1699,45 @@ export const CSS_TEMPLATES = [
     summary: 'Style a highlighted word with `text-decoration: underline wavy #ff6b4a;`.',
     objective: 'Set `text-decoration: underline wavy #ff6b4a;` on `.highlight-link`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  .highlight-link { color: #0f172a; font-weight: 700; text-decoration: underline wavy #ff6b4a; }
-</style></head>
-<body><a class="highlight-link" href="#">Interactive Docs</a></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      .highlight-link {
+        color: #0f172a;
+        font-weight: 700;
+        text-decoration: underline wavy #ff6b4a;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="highlight-link" href="#">Interactive Docs</a>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  body { font-family: sans-serif; padding: 20px; }
-  .highlight-link { color: #0f172a; font-weight: 700; text-decoration: none; }
-</style></head>
-<body><a class="highlight-link" href="#">Interactive Docs</a></body></html>`,
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      .highlight-link {
+        color: #0f172a;
+        font-weight: 700;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="highlight-link" href="#">Interactive Docs</a>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'dec-h1', shortLabel: 'Use underline wavy #ff6b4a', description: 'Set text-decoration: underline wavy #ff6b4a', hint: 'Change text-decoration: none; to text-decoration: underline wavy #ff6b4a;.', pattern: 'text-decoration\\s*:\\s*underline\\s+wavy\\s+#ff6b4a' }
     ],
@@ -797,15 +1755,49 @@ export const CSS_TEMPLATES = [
     summary: 'Turn a stacked navbar into a horizontal row using `display: flex`, `justify-content: space-between`, and `align-items: center`.',
     objective: 'Fix `display: inline;` to `display: flex;` and add `justify-content: space-between; align-items: center;`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .navbar { font-family: sans-serif; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
-</style></head>
-<body><div class="navbar"><strong>CodeSpot</strong><span>Login</span></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .navbar {
+        font-family: sans-serif;
+        background: #0f172a;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <strong>CodeSpot</strong>
+      <span>Login</span>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .navbar { font-family: sans-serif; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 10px; display: block; }
-</style></head>
-<body><div class="navbar"><strong>CodeSpot</strong><span>Login</span></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .navbar {
+        font-family: sans-serif;
+        background: #0f172a;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 10px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <strong>CodeSpot</strong>
+      <span>Login</span>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'flx-b1', shortLabel: 'Use flex, space-between & center', description: 'Add display: flex, justify-content: space-between, align-items: center', hint: 'Set display: flex; justify-content: space-between; align-items: center;.', allPatterns: ['display\\s*:\\s*flex', 'justify-content\\s*:\\s*space-between', 'align-items\\s*:\\s*center'] }
     ],
@@ -821,15 +1813,56 @@ export const CSS_TEMPLATES = [
     summary: 'Use `flex-direction: column` and `justify-content: space-between` so card footers align.',
     objective: 'Set `display: flex; flex-direction: column; justify-content: space-between;` on `.card`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .card { font-family: sans-serif; height: 180px; padding: 16px; border: 1px solid #cbd5e1; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; }
-</style></head>
-<body><div class="card"><div><h4>Flex Card</h4><p>Top content</p></div><strong>Action →</strong></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .card {
+        font-family: sans-serif;
+        height: 180px;
+        padding: 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div>
+        <h4>Flex Card</h4>
+        <p>Top content</p>
+      </div>
+      <strong>Action →</strong>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .card { font-family: sans-serif; height: 180px; padding: 16px; border: 1px solid #cbd5e1; border-radius: 12px; display: flex; flex-direction: row; }
-</style></head>
-<body><div class="card"><div><h4>Flex Card</h4><p>Top content</p></div><strong>Action →</strong></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .card {
+        font-family: sans-serif;
+        height: 180px;
+        padding: 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: row;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div>
+        <h4>Flex Card</h4>
+        <p>Top content</p>
+      </div>
+      <strong>Action →</strong>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'flx-m1', shortLabel: 'Use flex-direction: column', description: 'Set flex-direction: column and justify-content: space-between', hint: 'Change flex-direction: row; to flex-direction: column; justify-content: space-between;.', allPatterns: ['flex-direction\\s*:\\s*column', 'justify-content\\s*:\\s*space-between'] }
     ],
@@ -845,17 +1878,66 @@ export const CSS_TEMPLATES = [
     summary: 'Center items on both axes (`justify-content: center; align-items: center;`) with `gap: 12px;`.',
     objective: 'Set `display: flex; justify-content: center; align-items: center; gap: 12px;` on `.stage`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .stage { height: 200px; background: #eef2ff; border-radius: 14px; display: flex; justify-content: center; align-items: center; gap: 12px; font-family: sans-serif; }
-  .pill { padding: 10px 16px; background: #3b66ff; color: #fff; border-radius: 10px; font-weight: 700; }
-</style></head>
-<body><div class="stage"><div class="pill">HTML</div><div class="pill">CSS</div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .stage {
+        height: 200px;
+        background: #eef2ff;
+        border-radius: 14px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        font-family: sans-serif;
+      }
+
+      .pill {
+        padding: 10px 16px;
+        background: #3b66ff;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="pill">HTML</div>
+      <div class="pill">CSS</div>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .stage { height: 200px; background: #eef2ff; border-radius: 14px; display: flex; justify-content: flex-start; align-items: flex-start; font-family: sans-serif; }
-  .pill { padding: 10px 16px; background: #3b66ff; color: #fff; border-radius: 10px; font-weight: 700; }
-</style></head>
-<body><div class="stage"><div class="pill">HTML</div><div class="pill">CSS</div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .stage {
+        height: 200px;
+        background: #eef2ff;
+        border-radius: 14px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        font-family: sans-serif;
+      }
+
+      .pill {
+        padding: 10px 16px;
+        background: #3b66ff;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="pill">HTML</div>
+      <div class="pill">CSS</div>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'flx-h1', shortLabel: 'Center both axes with gap', description: 'Use justify-content: center, align-items: center, and gap: 12px', hint: 'Set justify-content: center; align-items: center; gap: 12px;.', allPatterns: ['justify-content\\s*:\\s*center', 'align-items\\s*:\\s*center', 'gap\\s*:\\s*12px'] }
     ],
@@ -873,20 +1955,68 @@ export const CSS_TEMPLATES = [
     summary: 'Fix a broken `@media` query syntax so mobile (`max-width: 600px`) stacks vertically.',
     objective: 'Fix `@media (max-width 600px)` (missing colon) to `@media (max-width: 600px)`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .row { display: flex; gap: 12px; font-family: sans-serif; }
-  .box { flex: 1; padding: 16px; background: #dbeafe; border-radius: 10px; }
-  @media (max-width: 600px) { .row { flex-direction: column; } }
-</style></head>
-<body><div class="row"><div class="box">Left</div><div class="box">Right</div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .row {
+        display: flex;
+        gap: 12px;
+        font-family: sans-serif;
+      }
+
+      .box {
+        flex: 1;
+        padding: 16px;
+        background: #dbeafe;
+        border-radius: 10px;
+      }
+
+      @media (max-width: 600px) {
+        .row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <div class="box">Left</div>
+      <div class="box">Right</div>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .row { display: flex; gap: 12px; font-family: sans-serif; }
-  .box { flex: 1; padding: 16px; background: #dbeafe; border-radius: 10px; }
-  /* BUG: Missing colon after max-width */
-  @media (max-width 600px) { .row { flex-direction: column; } }
-</style></head>
-<body><div class="row"><div class="box">Left</div><div class="box">Right</div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .row {
+        display: flex;
+        gap: 12px;
+        font-family: sans-serif;
+      }
+
+      .box {
+        flex: 1;
+        padding: 16px;
+        background: #dbeafe;
+        border-radius: 10px;
+      }
+
+      /* BUG: Missing colon after max-width */
+      @media (max-width 600px) {
+        .row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <div class="box">Left</div>
+      <div class="box">Right</div>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'mq-b1', shortLabel: 'Fix @media (max-width: 600px)', description: 'Add colon inside (max-width: 600px)', hint: 'Change @media (max-width 600px) to @media (max-width: 600px).', pattern: '@media\\s*\\(\\s*max-width\\s*:\\s*600px\\s*\\)' }
     ],
@@ -902,20 +2032,68 @@ export const CSS_TEMPLATES = [
     summary: 'Switch from 1 column on mobile to 2 columns on tablet (`min-width: 768px`).',
     objective: 'Add `@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }`.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; font-family: sans-serif; }
-  .item { padding: 16px; background: #eef2ff; border-radius: 10px; }
-  @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-</style></head>
-<body><div class="grid"><div class="item">Card 1</div><div class="item">Card 2</div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        font-family: sans-serif;
+      }
+
+      .item {
+        padding: 16px;
+        background: #eef2ff;
+        border-radius: 10px;
+      }
+
+      @media (min-width: 768px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <div class="item">Card 1</div>
+      <div class="item">Card 2</div>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; font-family: sans-serif; }
-  .item { padding: 16px; background: #eef2ff; border-radius: 10px; }
-  /* BUG: Using max-width instead of min-width for mobile-first tablet */
-  @media (max-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-</style></head>
-<body><div class="grid"><div class="item">Card 1</div><div class="item">Card 2</div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        font-family: sans-serif;
+      }
+
+      .item {
+        padding: 16px;
+        background: #eef2ff;
+        border-radius: 10px;
+      }
+
+      /* BUG: Using max-width instead of min-width for mobile-first tablet */
+      @media (max-width: 768px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <div class="item">Card 1</div>
+      <div class="item">Card 2</div>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'mq-m1', shortLabel: 'Use @media (min-width: 768px)', description: 'Switch max-width to min-width: 768px', hint: 'Change max-width: 768px to min-width: 768px.', pattern: '@media\\s*\\(\\s*min-width\\s*:\\s*768px\\s*\\)' }
     ],
@@ -931,21 +2109,77 @@ export const CSS_TEMPLATES = [
     summary: 'Configure both Tablet (`768px`) and Desktop (`1024px`) breakpoints for a 1 → 2 → 3 column layout.',
     objective: 'Include `@media (min-width: 768px)` for 2 columns and `@media (min-width: 1024px)` for 3 columns.',
     errorlessHtml: `<!DOCTYPE html>
-<html><head><style>
-  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; font-family: sans-serif; }
-  .card { padding: 16px; background: #ecfdf5; border-radius: 10px; }
-  @media (min-width: 768px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-</style></head>
-<body><div class="cards"><div class="card">1</div><div class="card">2</div><div class="card">3</div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        font-family: sans-serif;
+      }
+
+      .card {
+        padding: 16px;
+        background: #ecfdf5;
+        border-radius: 10px;
+      }
+
+      @media (min-width: 768px) {
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .cards {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cards">
+      <div class="card">1</div>
+      <div class="card">2</div>
+      <div class="card">3</div>
+    </div>
+  </body>
+</html>`,
     starterCode: `<!DOCTYPE html>
-<html><head><style>
-  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; font-family: sans-serif; }
-  .card { padding: 16px; background: #ecfdf5; border-radius: 10px; }
-  @media (min-width: 768px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-  /* TODO: Add @media (min-width: 1024px) for 3 columns */
-</style></head>
-<body><div class="cards"><div class="card">1</div><div class="card">2</div><div class="card">3</div></div></body></html>`,
+<html>
+  <head>
+    <style>
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        font-family: sans-serif;
+      }
+
+      .card {
+        padding: 16px;
+        background: #ecfdf5;
+        border-radius: 10px;
+      }
+
+      @media (min-width: 768px) {
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* TODO: Add @media (min-width: 1024px) for 3 columns */
+    </style>
+  </head>
+  <body>
+    <div class="cards">
+      <div class="card">1</div>
+      <div class="card">2</div>
+      <div class="card">3</div>
+    </div>
+  </body>
+</html>`,
     expectedRules: [
       { id: 'mq-h1', shortLabel: 'Add 768px & 1024px breakpoints', description: 'Include both min-width: 768px and min-width: 1024px', hint: 'Add @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }.', allPatterns: ['min-width\\s*:\\s*768px', 'min-width\\s*:\\s*1024px', 'repeat\\(\\s*3\\s*,\\s*1fr\\s*\\)'] }
     ],

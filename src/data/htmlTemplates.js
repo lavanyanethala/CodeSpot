@@ -25,7 +25,10 @@ export const HTML_TEMPLATES = [
     objective: 'Rename <h11>...</h11> to <h1>...</h1> and fix </h22> to </h2>.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Headings Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Headings Basic</title>
+  </head>
   <body>
     <h1>Welcome to CodeSpot</h1>
     <h2>Frontend Practice Studio</h2>
@@ -34,12 +37,17 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Headings Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Headings Basic</title>
+  </head>
   <body>
     <!-- BUG 1: Misspelled h1 tag -->
     <h11>Welcome to CodeSpot</h11>
     <!-- BUG 2: Misspelled closing tag -->
-    <h2>Frontend Practice Studio</h22>
+    <h2>
+      Frontend Practice Studio
+    </h22>
     <h3>HTML Fundamentals</h3>
   </body>
 </html>`,
@@ -74,7 +82,10 @@ export const HTML_TEMPLATES = [
     objective: 'Use <h1> for main title, <h2> for module, <h3> for lesson, and <h4>/<h5> for sub-items.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Headings Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Headings Medium</title>
+  </head>
   <body>
     <h1>Web Development Track</h1>
     <h2>Module 1: HTML</h2>
@@ -85,7 +96,10 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Headings Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Headings Medium</title>
+  </head>
   <body>
     <h1>Web Development Track</h1>
     <!-- BUG 1: Invalid <h7> tag -->
@@ -126,7 +140,10 @@ export const HTML_TEMPLATES = [
     objective: 'Ensure all six heading levels <h1> through <h6> are properly opened, closed, and ordered.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Headings Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Headings Hard</title>
+  </head>
   <body>
     <h1>API Reference</h1>
     <h2>Authentication</h2>
@@ -138,10 +155,15 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Headings Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Headings Hard</title>
+  </head>
   <body>
     <h1>API Reference</h1>
-    <h2>Authentication</h3>
+    <h2>
+      Authentication
+    </h3>
     <h3>Bearer Token</h3>
     <heading>Header Format</heading>
     <h5>Example</h5>
@@ -189,7 +211,10 @@ export const HTML_TEMPLATES = [
     objective: 'Replace <para>...</para> with <p>...</p> and close the second paragraph properly.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Paragraph Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paragraph Basic</title>
+  </head>
   <body>
     <h2>About CodeSpot</h2>
     <p>CodeSpot helps beginners practice HTML and CSS step by step.</p>
@@ -198,13 +223,18 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Paragraph Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paragraph Basic</title>
+  </head>
   <body>
     <h2>About CodeSpot</h2>
     <!-- BUG 1: Invalid <para> tag -->
     <para>CodeSpot helps beginners practice HTML and CSS step by step.</para>
     <!-- BUG 2: Misspelled closing tag </pp> -->
-    <p>Start with small templates and build confidence daily.</pp>
+    <p>
+      Start with small templates and build confidence daily.
+    </pp>
   </body>
 </html>`,
     expectedRules: [
@@ -238,24 +268,35 @@ export const HTML_TEMPLATES = [
     objective: 'Wrap each paragraph in its own <p>...</p> tag and use <strong> inside the key sentence.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Paragraph Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paragraph Medium</title>
+  </head>
   <body>
     <h2>Why Practice Matters</h2>
     <p>Reading syntax is helpful, but writing code builds muscle memory.</p>
-    <p><strong>Consistency</strong> beats cramming every single time.</p>
+    <p>
+      <strong>Consistency</strong>
+      beats cramming every single time.
+    </p>
     <p>Try solving two templates every morning.</p>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Paragraph Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paragraph Medium</title>
+  </head>
   <body>
     <h2>Why Practice Matters</h2>
     <div>Reading syntax is helpful, but writing code builds muscle memory.</div>
-    <p><strong>Consistency</strong> beats cramming every single time.
-    <span>Try solving two templates every morning.</span>
-  </body>
-</html>`,
+    <p>
+      <strong>Consistency</strong>
+      beats cramming every single time.
+      <span>Try solving two templates every morning.</span>
+    </body>
+  </html>`,
     expectedRules: [
       {
         id: 'p-med-three',
@@ -278,20 +319,46 @@ export const HTML_TEMPLATES = [
     objective: 'Use <p> with <br /> for the address block, fix invalid nesting, and keep <em> emphasis.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Paragraph Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paragraph Hard</title>
+  </head>
   <body>
     <h2>Campus Office</h2>
-    <p>CodeSpot Lab<br />42 Tech Park Road<br />Hyderabad, India</p>
-    <p>Office hours: <em>Monday to Friday, 9 AM – 6 PM</em>.</p>
+    <p>
+      CodeSpot Lab
+      <br />
+      42 Tech Park Road
+      <br />
+      Hyderabad, India
+    </p>
+    <p>
+      Office hours:
+      <em>Monday to Friday, 9 AM – 6 PM</em>
+      .
+    </p>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Paragraph Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paragraph Hard</title>
+  </head>
   <body>
     <h2>Campus Office</h2>
-    <p>CodeSpot Lab<break />42 Tech Park Road<break />Hyderabad, India</p>
-    <p>Office hours: <italic>Monday to Friday, 9 AM – 6 PM</italic>.</pp>
+    <p>
+      CodeSpot Lab
+      <break />
+      42 Tech Park Road
+      <break />
+      Hyderabad, India
+    </p>
+    <p>
+      Office hours:
+      <italic>Monday to Friday, 9 AM – 6 PM</italic>
+      .
+    </pp>
   </body>
 </html>`,
     expectedRules: [
@@ -329,19 +396,35 @@ export const HTML_TEMPLATES = [
     objective: 'Use <a href="https://developer.mozilla.org">Visit MDN Docs</a>.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Anchor Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anchor Basic</title>
+  </head>
   <body>
     <h3>Helpful Resource</h3>
-    <p>Learn more at <a href="https://developer.mozilla.org">Visit MDN Docs</a>.</p>
+    <p>
+      Learn more at
+      <a href="https://developer.mozilla.org">Visit MDN Docs</a>
+      .
+    </p>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Anchor Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anchor Basic</title>
+  </head>
   <body>
     <h3>Helpful Resource</h3>
     <!-- BUG: Anchor uses <a> and href, not src -->
-    <p>Learn more at <a src="https://developer.mozilla.org">Visit MDN Docs</aa>.</p>
+    <p>
+      Learn more at
+      <a src="https://developer.mozilla.org">
+        Visit MDN Docs
+      </aa>
+      .
+    </p>
   </body>
 </html>`,
     expectedRules: [
@@ -367,20 +450,34 @@ export const HTML_TEMPLATES = [
     objective: 'Add target="_blank" rel="noopener noreferrer" to the docs link and href="mailto:help@codespot.dev" to the email link.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Anchor Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anchor Medium</title>
+  </head>
   <body>
-    <p><a href="https://web.dev" target="_blank" rel="noopener noreferrer">Open Web.dev</a></p>
-    <p><a href="mailto:help@codespot.dev">Email Support</a></p>
+    <p>
+      <a href="https://web.dev" target="_blank" rel="noopener noreferrer">Open Web.dev</a>
+    </p>
+    <p>
+      <a href="mailto:help@codespot.dev">Email Support</a>
+    </p>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Anchor Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anchor Medium</title>
+  </head>
   <body>
     <!-- BUG 1: Wrong target value -->
-    <p><a href="https://web.dev" target="newtab">Open Web.dev</a></p>
+    <p>
+      <a href="https://web.dev" target="newtab">Open Web.dev</a>
+    </p>
     <!-- BUG 2: Missing mailto: prefix -->
-    <p><a href="help@codespot.dev">Email Support</a></p>
+    <p>
+      <a href="help@codespot.dev">Email Support</a>
+    </p>
   </body>
 </html>`,
     expectedRules: [
@@ -412,10 +509,14 @@ export const HTML_TEMPLATES = [
     objective: 'Link "Jump to Pricing" to #pricing, ensure the target section has id="pricing", and fix the phone link with tel:.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Anchor Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anchor Hard</title>
+  </head>
   <body>
     <nav>
-      <a href="#pricing">Jump to Pricing</a> |
+      <a href="#pricing">Jump to Pricing</a>
+      |
       <a href="tel:+919876543210">Call Us</a>
     </nav>
     <section id="pricing">
@@ -426,11 +527,15 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Anchor Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anchor Hard</title>
+  </head>
   <body>
     <nav>
       <!-- BUG 1: Missing # in section jump -->
-      <a href="pricing">Jump to Pricing</a> |
+      <a href="pricing">Jump to Pricing</a>
+      |
       <!-- BUG 2: Missing tel: prefix -->
       <a href="+919876543210">Call Us</a>
     </nav>
@@ -474,7 +579,10 @@ export const HTML_TEMPLATES = [
     objective: 'Use <img src="https://picsum.photos/320/180" alt="Sample workspace" />.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Image Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Image Basic</title>
+  </head>
   <body>
     <h3>Workspace Preview</h3>
     <img src="https://picsum.photos/320/180" alt="Sample workspace" />
@@ -482,7 +590,10 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Image Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Image Basic</title>
+  </head>
   <body>
     <h3>Workspace Preview</h3>
     <!-- BUG: Tag is <img> with src, not <image> with href -->
@@ -512,7 +623,10 @@ export const HTML_TEMPLATES = [
     objective: 'Include alt="Mountain sunrise", width="360", and height="200" on the <img> element.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Image Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Image Medium</title>
+  </head>
   <body>
     <h3>Gallery Card</h3>
     <img src="https://picsum.photos/360/200" alt="Mountain sunrise" width="360" height="200" />
@@ -520,7 +634,10 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Image Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Image Medium</title>
+  </head>
   <body>
     <h3>Gallery Card</h3>
     <!-- BUG: Missing alt, and width/height have wrong attribute names -->
@@ -556,7 +673,10 @@ export const HTML_TEMPLATES = [
     objective: 'Fix <fig> to <figure>, <caption> to <figcaption>, and ensure <img> has src, alt, and loading="lazy".',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Image Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Image Hard</title>
+  </head>
   <body>
     <figure>
       <a href="https://picsum.photos/600/320" target="_blank" rel="noopener noreferrer">
@@ -568,7 +688,10 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Image Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Image Hard</title>
+  </head>
   <body>
     <fig>
       <a href="https://picsum.photos/600/320" target="_blank" rel="noopener noreferrer">
@@ -612,7 +735,10 @@ export const HTML_TEMPLATES = [
     objective: 'Rename <tble> to <table border="1">, </trr> to </tr>, and header cells to <th>.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Tables Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tables Basic</title>
+  </head>
   <body>
     <h3>Daily Study Schedule</h3>
     <table border="1" cellpadding="8" cellspacing="0">
@@ -624,15 +750,26 @@ export const HTML_TEMPLATES = [
         </tr>
       </thead>
       <tbody>
-        <tr><td>Morning</td><td>HTML Tables</td><td>45 mins</td></tr>
-        <tr><td>Afternoon</td><td>HTML Forms</td><td>50 mins</td></tr>
+        <tr>
+          <td>Morning</td>
+          <td>HTML Tables</td>
+          <td>45 mins</td>
+        </tr>
+        <tr>
+          <td>Afternoon</td>
+          <td>HTML Forms</td>
+          <td>50 mins</td>
+        </tr>
       </tbody>
     </table>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Tables Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tables Basic</title>
+  </head>
   <body>
     <h3>Daily Study Schedule</h3>
     <tble>
@@ -641,8 +778,16 @@ export const HTML_TEMPLATES = [
         <td>Subject</td>
         <td>Duration</td>
       </tr>
-      <tr><td>Morning</td><td>HTML Tables</td><td>45 mins</td></tr>
-      <tr><td>Afternoon</td><td>HTML Forms</td><td>50 mins</td></trr>
+      <tr>
+        <td>Morning</td>
+        <td>HTML Tables</td>
+        <td>45 mins</td>
+      </tr>
+      <tr>
+        <td>Afternoon</td>
+        <td>HTML Forms</td>
+        <td>50 mins</td>
+      </trr>
     </tble>
   </body>
 </html>`,
@@ -683,7 +828,10 @@ export const HTML_TEMPLATES = [
     objective: 'Fix <cap> to <caption>, add scope="col" on headers, and set colspan="3" on the total row.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Tables Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tables Medium</title>
+  </head>
   <body>
     <table border="1" cellpadding="8" cellspacing="0">
       <caption>Q1 Revenue</caption>
@@ -695,16 +843,31 @@ export const HTML_TEMPLATES = [
         </tr>
       </thead>
       <tbody>
-        <tr><td>January</td><td>120</td><td>$4,800</td></tr>
-        <tr><td>February</td><td>155</td><td>$6,200</td></tr>
-        <tr><td colspan="3"><strong>Total: $11,000</strong></td></tr>
+        <tr>
+          <td>January</td>
+          <td>120</td>
+          <td>$4,800</td>
+        </tr>
+        <tr>
+          <td>February</td>
+          <td>155</td>
+          <td>$6,200</td>
+        </tr>
+        <tr>
+          <td colspan="3">
+            <strong>Total: $11,000</strong>
+          </td>
+        </tr>
       </tbody>
     </table>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Tables Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tables Medium</title>
+  </head>
   <body>
     <table border="1" cellpadding="8" cellspacing="0">
       <cap>Q1 Revenue</cap>
@@ -716,9 +879,21 @@ export const HTML_TEMPLATES = [
         </tr>
       </thead>
       <tbody>
-        <tr><td>January</td><td>120</td><td>$4,800</td></tr>
-        <tr><td>February</td><td>155</td><td>$6,200</td></tr>
-        <tr><td col-span="3"><strong>Total: $11,000</strong></td></tr>
+        <tr>
+          <td>January</td>
+          <td>120</td>
+          <td>$4,800</td>
+        </tr>
+        <tr>
+          <td>February</td>
+          <td>155</td>
+          <td>$6,200</td>
+        </tr>
+        <tr>
+          <td col-span="3">
+            <strong>Total: $11,000</strong>
+          </td>
+        </tr>
       </tbody>
     </table>
   </body>
@@ -754,36 +929,68 @@ export const HTML_TEMPLATES = [
     objective: 'Replace row-span="2" with rowspan="2" and wrap the footer row in <tfoot>...</tfoot>.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Tables Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tables Hard</title>
+  </head>
   <body>
     <table border="1" cellpadding="8" cellspacing="0">
       <thead>
-        <tr><th>Team</th><th>Member</th><th>Shift</th></tr>
+        <tr>
+          <th>Team</th>
+          <th>Member</th>
+          <th>Shift</th>
+        </tr>
       </thead>
       <tbody>
-        <tr><td rowspan="2">Frontend</td><td>Asha</td><td>Morning</td></tr>
-        <tr><td>Ravi</td><td>Evening</td></tr>
+        <tr>
+          <td rowspan="2">Frontend</td>
+          <td>Asha</td>
+          <td>Morning</td>
+        </tr>
+        <tr>
+          <td>Ravi</td>
+          <td>Evening</td>
+        </tr>
       </tbody>
       <tfoot>
-        <tr><td colspan="3">2 Active Engineers</td></tr>
+        <tr>
+          <td colspan="3">2 Active Engineers</td>
+        </tr>
       </tfoot>
     </table>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Tables Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tables Hard</title>
+  </head>
   <body>
     <table border="1" cellpadding="8" cellspacing="0">
       <thead>
-        <tr><th>Team</th><th>Member</th><th>Shift</th></tr>
+        <tr>
+          <th>Team</th>
+          <th>Member</th>
+          <th>Shift</th>
+        </tr>
       </thead>
       <tbody>
-        <tr><td row-span="2">Frontend</td><td>Asha</td><td>Morning</td></tr>
-        <tr><td>Ravi</td><td>Evening</td></tr>
+        <tr>
+          <td row-span="2">Frontend</td>
+          <td>Asha</td>
+          <td>Morning</td>
+        </tr>
+        <tr>
+          <td>Ravi</td>
+          <td>Evening</td>
+        </tr>
       </tbody>
       <tfooter>
-        <tr><td colspan="3">2 Active Engineers</td></tr>
+        <tr>
+          <td colspan="3">2 Active Engineers</td>
+        </tr>
       </tfooter>
     </table>
   </body>
@@ -823,26 +1030,50 @@ export const HTML_TEMPLATES = [
     objective: 'Fix <from> to <form>, target= to for=, type="pass" to type="password", and <btn> to <button>.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Forms Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Forms Basic</title>
+  </head>
   <body>
     <h3>Student Sign Up</h3>
     <form>
-      <p><label for="name">Name:</label> <input id="name" type="text" placeholder="Your name" /></p>
-      <p><label for="email">Email:</label> <input id="email" type="email" placeholder="you@example.com" /></p>
-      <p><label for="pass">Password:</label> <input id="pass" type="password" /></p>
+      <p>
+        <label for="name">Name:</label>
+        <input id="name" type="text" placeholder="Your name" />
+      </p>
+      <p>
+        <label for="email">Email:</label>
+        <input id="email" type="email" placeholder="you@example.com" />
+      </p>
+      <p>
+        <label for="pass">Password:</label>
+        <input id="pass" type="password" />
+      </p>
       <button type="submit">Register</button>
     </form>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Forms Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Forms Basic</title>
+  </head>
   <body>
     <h3>Student Sign Up</h3>
     <from>
-      <p><label for="name">Name:</label> <input id="name" type="text" placeholder="Your name" /></p>
-      <p><label target="email">Email:</label> <input id="email" type="email" placeholder="you@example.com" /></p>
-      <p><label for="pass">Password:</label> <input id="pass" type="pass" /></p>
+      <p>
+        <label for="name">Name:</label>
+        <input id="name" type="text" placeholder="Your name" />
+      </p>
+      <p>
+        <label target="email">Email:</label>
+        <input id="email" type="email" placeholder="you@example.com" />
+      </p>
+      <p>
+        <label for="pass">Password:</label>
+        <input id="pass" type="pass" />
+      </p>
       <btn type="submit">Register</btn>
     </from>
   </body>
@@ -877,12 +1108,22 @@ export const HTML_TEMPLATES = [
     objective: 'Give both radio buttons name="track", fix type="check" to type="checkbox", and use <select>.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Forms Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Forms Medium</title>
+  </head>
   <body>
     <form>
-      <p>Track:
-        <label><input type="radio" name="track" value="html" /> HTML</label>
-        <label><input type="radio" name="track" value="css" /> CSS</label>
+      <p>
+        Track:
+        <label>
+          <input type="radio" name="track" value="html" />
+          HTML
+        </label>
+        <label>
+          <input type="radio" name="track" value="css" />
+          CSS
+        </label>
       </p>
       <p>
         <label for="level">Level:</label>
@@ -891,19 +1132,34 @@ export const HTML_TEMPLATES = [
           <option value="medium">Medium</option>
         </select>
       </p>
-      <p><label><input type="checkbox" /> Subscribe to updates</label></p>
+      <p>
+        <label>
+          <input type="checkbox" />
+          Subscribe to updates
+        </label>
+      </p>
       <button type="submit">Save</button>
     </form>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Forms Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Forms Medium</title>
+  </head>
   <body>
     <form>
-      <p>Track:
-        <label><input type="radio" name="track1" value="html" /> HTML</label>
-        <label><input type="radio" name="track2" value="css" /> CSS</label>
+      <p>
+        Track:
+        <label>
+          <input type="radio" name="track1" value="html" />
+          HTML
+        </label>
+        <label>
+          <input type="radio" name="track2" value="css" />
+          CSS
+        </label>
       </p>
       <p>
         <label for="level">Level:</label>
@@ -912,7 +1168,12 @@ export const HTML_TEMPLATES = [
           <option value="medium">Medium</option>
         </dropdown>
       </p>
-      <p><label><input type="check" /> Subscribe to updates</label></p>
+      <p>
+        <label>
+          <input type="check" />
+          Subscribe to updates
+        </label>
+      </p>
       <button type="submit">Save</button>
     </form>
   </body>
@@ -947,24 +1208,54 @@ export const HTML_TEMPLATES = [
     objective: 'Fix <text-area /> to <textarea rows="4"></textarea> and add required on email.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Forms Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Forms Hard</title>
+  </head>
   <body>
     <form>
-      <p><label for="fb-email">Email:</label> <input id="fb-email" type="email" required /></p>
-      <p><label for="fb-msg">Feedback:</label><br /><textarea id="fb-msg" rows="4" placeholder="Write your feedback"></textarea></p>
-      <p><label><input type="checkbox" required /> I confirm my feedback</label></p>
+      <p>
+        <label for="fb-email">Email:</label>
+        <input id="fb-email" type="email" required />
+      </p>
+      <p>
+        <label for="fb-msg">Feedback:</label>
+        <br />
+        <textarea id="fb-msg" rows="4" placeholder="Write your feedback"></textarea>
+      </p>
+      <p>
+        <label>
+          <input type="checkbox" required />
+          I confirm my feedback
+        </label>
+      </p>
       <button type="submit">Submit Feedback</button>
     </form>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Forms Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Forms Hard</title>
+  </head>
   <body>
     <form>
-      <p><label for="fb-email">Email:</label> <input id="fb-email" type="email" /></p>
-      <p><label for="fb-msg">Feedback:</label><br /><text-area id="fb-msg" rows="4" placeholder="Write your feedback" /></p>
-      <p><label><input type="checkbox" required /> I confirm my feedback</label></p>
+      <p>
+        <label for="fb-email">Email:</label>
+        <input id="fb-email" type="email" />
+      </p>
+      <p>
+        <label for="fb-msg">Feedback:</label>
+        <br />
+        <text-area id="fb-msg" rows="4" placeholder="Write your feedback" />
+      </p>
+      <p>
+        <label>
+          <input type="checkbox" required />
+          I confirm my feedback
+        </label>
+      </p>
       <button type="submit">Submit Feedback</button>
     </form>
   </body>
@@ -1003,7 +1294,10 @@ export const HTML_TEMPLATES = [
     objective: 'Use <header>...</header> at the top and <footer>...</footer> at the bottom.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Semantic Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Semantic Basic</title>
+  </head>
   <body>
     <header>
       <h1>CodeSpot Blog</h1>
@@ -1018,7 +1312,10 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Semantic Basic</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Semantic Basic</title>
+  </head>
   <body>
     <headr>
       <h1>CodeSpot Blog</h1>
@@ -1054,12 +1351,17 @@ export const HTML_TEMPLATES = [
     objective: 'Replace <navigation> with <nav> and <sec> with <section>.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Semantic Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Semantic Medium</title>
+  </head>
   <body>
     <header>
       <h2>Frontend Docs</h2>
       <nav>
-        <a href="#intro">Intro</a> · <a href="#examples">Examples</a>
+        <a href="#intro">Intro</a>
+        ·
+        <a href="#examples">Examples</a>
       </nav>
     </header>
     <section id="intro">
@@ -1073,12 +1375,17 @@ export const HTML_TEMPLATES = [
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Semantic Medium</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Semantic Medium</title>
+  </head>
   <body>
     <header>
       <h2>Frontend Docs</h2>
       <navigation>
-        <a href="#intro">Intro</a> · <a href="#examples">Examples</a>
+        <a href="#intro">Intro</a>
+        ·
+        <a href="#examples">Examples</a>
       </navigation>
     </header>
     <sec id="intro">
@@ -1113,32 +1420,62 @@ export const HTML_TEMPLATES = [
     objective: 'Ensure <header>, <nav>, two <section> blocks inside <main>, and <footer> are all properly structured.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Semantic Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Semantic Hard</title>
+  </head>
   <body>
     <header>
       <h1>Portfolio</h1>
-      <nav><a href="#about">About</a> · <a href="#projects">Projects</a></nav>
+      <nav>
+        <a href="#about">About</a>
+        ·
+        <a href="#projects">Projects</a>
+      </nav>
     </header>
     <main>
-      <section id="about"><h2>About Me</h2><p>Fresher frontend developer.</p></section>
-      <section id="projects"><h2>Projects</h2><p>CodeSpot Practice App</p></section>
+      <section id="about">
+        <h2>About Me</h2>
+        <p>Fresher frontend developer.</p>
+      </section>
+      <section id="projects">
+        <h2>Projects</h2>
+        <p>CodeSpot Practice App</p>
+      </section>
     </main>
-    <footer><p>Contact: hello@codespot.dev</p></footer>
+    <footer>
+      <p>Contact: hello@codespot.dev</p>
+    </footer>
   </body>
 </html>`,
     starterCode: `<!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>Semantic Hard</title></head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Semantic Hard</title>
+  </head>
   <body>
     <div class="header">
       <h1>Portfolio</h1>
-      <nav><a href="#about">About</a> · <a href="#projects">Projects</a></nav>
+      <nav>
+        <a href="#about">About</a>
+        ·
+        <a href="#projects">Projects</a>
+      </nav>
     </div>
     <main>
-      <div id="about"><h2>About Me</h2><p>Fresher frontend developer.</p></div>
-      <section id="projects"><h2>Projects</h2><p>CodeSpot Practice App</p></section>
+      <div id="about">
+        <h2>About Me</h2>
+        <p>Fresher frontend developer.</p>
+      </div>
+      <section id="projects">
+        <h2>Projects</h2>
+        <p>CodeSpot Practice App</p>
+      </section>
     </main>
-    <div class="footer"><p>Contact: hello@codespot.dev</p></div>
+    <div class="footer">
+      <p>Contact: hello@codespot.dev</p>
+    </div>
   </body>
 </html>`,
     expectedRules: [
