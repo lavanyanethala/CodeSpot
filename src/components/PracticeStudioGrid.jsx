@@ -568,6 +568,7 @@ export default function PracticeStudioGrid({
                         key={`${itemId}-${previewHtml?.length || 0}`}
                         title={`${item.title} preview`}
                         srcDoc={buildPreviewSrcDoc(previewHtml, item)}
+                        loading="lazy"
                         className="w-[166.67%] h-[166.67%] origin-top-left scale-[0.6] border-0 pointer-events-none"
                         sandbox=""
                         tabIndex={-1}

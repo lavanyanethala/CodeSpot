@@ -106,8 +106,13 @@ function authHeaders(extra = {}) {
 }
 
 function getProgressStorageKey() {
-  const uid = getAuthSession()?.user?.id || 'guest';
-  return `${STORAGE_PROGRESS_PREFIX}_${uid}`;
+  const user = getAuthSession()?.user;
+  const stableId =
+    String(user?.email || '').trim().toLowerCase() ||
+    String(user?.username || '').trim().toLowerCase() ||
+    user?.id ||
+    'guest';
+  return `${STORAGE_PROGRESS_PREFIX}_${stableId}`;
 }
 
 // Load persisted items from localStorage
@@ -588,9 +593,48 @@ export const StudioService = {
       const user = session.user || {};
       const uid = String(user.id || '');
       const localSolved = Array.from(new Set((localProg.solvedChallengeIds || []).map(String)));
-      const base = serverData && typeof serverData === 'object'
-        ? { ...serverData, performers: [...(serverData.performers || [])], templateBreakdown: { ...(serverData.templateBreakdown || {}) } }
-        : { performers: [], templateBreakdown: {} };
+
+      let cachedData = null;
+      try {
+        const rawCache = localStorage.getItem(STORAGE_LEADERBOARD_CACHE);
+        cachedData = rawCache ? JSON.parse(rawCache) : null;
+      } catch {
+        cachedData = null;
+      }
+
+      const base = {
+        performers: [],
+        templateBreakdown: { ...(cachedData?.templateBreakdown || {}), ...(serverData?.templateBreakdown || {}) }
+      };
+
+      const seenMap = new Map();
+      const addPerformer = (p) => {
+        if (!p) return;
+        const pEmail = String(p.email || '').trim().toLowerCase();
+        const pHandle = String(p.username || '').trim().toLowerCase();
+        const key = pEmail || pHandle || String(p.id || '');
+        if (!key) return;
+        const prev = seenMap.get(key);
+        if (!prev) {
+          seenMap.set(key, { ...p, solvedIds: Array.from(new Set((p.solvedIds || []).map(String))) });
+        } else {
+          const mergedIds = Array.from(new Set([...(prev.solvedIds || []), ...(p.solvedIds || []).map(String)]));
+          seenMap.set(key, {
+            ...prev,
+            ...p,
+            solvedIds: mergedIds,
+            solvedCount: mergedIds.length,
+            totalAttempts: Math.max(Number(prev.totalAttempts) || 0, Number(p.totalAttempts) || 0),
+            successfulPasses: Math.max(Number(prev.successfulPasses) || 0, Number(p.successfulPasses) || 0),
+            accuracyPercentage: Math.max(Number(prev.accuracyPercentage) || 0, Number(p.accuracyPercentage) || 0),
+            streakDays: Math.max(Number(prev.streakDays) || 0, Number(p.streakDays) || 0)
+          });
+        }
+      };
+
+      for (const p of cachedData?.performers || []) addPerformer(p);
+      for (const p of serverData?.performers || []) addPerformer(p);
+      base.performers = Array.from(seenMap.values());
 
       if (uid) {
         const userEmail = String(user.email || '').trim().toLowerCase();
