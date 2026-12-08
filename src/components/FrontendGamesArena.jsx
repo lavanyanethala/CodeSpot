@@ -460,19 +460,6 @@ export default function FrontendGamesArena({ initialTrackId = 'flexbox', onTrack
     setShowHint(false);
   };
 
-  const handleApplyCssLine = (prop, val) => {
-    const lineRegex = new RegExp(`^\\s*${prop}\\s*:[^;]*;?\\s*$`, 'im');
-    const current = String(userCss || '');
-    const newLine = `${prop}: ${val};`;
-    let updated;
-    if (lineRegex.test(current)) {
-      updated = current.replace(lineRegex, newLine);
-    } else {
-      updated = current.trim() ? `${current.trimEnd()}\n${newLine}` : newLine;
-    }
-    setUserCssByLevel((prev) => ({ ...prev, [currentLevel.id]: updated }));
-  };
-
   const solvedCount = levels.filter((l) => solvedMap[l.id]).length;
   const preLines = (currentLevel.preCss || '').split('\n').filter(Boolean);
   const editorLines = Math.max(4, userCss.split('\n').length + preLines.length + 2);
@@ -660,47 +647,6 @@ export default function FrontendGamesArena({ initialTrackId = 'flexbox', onTrack
             <p className="text-xs sm:text-[13.5px] leading-relaxed text-slate-300">
               {renderFormattedInstructions(currentLevel.instructions)}
             </p>
-
-            {/* Quick CSS Property Value Chips */}
-            {Array.isArray(currentLevel.propertyChips) && currentLevel.propertyChips.length > 0 && (
-              <div className="space-y-2 pt-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                  Quick CSS Properties (click a value to insert or type below)
-                </div>
-                <div className="space-y-1.5">
-                  {currentLevel.propertyChips.map((chip) => (
-                    <div key={chip.prop} className="flex flex-wrap items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActivePropTip((prev) => (prev === chip.prop ? null : chip.prop))
-                        }
-                        className="px-2 py-0.5 rounded-md bg-white/10 text-emerald-300 font-mono text-[11px] font-bold hover:bg-white/15 cursor-pointer"
-                      >
-                        {chip.prop}:
-                      </button>
-                      {chip.values.map((val) => (
-                        <button
-                          key={val}
-                          type="button"
-                          onClick={() => handleApplyCssLine(chip.prop, val)}
-                          className="px-2 py-0.5 rounded-full border border-white/10 bg-[#13161F] hover:border-emerald-400 hover:text-white text-slate-300 font-mono text-[11px] transition-colors cursor-pointer"
-                          title={`Insert ${chip.prop}: ${val};`}
-                        >
-                          {val}
-                        </button>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-                {activePropTip && (
-                  <div className="text-[11px] text-slate-300 bg-[#13161F] border border-white/10 rounded-xl px-3 py-2">
-                    Tip: Click any value chip next to <code className="text-emerald-300">{activePropTip}</code> or type{' '}
-                    <code className="text-emerald-300">{activePropTip}: ...;</code> inside the CSS box below.
-                  </div>
-                )}
-              </div>
-            )}
 
             {showHint && (
               <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs font-mono space-y-1">
