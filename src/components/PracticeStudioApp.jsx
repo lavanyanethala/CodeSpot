@@ -327,6 +327,13 @@ export default function PracticeStudioApp() {
   // Open an item directly into the Workspace (requires authenticated user)
   const handleOpenItem = (itemId) => {
     if (!currentUser) return;
+    if (itemId && typeof window !== 'undefined') {
+      try {
+        localStorage.setItem('codespot_last_opened_id', String(itemId));
+      } catch {
+        // ignore storage errors
+      }
+    }
     const prevHome =
       currentView === 'overview' || currentView === 'grid' ? currentView : lastHomeView;
     navigateToRoute({
@@ -341,12 +348,23 @@ export default function PracticeStudioApp() {
   // Resume Practice CTA: opens lastOpenedChallengeId or first unsolved item
   const handleResumePractice = () => {
     if (!currentUser) return;
-    if (metrics.lastOpenedChallengeId) {
+    const savedLastId =
+      typeof window !== 'undefined' ? localStorage.getItem('codespot_last_opened_id') : null;
+    const solvedSet = new Set((metrics.solvedIds || []).map(String));
+    if (metrics.lastOpenedChallengeId && !solvedSet.has(String(metrics.lastOpenedChallengeId))) {
       handleOpenItem(metrics.lastOpenedChallengeId);
       return;
     }
-    const firstUnsolved = items.find(i => !i.isSolved) || items[0];
-    handleOpenItem(firstUnsolved?.id || firstUnsolved?._id || 'html-table-basic');
+    const firstUnsolved = items.find(i => !i.isSolved && !solvedSet.has(String(i.id || i._id)));
+    if (firstUnsolved) {
+      handleOpenItem(firstUnsolved.id || firstUnsolved._id);
+      return;
+    }
+    if (savedLastId) {
+      handleOpenItem(savedLastId);
+      return;
+    }
+    handleOpenItem(items[0]?.id || items[0]?._id || 'html-headings-basic');
   };
 
   // Return cleanly to previous view (never leaves user stuck if browser history was absorbed or absent)

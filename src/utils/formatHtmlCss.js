@@ -55,9 +55,11 @@ export function evaluateRule(rule, code = '') {
 
   if (patterns.length === 0) return false;
 
+  const collapsed = clean.replace(/\s+/g, ' ').trim();
   for (const pat of patterns) {
     try {
-      if (!new RegExp(pat, 'i').test(clean)) {
+      const re = new RegExp(pat, 'is');
+      if (!re.test(clean) && !re.test(collapsed)) {
         return false;
       }
     } catch {

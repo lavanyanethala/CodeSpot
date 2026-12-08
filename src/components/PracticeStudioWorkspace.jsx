@@ -914,29 +914,6 @@ export default function PracticeStudioWorkspace({
               <span className="tabular-nums">{formatTimer(elapsedSeconds)}</span>
             </button>
 
-            {/* Code Hints Trigger */}
-            <button
-              type="button"
-              onClick={handleToggleAiDrawer}
-              aria-expanded={isHelpDrawerOpen}
-              className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
-                hasSolvedAll
-                  ? isDark
-                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25'
-                    : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100/70'
-                  : isDark
-                    ? 'bg-[#3B66FF]/20 border-[#3B66FF]/50 text-[#93C5FD] hover:bg-[#3B66FF]/30'
-                    : 'bg-[#EEF2FF] border-[#DCE4FF] text-[#3B66FF] hover:border-[#3B66FF]/60 hover:bg-[#E2E8FF]'
-              }`}
-              title="Open Code Hints & Line Guide"
-            >
-              <Lightbulb className="w-3.5 h-3.5" />
-              <span>Hints</span>
-              <span className="font-mono text-[10px] opacity-90 tabular-nums">
-                {hasSolvedAll ? 'Clean' : activeMistakeCount}
-              </span>
-            </button>
-
             {/* Dark / Light Workspace Theme Toggle */}
             <button
               type="button"

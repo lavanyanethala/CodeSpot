@@ -19,11 +19,13 @@ export default function StudioAuthPage({ onAuthenticated }) {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const switchMode = (nextMode) => {
     setMode(nextMode);
     setErrorMsg('');
+    setSuccessMsg('');
   };
 
   const previewHandle =
@@ -34,6 +36,33 @@ export default function StudioAuthPage({ onAuthenticated }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
+    setSuccessMsg('');
+
+    if (mode === 'forgot') {
+      if (!identifier.trim() || password.length < 4) {
+        setErrorMsg('Please enter your email/username and a new password (at least 4 characters).');
+        return;
+      }
+      setSubmitting(true);
+      try {
+        const result = await StudioService.resetPassword({
+          identifier: identifier.trim(),
+          newPassword: password
+        });
+        if (!result?.success) {
+          setErrorMsg(result?.message || 'Unable to reset password.');
+          return;
+        }
+        setSuccessMsg(result.message || 'Password updated! Please sign in.');
+        setPassword('');
+        setMode('login');
+      } catch (err) {
+        setErrorMsg(err?.message || 'Unable to reset password. Please try again.');
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
 
     if (mode === 'register') {
       if (!name.trim() || !email.trim() || password.length < 4) {
@@ -172,6 +201,15 @@ export default function StudioAuthPage({ onAuthenticated }) {
               </div>
             )}
 
+            {successMsg && (
+              <div
+                role="status"
+                className="mb-4 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-300/60 text-emerald-700 text-xs font-medium"
+              >
+                {successMsg}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-4">
               {mode === 'register' ? (
                 <>
@@ -244,12 +282,23 @@ export default function StudioAuthPage({ onAuthenticated }) {
               )}
 
               <div className="space-y-1.5">
-                <label
-                  htmlFor="auth-password"
-                  className="block text-xs font-semibold text-slate-700"
-                >
-                  Password
-                </label>
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="auth-password"
+                    className="block text-xs font-semibold text-slate-700"
+                  >
+                    {mode === 'forgot' ? 'New Password' : 'Password'}
+                  </label>
+                  {mode === 'login' && (
+                    <button
+                      type="button"
+                      onClick={() => switchMode('forgot')}
+                      className="text-[11px] font-semibold text-[#3B66FF] hover:underline cursor-pointer"
+                    >
+                      Forgot password?
+                    </button>
+                  )}
+                </div>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
@@ -281,10 +330,12 @@ export default function StudioAuthPage({ onAuthenticated }) {
                 {mode === 'register' ? <UserPlus className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
                 <span>
                   {submitting
-                    ? 'Authenticating...'
+                    ? 'Please wait...'
                     : mode === 'register'
                       ? 'Create Account & Enter Studio'
-                      : 'Sign In to Workspace'}
+                      : mode === 'forgot'
+                        ? 'Reset Password'
+                        : 'Sign In to Workspace'}
                 </span>
               </button>
             </form>

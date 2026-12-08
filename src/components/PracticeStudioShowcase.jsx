@@ -222,20 +222,20 @@ const STACK_SHOWCASE_CARDS = [
   {
     id: 'javascript',
     title: 'JavaScript',
-    pill: 'Logic',
+    pill: 'Coming Soon',
     tilt: 'lg:rotate-4 lg:translate-y-4',
     circleBg: 'bg-[#FEF9C3] ring-[#FEFCE8]',
     darkCircleBg: 'bg-amber-400/15 ring-amber-400/10',
-    catalogCat: 'ALL'
+    catalogCat: null
   },
   {
     id: 'react',
     title: 'React JS',
-    pill: 'Components',
+    pill: 'Coming Soon',
     tilt: 'lg:-rotate-5 lg:-translate-y-2',
     circleBg: 'bg-[#ECFEFF] ring-[#F0FDFA]',
     darkCircleBg: 'bg-cyan-400/15 ring-cyan-400/10',
-    catalogCat: 'WORKSPACE'
+    catalogCat: null
   }
 ];
 
@@ -1520,20 +1520,28 @@ export default function PracticeStudioShowcase({
           </h2>
 
           <div className="flex flex-wrap justify-center gap-4 sm:gap-5 lg:grid lg:grid-cols-5 items-center pt-2 pb-10">
-            {STACK_SHOWCASE_CARDS.map((card, idx) => (
+            {STACK_SHOWCASE_CARDS.map((card, idx) => {
+              const isDisabled = !card.catalogCat;
+              return (
               <button
                 key={card.id}
                 type="button"
+                disabled={isDisabled}
                 data-aos="zoom-in-up"
                 data-aos-delay={idx * 75}
                 onClick={() => {
+                  if (isDisabled) return;
                   if (card.catalogCat === 'WORKSPACE') {
                     if (onResumePractice) onResumePractice();
                   } else if (onOpenCatalog) {
                     onOpenCatalog(card.catalogCat);
                   }
                 }}
-                className={`group w-[calc(50%-8px)] sm:w-[196px] lg:w-full rounded-[24px] px-4 py-6 border text-center cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${card.tilt} hover:rotate-0 hover:-translate-y-2 hover:scale-[1.04] bg-white border-slate-100/90 shadow-[0_18px_40px_rgba(15,23,42,0.075)] hover:shadow-[0_24px_52px_rgba(59,102,255,0.14)]`}
+                className={`group w-[calc(50%-8px)] sm:w-[196px] lg:w-full rounded-[24px] px-4 py-6 border text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${card.tilt} ${
+                  isDisabled
+                    ? 'cursor-default opacity-85 bg-white border-slate-100/90 shadow-[0_18px_40px_rgba(15,23,42,0.06)]'
+                    : 'cursor-pointer hover:rotate-0 hover:-translate-y-2 hover:scale-[1.04] bg-white border-slate-100/90 shadow-[0_18px_40px_rgba(15,23,42,0.075)] hover:shadow-[0_24px_52px_rgba(59,102,255,0.14)]'
+                }`}
               >
                 <div
                   className={`w-16 h-16 mx-auto rounded-full ring-4 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105 ${card.circleBg}`}
@@ -1549,7 +1557,8 @@ export default function PracticeStudioShowcase({
                   {card.pill}
                 </span>
               </button>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

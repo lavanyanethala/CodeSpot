@@ -516,6 +516,52 @@ app.get('/api/auth/me', requireAuth, (req, res) => {
   res.json({ success: true, data: { user: req.authUser } });
 });
 
+app.post('/api/auth/forgot-password', async (req, res) => {
+  try {
+    const identifier = String(req.body.identifier || req.body.email || req.body.username || '')
+      .trim()
+      .toLowerCase()
+      .replace(/^@+/, '');
+    const newPassword = String(req.body.newPassword || req.body.password || '');
+
+    if (!identifier || newPassword.length < 4) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please enter your email/username and a new password (at least 4 characters).'
+      });
+    }
+
+    const user = await findUserByIdentifier(identifier);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'No account found with that email or username.'
+      });
+    }
+
+    const nextHash = hashPassword(newPassword);
+    if (isMongoLive) {
+      user.passwordHash = nextHash;
+      await user.save();
+    } else {
+      const dataUsers = FileStore.getUsers();
+      const target = dataUsers.find((u) => String(u._id) === String(user._id));
+      if (target) {
+        target.passwordHash = nextHash;
+        FileStore.updateUserLastLogin(user._id);
+      }
+    }
+
+    return res.json({
+      success: true,
+      message: 'Password updated successfully. You can now sign in with your new password.'
+    });
+  } catch (err) {
+    console.error('Error in POST /api/auth/forgot-password:', err);
+    return res.status(500).json({ success: false, message: 'Password reset failed', error: err.message });
+  }
+});
+
 app.post('/api/auth/logout', (_req, res) => {
   res.json({ success: true });
 });

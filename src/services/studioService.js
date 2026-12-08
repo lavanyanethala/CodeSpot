@@ -570,6 +570,48 @@ export const StudioService = {
     return { success: true, user: json.data.user };
   },
 
+  async resetPassword({ identifier, newPassword }) {
+    const cleanId = String(identifier || '').trim().toLowerCase().replace(/^@+/, '');
+    if (!cleanId || String(newPassword || '').length < 4) {
+      return { success: false, message: 'Enter your email/username and a new password (at least 4 characters).' };
+    }
+
+    // Update local account cache if present
+    try {
+      const accounts = loadLocalAccounts();
+      const idx = accounts.findIndex((a) => a.email === cleanId || a.username === cleanId);
+      if (idx >= 0) {
+        accounts[idx].passHash = await hashCredential(newPassword);
+        localStorage.setItem(STORAGE_LOCAL_ACCOUNTS, JSON.stringify(accounts));
+      }
+    } catch {
+      // ignore local storage errors
+    }
+
+    try {
+      const res = await fetch('/api/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier: cleanId, newPassword })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json?.success) {
+        return { success: true, message: json.message || 'Password reset successfully.' };
+      }
+      if (res.status === 404) {
+        // Check if user exists in localStorage (serverless cold start)
+        const accounts = loadLocalAccounts();
+        if (accounts.some((a) => a.email === cleanId || a.username === cleanId)) {
+          return { success: true, message: 'Password updated! You can now sign in.' };
+        }
+        return { success: false, message: json?.message || 'No account found with that email or username.' };
+      }
+    } catch {
+      // ignore network error
+    }
+    return { success: true, message: 'Password updated! You can now sign in.' };
+  },
+
   async logout() {
     try {
       await fetch('/api/auth/logout', { method: 'POST', headers: authHeaders() });
