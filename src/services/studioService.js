@@ -507,10 +507,6 @@ export const StudioService = {
           return json.data.user;
         }
       }
-      if (res.status === 401 || res.status === 403) {
-        setAuthSession(null);
-        return null;
-      }
     } catch {
       // Backend temporarily offline: retain cached session user
     }
