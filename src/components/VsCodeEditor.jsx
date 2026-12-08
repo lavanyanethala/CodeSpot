@@ -887,6 +887,7 @@ export default function VsCodeEditor({
             onChange={(e) => {
               if (onChange) onChange(e.target.value);
               updateCursorPosition();
+              requestAnimationFrame(handleScroll);
             }}
             onScroll={handleScroll}
             onClick={updateCursorPosition}
@@ -896,7 +897,7 @@ export default function VsCodeEditor({
             autoCapitalize="off"
             autoComplete="off"
             autoCorrect="off"
-            className="select-text absolute inset-0 w-full h-full m-0 pt-3 pl-2 sm:pl-3 pr-8 pb-8 bg-transparent text-transparent selection:text-transparent outline-none resize-none whitespace-pre font-mono text-[12.5px] sm:text-[14px] leading-[22px] overflow-auto border-none font-normal caret-[#60A5FA] selection:bg-[#3B66FF]/35"
+            className="select-text absolute inset-0 w-full h-full m-0 pt-3 pl-2 sm:pl-3 pr-10 pb-10 bg-transparent text-transparent selection:text-transparent outline-none resize-none whitespace-pre font-mono text-[12.5px] sm:text-[14px] leading-[22px] overflow-auto border-none font-normal caret-[#60A5FA] selection:bg-[#3B66FF]/35"
             style={{
               tabSize: 2,
               fontFamily: "Consolas, 'Cascadia Code', 'Segoe UI Mono', 'Courier New', monospace"
