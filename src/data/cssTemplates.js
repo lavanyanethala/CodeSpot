@@ -2112,5 +2112,467 @@ export const CSS_TEMPLATES = [
       { id: 'mq-h1', shortLabel: 'Add 768px & 1024px breakpoints', description: 'Include both min-width: 768px and min-width: 1024px', hint: 'Add @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }.', allPatterns: ['min-width\\s*:\\s*768px', 'min-width\\s*:\\s*1024px', 'repeat\\(\\s*3\\s*,\\s*1fr\\s*\\)'] }
     ],
     hints: ['Test your layout with the Desktop, Tablet, and Mobile viewport buttons!']
+  },
+
+  // 12. POSITION (relative, absolute, sticky)
+  {
+    id: 'css-position-basic',
+    category: 'CSS',
+    topic: 'Position',
+    subtopic: 'Position · Basic',
+    title: 'Position Basic: Relative Parent & Absolute Badge',
+    difficulty: 'Basic',
+    summary: 'Anchor a corner badge inside a card using `position: relative` on the card and `position: absolute` on the badge.',
+    objective: 'Set `position: relative;` on `.card` and `position: absolute; top: 10px; right: 10px;` on `.badge`.',
+    errorlessHtml: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .card {
+        font-family: sans-serif;
+        position: relative;
+        padding: 20px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+      }
+      .badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #ff6b4a;
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <span class="badge">NEW</span>
+      <h4>Position Card</h4>
+      <p>Badge anchored to top-right.</p>
+    </div>
+  </body>
+</html>`,
+    starterCode: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .card {
+        font-family: sans-serif;
+        position: static;
+        padding: 20px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+      }
+      .badge {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        background: #ff6b4a;
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <span class="badge">NEW</span>
+      <h4>Position Card</h4>
+      <p>Badge anchored to top-right.</p>
+    </div>
+  </body>
+</html>`,
+    expectedRules: [
+      {
+        id: 'pos-b1',
+        shortLabel: 'Use relative & absolute',
+        description: 'Set position: relative on .card and position: absolute on .badge',
+        hint: 'Change position: static to position: relative on .card and position: fixed to position: absolute on .badge.',
+        allPatterns: ['\\.card[\\s\\S]*?position\\s*:\\s*relative', '\\.badge[\\s\\S]*?position\\s*:\\s*absolute']
+      }
+    ],
+    hints: ['position: absolute positions relative to the nearest position: relative ancestor.']
+  },
+  {
+    id: 'css-position-medium',
+    category: 'CSS',
+    topic: 'Position',
+    subtopic: 'Position · Medium',
+    title: 'Position Medium: Center Overlay with top/left 50%',
+    difficulty: 'Medium',
+    summary: 'Center an overlay label inside a box using `top: 50%; left: 50%; transform: translate(-50%, -50%);`.',
+    objective: 'Set `top: 50%; left: 50%; transform: translate(-50%, -50%);` on `.overlay`.',
+    errorlessHtml: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .stage {
+        position: relative;
+        height: 160px;
+        background: #0f172a;
+        border-radius: 12px;
+        font-family: sans-serif;
+      }
+      .overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #3b66ff;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="overlay">Centered Overlay</div>
+    </div>
+  </body>
+</html>`,
+    starterCode: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .stage {
+        position: relative;
+        height: 160px;
+        background: #0f172a;
+        border-radius: 12px;
+        font-family: sans-serif;
+      }
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: #3b66ff;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="overlay">Centered Overlay</div>
+    </div>
+  </body>
+</html>`,
+    expectedRules: [
+      {
+        id: 'pos-m1',
+        shortLabel: 'Center with 50% & translate(-50%, -50%)',
+        description: 'Set top: 50%, left: 50%, and transform: translate(-50%, -50%)',
+        hint: 'Use top: 50%; left: 50%; transform: translate(-50%, -50%);.',
+        allPatterns: ['top\\s*:\\s*50%', 'left\\s*:\\s*50%', 'translate\\(\\s*-50%\\s*,\\s*-50%\\s*\\)']
+      }
+    ],
+    hints: ['top: 50%; left: 50%; puts the top-left corner in the center; translate(-50%, -50%) centers the element itself.']
+  },
+  {
+    id: 'css-position-hard',
+    category: 'CSS',
+    topic: 'Position',
+    subtopic: 'Position · Hard',
+    title: 'Position Hard: Sticky Header & z-index Layering',
+    difficulty: 'Hard',
+    summary: 'Pin a header at the top of a scroll box using `position: sticky; top: 0; z-index: 10;`.',
+    objective: 'Set `position: sticky; top: 0; z-index: 10;` on `.sticky-head`.',
+    errorlessHtml: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .scroll-box {
+        height: 140px;
+        overflow-y: auto;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-family: sans-serif;
+      }
+      .sticky-head {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #3b66ff;
+        color: #fff;
+        padding: 8px 12px;
+        font-weight: 700;
+      }
+      .body-copy {
+        padding: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-box">
+      <div class="sticky-head">Sticky Header</div>
+      <div class="body-copy">
+        <p>Row 1</p>
+        <p>Row 2</p>
+        <p>Row 3</p>
+        <p>Row 4</p>
+      </div>
+    </div>
+  </body>
+</html>`,
+    starterCode: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .scroll-box {
+        height: 140px;
+        overflow-y: auto;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-family: sans-serif;
+      }
+      .sticky-head {
+        position: relative;
+        z-index: 1;
+        background: #3b66ff;
+        color: #fff;
+        padding: 8px 12px;
+        font-weight: 700;
+      }
+      .body-copy {
+        padding: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-box">
+      <div class="sticky-head">Sticky Header</div>
+      <div class="body-copy">
+        <p>Row 1</p>
+        <p>Row 2</p>
+        <p>Row 3</p>
+        <p>Row 4</p>
+      </div>
+    </div>
+  </body>
+</html>`,
+    expectedRules: [
+      {
+        id: 'pos-h1',
+        shortLabel: 'Use sticky, top: 0 & z-index: 10',
+        description: 'Set position: sticky, top: 0, and z-index: 10',
+        hint: 'Add position: sticky; top: 0; z-index: 10; on .sticky-head.',
+        allPatterns: ['position\\s*:\\s*sticky', 'top\\s*:\\s*0', 'z-index\\s*:\\s*10']
+      }
+    ],
+    hints: ['position: sticky requires an offset like top: 0 to stick during scroll.']
+  },
+
+  // 13. TRANSFORMS (translate, rotate, scale, skew)
+  {
+    id: 'css-transforms-basic',
+    category: 'CSS',
+    topic: 'Transforms',
+    subtopic: 'Transforms · Basic',
+    title: 'Transforms Basic: Rotate & Scale',
+    difficulty: 'Basic',
+    summary: 'Fix `rotate: 0deg;` to `transform: rotate(12deg) scale(1.05);`.',
+    objective: 'Use `transform: rotate(12deg) scale(1.05);` on `.tilted-badge`.',
+    errorlessHtml: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 36px;
+        font-family: sans-serif;
+      }
+      .tilted-badge {
+        display: inline-block;
+        padding: 10px 18px;
+        background: #ff6b4a;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 700;
+        transform: rotate(12deg) scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tilted-badge">Rotated Badge</div>
+  </body>
+</html>`,
+    starterCode: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 36px;
+        font-family: sans-serif;
+      }
+      .tilted-badge {
+        display: inline-block;
+        padding: 10px 18px;
+        background: #ff6b4a;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 700;
+        transform: rotate(0deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tilted-badge">Rotated Badge</div>
+  </body>
+</html>`,
+    expectedRules: [
+      {
+        id: 'trf-b1',
+        shortLabel: 'Use rotate(12deg) scale(1.05)',
+        description: 'Set transform: rotate(12deg) scale(1.05)',
+        hint: 'Change transform: rotate(0deg); to transform: rotate(12deg) scale(1.05);.',
+        pattern: 'transform\\s*:\\s*rotate\\(\\s*12deg\\s*\\)\\s+scale\\(\\s*1\\.05\\s*\\)'
+      }
+    ],
+    hints: ['Combine multiple transform functions in one transform property separated by spaces.']
+  },
+  {
+    id: 'css-transforms-medium',
+    category: 'CSS',
+    topic: 'Transforms',
+    subtopic: 'Transforms · Medium',
+    title: 'Transforms Medium: Hover Lift & Scale',
+    difficulty: 'Medium',
+    summary: 'Animate a card on `:hover` using `transform: translateY(-6px) scale(1.03);`.',
+    objective: 'Set `transform: translateY(-6px) scale(1.03);` inside `.card:hover`.',
+    errorlessHtml: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 28px;
+        font-family: sans-serif;
+      }
+      .card {
+        padding: 18px;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+        transition: transform 0.25s ease;
+      }
+      .card:hover {
+        transform: translateY(-6px) scale(1.03);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">Hover to Lift</div>
+  </body>
+</html>`,
+    starterCode: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 28px;
+        font-family: sans-serif;
+      }
+      .card {
+        padding: 18px;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+        transition: transform 0.25s ease;
+      }
+      .card:hover {
+        transform: translateY(0px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">Hover to Lift</div>
+  </body>
+</html>`,
+    expectedRules: [
+      {
+        id: 'trf-m1',
+        shortLabel: 'Use translateY(-6px) scale(1.03)',
+        description: 'Set transform: translateY(-6px) scale(1.03) on :hover',
+        hint: 'Update .card:hover to transform: translateY(-6px) scale(1.03);.',
+        pattern: 'translateY\\(\\s*-6px\\s*\\)\\s+scale\\(\\s*1\\.03\\s*\\)'
+      }
+    ],
+    hints: ['Negative translateY moves an element upward.']
+  },
+  {
+    id: 'css-transforms-hard',
+    category: 'CSS',
+    topic: 'Transforms',
+    subtopic: 'Transforms · Hard',
+    title: 'Transforms Hard: Skewed Ribbon & Transform Origin',
+    difficulty: 'Hard',
+    summary: 'Create a skewed ribbon using `transform: skewX(-12deg)` and `transform-origin: center;`.',
+    objective: 'Set `transform: skewX(-12deg);` and `transform-origin: center;` on `.ribbon`.',
+    errorlessHtml: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 32px;
+        font-family: sans-serif;
+      }
+      .ribbon {
+        display: inline-block;
+        padding: 10px 22px;
+        background: #3b66ff;
+        color: #fff;
+        font-weight: 700;
+        transform: skewX(-12deg);
+        transform-origin: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ribbon">PRO TRACK</div>
+  </body>
+</html>`,
+    starterCode: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 32px;
+        font-family: sans-serif;
+      }
+      .ribbon {
+        display: inline-block;
+        padding: 10px 22px;
+        background: #3b66ff;
+        color: #fff;
+        font-weight: 700;
+        transform: skewX(0deg);
+        transform-origin: top left;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ribbon">PRO TRACK</div>
+  </body>
+</html>`,
+    expectedRules: [
+      {
+        id: 'trf-h1',
+        shortLabel: 'Use skewX(-12deg) & origin center',
+        description: 'Set transform: skewX(-12deg) and transform-origin: center',
+        hint: 'Use transform: skewX(-12deg); and transform-origin: center;.',
+        allPatterns: ['transform\\s*:\\s*skewX\\(\\s*-12deg\\s*\\)', 'transform-origin\\s*:\\s*center']
+      }
+    ],
+    hints: ['skewX(-12deg) slants the element horizontally; transform-origin sets the pivot point.']
   }
 ];
