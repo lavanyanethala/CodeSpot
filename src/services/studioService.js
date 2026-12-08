@@ -12,6 +12,63 @@ const STORAGE_TEMPLATE_PACK_VERSION = 'codespot_template_pack_version';
 const CURRENT_TEMPLATE_PACK_VERSION = 'v6-mobile-offcanvas';
 const STORAGE_DAY_WISE_PLAN = 'codespot_day_wise_plan_v1';
 const STORAGE_AUTH_SESSION = 'codespot_auth_session_v1';
+const STORAGE_LOCAL_ACCOUNTS = 'codespot_local_accounts_v1';
+
+async function hashCredential(secret) {
+  const text = String(secret || '');
+  if (typeof window !== 'undefined' && window.crypto?.subtle) {
+    const data = new TextEncoder().encode(text);
+    const digest = await window.crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  return btoa(unescape(encodeURIComponent(text)));
+}
+
+function loadLocalAccounts() {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(STORAGE_LOCAL_ACCOUNTS);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function saveLocalAccountRecord(user, password) {
+  if (typeof window === 'undefined' || !user?.email) return;
+  try {
+    const passHash = await hashCredential(password);
+    const accounts = loadLocalAccounts();
+    const email = String(user.email).trim().toLowerCase();
+    const username = String(user.username || '').trim().toLowerCase();
+    const record = {
+      name: user.name || email.split('@')[0],
+      username,
+      email,
+      passHash
+    };
+    const idx = accounts.findIndex((a) => a.email === email);
+    if (idx >= 0) accounts[idx] = record;
+    else accounts.push(record);
+    localStorage.setItem(STORAGE_LOCAL_ACCOUNTS, JSON.stringify(accounts));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+async function findMatchingLocalAccount(identifier, password) {
+  const needle = String(identifier || '').trim().toLowerCase().replace(/^@+/, '');
+  if (!needle || !password) return null;
+  const passHash = await hashCredential(password);
+  const accounts = loadLocalAccounts();
+  return (
+    accounts.find(
+      (a) => (a.email === needle || a.username === needle) && a.passHash === passHash
+    ) || null
+  );
+}
 
 // In-memory cache
 let inMemoryItems = [...DEFAULT_STUDIO_ITEMS];
@@ -461,14 +518,36 @@ export const StudioService = {
       body: JSON.stringify({ identifier, password })
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok || !json?.success) {
-      return {
-        success: false,
-        message: json?.message || 'Unable to verify credentials. Please try again.'
-      };
+    if (res.ok && json?.success) {
+      await saveLocalAccountRecord(json.data.user, password);
+      setAuthSession({ token: json.data.token, user: json.data.user });
+      return { success: true, user: json.data.user };
     }
-    setAuthSession({ token: json.data.token, user: json.data.user });
-    return { success: true, user: json.data.user };
+
+    // Fallback for ephemeral serverless JSON storage (e.g. Vercel /tmp reset after cold start)
+    const localMatch = await findMatchingLocalAccount(identifier, password);
+    if (localMatch) {
+      const syncRes = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: localMatch.name,
+          username: localMatch.username,
+          email: localMatch.email,
+          password
+        })
+      });
+      const syncJson = await syncRes.json().catch(() => ({}));
+      if (syncRes.ok && syncJson?.success) {
+        setAuthSession({ token: syncJson.data.token, user: syncJson.data.user });
+        return { success: true, user: syncJson.data.user };
+      }
+    }
+
+    return {
+      success: false,
+      message: json?.message || 'Unable to verify credentials. Please try again.'
+    };
   },
 
   async register({ name, username, email, password }) {
@@ -484,6 +563,7 @@ export const StudioService = {
         message: json?.message || 'Unable to create account. Please check your details.'
       };
     }
+    await saveLocalAccountRecord(json.data.user, password);
     setAuthSession({ token: json.data.token, user: json.data.user });
     return { success: true, user: json.data.user };
   },
