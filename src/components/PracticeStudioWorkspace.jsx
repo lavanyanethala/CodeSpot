@@ -112,6 +112,16 @@ export default function PracticeStudioWorkspace({
     [allTemplates, selectedCategory]
   );
 
+  const uniqueTopicsForCategory = useMemo(() => {
+    const seen = new Set();
+    return subtopicsForCategory.filter((t) => {
+      const key = t.topic || t.subtopic || t.id;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [subtopicsForCategory]);
+
   const [selectedSubtopicId, setSelectedSubtopicId] = useState(() => {
     const initialList = FRONTEND_TEMPLATES;
     if (itemId) {
@@ -746,7 +756,7 @@ export default function PracticeStudioWorkspace({
                     : 'bg-[#F7F8FC] border-slate-200 text-slate-900 hover:border-[#3B66FF]/50'
                 }`}
               >
-                <span className="truncate">{activeTemplate.subtopic}</span>
+                <span className="truncate">{activeTemplate.topic || activeTemplate.subtopic}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 shrink-0 opacity-65 transition-transform duration-150 ${
                     isTemplateMenuOpen ? 'rotate-180' : ''
@@ -762,9 +772,9 @@ export default function PracticeStudioWorkspace({
                     isDark ? 'bg-[#141C21] border-white/10' : 'bg-white border-slate-200/80'
                   }`}
                 >
-                  {subtopicsForCategory.map((sub) => {
+                  {uniqueTopicsForCategory.map((sub) => {
                     const subId = sub.id || sub._id;
-                    const isSelected = subId === activeTemplateId;
+                    const isSelected = (sub.topic && sub.topic === activeTemplate.topic) || subId === activeTemplateId;
                     return (
                       <button
                         key={subId}
@@ -785,7 +795,7 @@ export default function PracticeStudioWorkspace({
                               : 'text-slate-700 hover:bg-[#F7F8FC]'
                         }`}
                       >
-                        <span className="truncate">{sub.subtopic}</span>
+                        <span className="truncate">{sub.topic || sub.subtopic}</span>
                         <span
                           className={`text-[10px] font-mono shrink-0 px-2 py-0.5 rounded-full ${
                             isSelected
@@ -795,7 +805,7 @@ export default function PracticeStudioWorkspace({
                                 : 'bg-slate-100 text-slate-500'
                           }`}
                         >
-                          {sub.difficulty}
+                          3 Levels
                         </span>
                       </button>
                     );
