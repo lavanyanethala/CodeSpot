@@ -13,6 +13,7 @@ const CURRENT_TEMPLATE_PACK_VERSION = 'v6-mobile-offcanvas';
 const STORAGE_DAY_WISE_PLAN = 'codespot_day_wise_plan_v1';
 const STORAGE_AUTH_SESSION = 'codespot_auth_session_v1';
 const STORAGE_LOCAL_ACCOUNTS = 'codespot_local_accounts_v1';
+const STORAGE_LEADERBOARD_CACHE = 'codespot_leaderboard_cache_v1';
 
 async function hashCredential(secret) {
   const text = String(secret || '');
@@ -581,6 +582,85 @@ export const StudioService = {
   async getLeaderboard() {
     const session = getAuthSession();
     if (!session?.token) return null;
+
+    const mergeWithLocalProgress = (serverData) => {
+      const localProg = loadLocalProgress();
+      const user = session.user || {};
+      const uid = String(user.id || '');
+      const localSolved = Array.from(new Set((localProg.solvedChallengeIds || []).map(String)));
+      const base = serverData && typeof serverData === 'object'
+        ? { ...serverData, performers: [...(serverData.performers || [])], templateBreakdown: { ...(serverData.templateBreakdown || {}) } }
+        : { performers: [], templateBreakdown: {} };
+
+      if (uid) {
+        const existingIdx = base.performers.findIndex(
+          (p) => String(p.id) === uid || (user.email && String(p.email || '').toLowerCase() === String(user.email).toLowerCase())
+        );
+        const totalAttempts = Number(localProg.totalAttempts) || 0;
+        const successfulPasses = Number(localProg.successfulPasses) || 0;
+        const accuracyPercentage = totalAttempts > 0
+          ? Math.min(100, Math.round((successfulPasses / totalAttempts) * 100))
+          : (localSolved.length > 0 ? 100 : 0);
+
+        if (existingIdx >= 0) {
+          const existing = base.performers[existingIdx];
+          const mergedSolved = Array.from(new Set([...(existing.solvedIds || []), ...localSolved]));
+          base.performers[existingIdx] = {
+            ...existing,
+            solvedIds: mergedSolved,
+            solvedCount: mergedSolved.length,
+            totalAttempts: Math.max(Number(existing.totalAttempts) || 0, totalAttempts),
+            successfulPasses: Math.max(Number(existing.successfulPasses) || 0, successfulPasses),
+            accuracyPercentage: Math.max(Number(existing.accuracyPercentage) || 0, accuracyPercentage),
+            streakDays: Math.max(Number(existing.streakDays) || 0, Number(localProg.streakDays) || 0),
+            isCurrentUser: true
+          };
+        } else if (localSolved.length > 0 || user.name) {
+          base.performers.push({
+            id: uid,
+            name: user.name || 'Learner',
+            username: user.username || String(user.email || '').split('@')[0],
+            email: user.email || '',
+            avatarColor: user.avatarColor || '#3B66FF',
+            solvedIds: localSolved,
+            solvedCount: localSolved.length,
+            totalAttempts,
+            successfulPasses,
+            accuracyPercentage,
+            streakDays: Number(localProg.streakDays) || 0,
+            isCurrentUser: true
+          });
+        }
+
+        for (const tid of localSolved) {
+          const tb = base.templateBreakdown[tid] || { solveCount: 0, solvers: [] };
+          const alreadyListed = (tb.solvers || []).some((s) => String(s.id) === uid);
+          if (!alreadyListed) {
+            base.templateBreakdown[tid] = {
+              solveCount: (tb.solveCount || 0) + 1,
+              solvers: [
+                ...(tb.solvers || []),
+                {
+                  id: uid,
+                  name: user.name || 'Learner',
+                  username: user.username || String(user.email || '').split('@')[0],
+                  avatarColor: user.avatarColor || '#3B66FF'
+                }
+              ]
+            };
+          }
+        }
+      }
+
+      base.performers.sort((a, b) => (b.solvedCount || 0) - (a.solvedCount || 0) || (b.accuracyPercentage || 0) - (a.accuracyPercentage || 0));
+      try {
+        localStorage.setItem(STORAGE_LEADERBOARD_CACHE, JSON.stringify(base));
+      } catch {
+        // ignore storage errors
+      }
+      return base;
+    };
+
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 3000);
@@ -589,19 +669,22 @@ export const StudioService = {
         signal: controller.signal
       });
       clearTimeout(timeoutId);
-      if (res.status === 401) {
-        return null;
-      }
       if (res.ok) {
         const json = await res.json();
         if (json?.success && json.data) {
-          return json.data;
+          return mergeWithLocalProgress(json.data);
         }
       }
     } catch {
       // ignore network failure
     }
-    return null;
+
+    try {
+      const cached = localStorage.getItem(STORAGE_LEADERBOARD_CACHE);
+      return mergeWithLocalProgress(cached ? JSON.parse(cached) : null);
+    } catch {
+      return mergeWithLocalProgress(null);
+    }
   },
 
   // Fetch full studio data (items + metrics + leaderboard when authenticated)
