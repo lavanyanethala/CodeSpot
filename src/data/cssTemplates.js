@@ -2574,5 +2574,270 @@ export const CSS_TEMPLATES = [
       }
     ],
     hints: ['skewX(-12deg) slants the element horizontally; transform-origin sets the pivot point.']
+  },
+
+  // 14. ANIMATIONS (@keyframes, loading, pulse, staggered bounce)
+  {
+    id: 'css-animations-basic',
+    category: 'CSS',
+    topic: 'Animations',
+    subtopic: 'Animations · Basic',
+    title: 'Animations Basic: Loading Spinner (@keyframes)',
+    difficulty: 'Basic',
+    summary: 'Animate a circular loading spinner using `@keyframes spin` and `animation: spin 1s linear infinite;`.',
+    objective: 'Fix `animation: spin 1s;` to `animation: spin 1s linear infinite;` so the loader spins continuously.',
+    errorlessHtml: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 32px;
+        font-family: sans-serif;
+      }
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e2e8f0;
+        border-top-color: #3b66ff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="spinner"></div>
+  </body>
+</html>`,
+    starterCode: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 32px;
+        font-family: sans-serif;
+      }
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e2e8f0;
+        border-top-color: #3b66ff;
+        border-radius: 50%;
+        animation: spin 1s;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="spinner"></div>
+  </body>
+</html>`,
+    expectedRules: [
+      {
+        id: 'ani-b1',
+        shortLabel: 'Use linear infinite',
+        description: 'Set animation: spin 1s linear infinite',
+        hint: 'Add linear infinite to animation: spin 1s linear infinite;.',
+        allPatterns: ['@keyframes\\s+spin', 'animation\\s*:\\s*spin\\s+1s\\s+linear\\s+infinite']
+      }
+    ],
+    hints: ['Use infinite so a loading spinner keeps rotating forever.']
+  },
+  {
+    id: 'css-animations-medium',
+    category: 'CSS',
+    topic: 'Animations',
+    subtopic: 'Animations · Medium',
+    title: 'Animations Medium: Live Pulse Badge',
+    difficulty: 'Medium',
+    summary: 'Create a pulsing live status dot using `@keyframes pulse` and `alternate infinite`.',
+    objective: 'Fix `@keyframe pulse` typo to `@keyframes pulse` and add `alternate infinite`.',
+    errorlessHtml: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 28px;
+        font-family: sans-serif;
+      }
+      .live-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #10b981;
+        animation: pulse 0.9s ease-in-out infinite alternate;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(0.9);
+          opacity: 0.6;
+        }
+        100% {
+          transform: scale(1.25);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="live-dot"></div>
+  </body>
+</html>`,
+    starterCode: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        padding: 28px;
+        font-family: sans-serif;
+      }
+      .live-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #10b981;
+        animation: pulse 0.9s ease-in-out;
+      }
+      @keyframe pulse {
+        0% {
+          transform: scale(0.9);
+          opacity: 0.6;
+        }
+        100% {
+          transform: scale(1.25);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="live-dot"></div>
+  </body>
+</html>`,
+    expectedRules: [
+      {
+        id: 'ani-m1',
+        shortLabel: 'Fix @keyframes & infinite alternate',
+        description: 'Use @keyframes pulse and infinite alternate',
+        hint: 'Fix @keyframe to @keyframes and add infinite alternate.',
+        allPatterns: ['@keyframes\\s+pulse', 'infinite\\s+alternate'],
+        forbidPattern: '@keyframe\\s+'
+      }
+    ],
+    hints: ['The CSS at-rule is @keyframes (plural).']
+  },
+  {
+    id: 'css-animations-hard',
+    category: 'CSS',
+    topic: 'Animations',
+    subtopic: 'Animations · Hard',
+    title: 'Animations Hard: Staggered 3-Dot Bouncing Loader',
+    difficulty: 'Hard',
+    summary: 'Build a 3-dot bouncing loader with `@keyframes bounce` and staggered `animation-delay`.',
+    objective: 'Add `@keyframes bounce` and set `animation-delay: 0.15s;` on `.d2` and `animation-delay: 0.3s;` on `.d3`.',
+    errorlessHtml: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .loader {
+        display: flex;
+        gap: 8px;
+        padding: 32px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ff6b4a;
+        animation: bounce 0.6s ease-in-out infinite alternate;
+      }
+      .d2 {
+        animation-delay: 0.15s;
+      }
+      .d3 {
+        animation-delay: 0.3s;
+      }
+      @keyframes bounce {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-12px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader">
+      <div class="dot d1"></div>
+      <div class="dot d2"></div>
+      <div class="dot d3"></div>
+    </div>
+  </body>
+</html>`,
+    starterCode: `<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .loader {
+        display: flex;
+        gap: 8px;
+        padding: 32px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ff6b4a;
+        animation: bounce 0.6s ease-in-out infinite alternate;
+      }
+      .d2 {
+        animation-delay: 0s;
+      }
+      .d3 {
+        animation-delay: 0s;
+      }
+      @keyframes bounce {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-12px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader">
+      <div class="dot d1"></div>
+      <div class="dot d2"></div>
+      <div class="dot d3"></div>
+    </div>
+  </body>
+</html>`,
+    expectedRules: [
+      {
+        id: 'ani-h1',
+        shortLabel: 'Stagger .d2 & .d3 animation-delay',
+        description: 'Set animation-delay: 0.15s on .d2 and 0.3s on .d3',
+        hint: 'Update .d2 to 0.15s and .d3 to 0.3s.',
+        allPatterns: ['\\.d2[\\s\\S]*?animation-delay\\s*:\\s*0\\.15s', '\\.d3[\\s\\S]*?animation-delay\\s*:\\s*0\\.3s']
+      }
+    ],
+    hints: ['Staggering animation-delay creates a wave effect across loader dots.']
   }
 ];
