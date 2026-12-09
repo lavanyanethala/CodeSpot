@@ -1050,7 +1050,7 @@ export default function PracticeStudioShowcase({
         id="responsive-bento"
         className="relative bg-gradient-to-b from-[#F4F4F6] via-[#FAFAFC] to-white text-[#111827] pt-12 pb-16 sm:pt-16 sm:pb-24 overflow-x-clip scroll-mt-16"
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-3 mb-8 sm:mb-10">
+        <div data-aos="fade-up" className="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-3 mb-8 sm:mb-10">
           <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-slate-500">
             Interactive Breakpoints Preview
           </div>
@@ -1830,7 +1830,7 @@ export default function PracticeStudioShowcase({
       {/* 7. FREQUENTLY ASKED QUESTIONS (CRISP WHITE SECTION)                */}
       {/* ================================================================= */}
       <section id="faq-section" className="relative z-10 py-14 sm:py-20 scroll-mt-20 bg-white text-[#111827]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
+        <div data-aos="fade-up" className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="text-center space-y-2.5 max-w-xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827]">
               Frequently Asked{' '}

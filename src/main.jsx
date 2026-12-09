@@ -6,10 +6,11 @@ import './index.css';
 import App from './App.jsx';
 
 AOS.init({
-  duration: 680,
-  easing: 'ease-out-cubic',
-  once: true,
-  offset: 55,
+  duration: 750,
+  easing: 'ease-out-quart',
+  once: false,
+  mirror: true,
+  offset: 60,
   disable: () =>
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
