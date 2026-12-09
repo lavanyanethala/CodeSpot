@@ -950,6 +950,29 @@ function lintCssProperties(code, lines) {
   return cssMistakes;
 }
 
+function findFallbackContentLine(lines, usedLines) {
+  let bodyLine = null;
+  let firstContentLine = null;
+  for (let i = 0; i < lines.length; i += 1) {
+    const trimmed = lines[i].trim();
+    if (!trimmed || /^<!doctype\b/i.test(trimmed) || isCommentOnlyLine(trimmed)) continue;
+    const lineNum = i + 1;
+    if (/^<body\b/i.test(trimmed) && bodyLine === null) {
+      bodyLine = lineNum;
+    }
+    if (
+      firstContentLine === null &&
+      !/^<\/?(?:html|head|meta|title|link)\b/i.test(trimmed)
+    ) {
+      firstContentLine = lineNum;
+    }
+    if (!usedLines.has(lineNum) && firstContentLine !== null && lineNum >= firstContentLine) {
+      return lineNum;
+    }
+  }
+  return bodyLine || firstContentLine || Math.min(2, Math.max(1, lines.length));
+}
+
 export function analyzeCodeMistakes(code = '', template = {}, ruleResults = []) {
   const source = String(code || '');
   const lines = source.split('\n');
@@ -965,7 +988,7 @@ export function analyzeCodeMistakes(code = '', template = {}, ruleResults = []) 
     if (rule.passed) continue;
     const kind = classifyRuleKind(rule, category);
     const located = findRuleLinesInCode(rule, lines, starterLines, usedLines);
-    const targetLine = located.line || 1;
+    const targetLine = located.line || findFallbackContentLine(lines, usedLines);
     usedLines.add(targetLine);
 
     for (const sel of located.selectors) {
