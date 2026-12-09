@@ -950,29 +950,6 @@ function lintCssProperties(code, lines) {
   return cssMistakes;
 }
 
-function findFallbackContentLine(lines, usedLines) {
-  let bodyLine = null;
-  let firstContentLine = null;
-  for (let i = 0; i < lines.length; i += 1) {
-    const trimmed = lines[i].trim();
-    if (!trimmed || /^<!doctype\b/i.test(trimmed) || isCommentOnlyLine(trimmed)) continue;
-    const lineNum = i + 1;
-    if (/^<body\b/i.test(trimmed) && bodyLine === null) {
-      bodyLine = lineNum;
-    }
-    if (
-      firstContentLine === null &&
-      !/^<\/?(?:html|head|meta|title|link)\b/i.test(trimmed)
-    ) {
-      firstContentLine = lineNum;
-    }
-    if (!usedLines.has(lineNum) && firstContentLine !== null && lineNum >= firstContentLine) {
-      return lineNum;
-    }
-  }
-  return bodyLine || firstContentLine || Math.min(2, Math.max(1, lines.length));
-}
-
 export function analyzeCodeMistakes(code = '', template = {}, ruleResults = []) {
   const source = String(code || '');
   const lines = source.split('\n');
@@ -988,7 +965,21 @@ export function analyzeCodeMistakes(code = '', template = {}, ruleResults = []) 
     if (rule.passed) continue;
     const kind = classifyRuleKind(rule, category);
     const located = findRuleLinesInCode(rule, lines, starterLines, usedLines);
-    const targetLine = located.line || findFallbackContentLine(lines, usedLines);
+    let targetLine = located.line;
+    if (!targetLine || /^\s*<!doctype\b/i.test(lines[targetLine - 1] || '')) {
+      const styleIdx = lines.findIndex((l) => /<style\b/i.test(l));
+      const bodyIdx = lines.findIndex((l) => /<body\b/i.test(l));
+      const nonDoctypeIdx = lines.findIndex((l) => l.trim() && !/^\s*<!doctype\b/i.test(l));
+      if (kind === 'css' && styleIdx !== -1) {
+        targetLine = styleIdx + 1;
+      } else if (bodyIdx !== -1) {
+        targetLine = bodyIdx + 1;
+      } else if (nonDoctypeIdx !== -1) {
+        targetLine = nonDoctypeIdx + 1;
+      } else {
+        targetLine = 1;
+      }
+    }
     usedLines.add(targetLine);
 
     for (const sel of located.selectors) {
