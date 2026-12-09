@@ -662,7 +662,7 @@ export const StudioService = {
     const mergeWithLocalProgress = (serverData) => {
       const localProg = loadLocalProgress();
       const user = session.user || {};
-      const uid = String(user.id || '');
+      const uid = String(user.id || user.email || user.username || '');
       const localSolved = Array.from(new Set((localProg.solvedChallengeIds || []).map(String)));
 
       let cachedData = null;
