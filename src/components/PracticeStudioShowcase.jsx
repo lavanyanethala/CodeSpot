@@ -668,9 +668,11 @@ function HeroPerspectiveCarousel({ items }) {
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const applyLayout = (offset) => {
+    const applyLayout = (offset, updateSize = false) => {
       const stageWidth = stageEl.clientWidth || window.innerWidth || 1440;
-      const scale = Math.max(0.52, Math.min(1.04, stageWidth / 1380));
+      const baseScale = Math.max(0.52, Math.min(1.04, stageWidth / 1380));
+      const baseW = Math.round(170 * baseScale);
+      const baseH = Math.round(250 * baseScale);
 
       for (let i = 0; i < count; i += 1) {
         const el = cardRefs.current[i];
@@ -687,30 +689,35 @@ function HeroPerspectiveCarousel({ items }) {
           opacity = Math.max(0, 1 - (d - 6.2) / 1.2);
         }
 
-        const w = (64 + Math.pow(d, 1.32) * 9.5) * scale;
-        const h = (76 + Math.pow(d, 1.56) * 19.5) * scale;
-        const x = sgn * scale * (d * 76 + Math.pow(d, 2.28) * 3.1);
+        const w = (64 + Math.pow(d, 1.32) * 9.5) * baseScale;
+        const h = (76 + Math.pow(d, 1.56) * 19.5) * baseScale;
+        const sx = w / baseW;
+        const sy = h / baseH;
+        const x = sgn * baseScale * (d * 76 + Math.pow(d, 2.28) * 3.1);
         const deg = -sgn * Math.min(34, d * 5.2);
 
-        el.style.width = `${w.toFixed(1)}px`;
-        el.style.height = `${h.toFixed(1)}px`;
+        if (updateSize || !el.dataset.sized) {
+          el.style.width = `${baseW}px`;
+          el.style.height = `${baseH}px`;
+          el.dataset.sized = '1';
+        }
         el.style.opacity = opacity.toFixed(3);
         el.style.zIndex = String(Math.round(30 - d * 2));
-        el.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px, -50%, 0) perspective(1050px) rotateY(${deg.toFixed(2)}deg)`;
+        el.style.transform = `translate3d(${(x - baseW / 2).toFixed(1)}px, -50%, 0) perspective(1200px) rotateY(${deg.toFixed(2)}deg) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
 
         const badgeEl = badgeRefs.current[i];
         if (badgeEl) {
-          const badgeOpacity = d >= 1.5 && scale >= 0.65 ? Math.min(1, (d - 1.5) / 0.8) : 0;
+          const badgeOpacity = d >= 1.5 && baseScale >= 0.65 ? Math.min(1, (d - 1.5) / 0.8) : 0;
           badgeEl.style.opacity = badgeOpacity.toFixed(2);
         }
       }
     };
 
-    applyLayout(animRef.current.offset);
+    applyLayout(animRef.current.offset, true);
 
     const resizeObserver =
       typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => applyLayout(animRef.current.offset))
+        ? new ResizeObserver(() => applyLayout(animRef.current.offset, true))
         : null;
     if (resizeObserver) {
       resizeObserver.observe(stageEl);
@@ -763,12 +770,13 @@ function HeroPerspectiveCarousel({ items }) {
             src={panel.img}
             alt={panel.label}
             draggable={false}
+            decoding="async"
             onError={(e) => {
               e.currentTarget.style.opacity = '0';
             }}
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-top [backface-visibility:hidden]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/5 opacity-75" />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
           <div
             ref={(node) => {
               badgeRefs.current[index] = node;
