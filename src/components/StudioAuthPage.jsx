@@ -167,30 +167,43 @@ export default function StudioAuthPage({ onAuthenticated }) {
         <section className="w-full">
           <div className="max-w-md w-full mx-auto rounded-3xl p-6 sm:p-8 border border-slate-200/80 bg-white shadow-[0_22px_50px_rgba(15,23,42,0.08)]">
             {/* Mode Switcher */}
-            <div className="grid grid-cols-2 p-1 rounded-2xl border mb-5 bg-[#F7F8FC] border-slate-200/70">
-              <button
-                type="button"
-                onClick={() => switchMode('login')}
-                className={`py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  mode === 'login'
-                    ? 'bg-white text-[#111827] shadow-xs'
-                    : 'text-slate-500 hover:text-[#111827]'
-                }`}
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => switchMode('register')}
-                className={`py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  mode === 'register'
-                    ? 'bg-white text-[#111827] shadow-xs'
-                    : 'text-slate-500 hover:text-[#111827]'
-                }`}
-              >
-                Create Account
-              </button>
-            </div>
+            {mode === 'forgot' ? (
+              <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
+                <span className="text-xs font-semibold text-slate-900">Reset Password</span>
+                <button
+                  type="button"
+                  onClick={() => switchMode('login')}
+                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-500 transition-colors cursor-pointer"
+                >
+                  ← Back to Sign In
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 p-1 rounded-2xl border mb-5 bg-[#F7F8FC] border-slate-200/70">
+                <button
+                  type="button"
+                  onClick={() => switchMode('login')}
+                  className={`py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    mode === 'login'
+                      ? 'bg-white text-[#111827] shadow-xs'
+                      : 'text-slate-500 hover:text-[#111827]'
+                  }`}
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => switchMode('register')}
+                  className={`py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    mode === 'register'
+                      ? 'bg-white text-[#111827] shadow-xs'
+                      : 'text-slate-500 hover:text-[#111827]'
+                  }`}
+                >
+                  Create Account
+                </button>
+              </div>
+            )}
 
             {errorMsg && (
               <div
