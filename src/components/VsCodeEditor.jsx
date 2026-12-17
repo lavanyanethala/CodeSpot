@@ -525,8 +525,8 @@ export default function VsCodeEditor({
   // Synchronized tokenization + inline mistake spans
   const rawTokens = useMemo(() => tokenizeHtmlCss(normalizedCode), [normalizedCode]);
   const highlightedSegments = useMemo(
-    () => buildHighlightedTokenSegments(rawTokens, lineMap, highlightEnabled),
-    [rawTokens, lineMap, highlightEnabled]
+    () => buildHighlightedTokenSegments(rawTokens, null, false),
+    [rawTokens]
   );
 
   // Scroll sync between textarea, highlighted pre, line layer, and gutter
@@ -749,7 +749,7 @@ export default function VsCodeEditor({
           {codeLines.map((_, i) => {
             const lineNum = i + 1;
             const isCurrentLine = lineNum === cursorPos.line;
-            const lineMistakes = highlightEnabled ? lineMap[lineNum] : null;
+            const lineMistakes = null;
             const hasMistake = Array.isArray(lineMistakes) && lineMistakes.length > 0;
             const primaryStyle = hasMistake ? getMistakeStyle(lineMistakes[0].kind) : null;
 
@@ -794,7 +794,7 @@ export default function VsCodeEditor({
           >
             {codeLines.map((_, i) => {
               const lineNum = i + 1;
-              const lineMistakes = highlightEnabled ? lineMap[lineNum] : null;
+              const lineMistakes = null;
               const hasMistake = Array.isArray(lineMistakes) && lineMistakes.length > 0;
               const isCurrentLine = lineNum === cursorPos.line;
               const rowClass = hasMistake
