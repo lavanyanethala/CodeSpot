@@ -1,5 +1,5 @@
-/**
- * CSS Syllabus Templates (11 Topics × 3 Levels = 33 Templates)
+﻿/**
+ * CSS Syllabus Templates (11 Topics Ã— 3 Levels = 33 Templates)
  * Topics:
  * 1. Class selector
  * 2. Descendant selector
@@ -20,7 +20,7 @@ export const CSS_TEMPLATES = [
     id: 'css-class-basic',
     category: 'CSS',
     topic: 'Class selector',
-    subtopic: 'Class selector · Basic',
+    subtopic: 'Class selector Â· Basic',
     title: 'Class Selector Basic: Missing Dot Prefix',
     difficulty: 'Basic',
     summary: 'Fix a CSS class selector missing the leading dot (.) so the card styles apply.',
@@ -59,7 +59,6 @@ export const CSS_TEMPLATES = [
       padding: 20px;
       background: #f8fafc;
       }
-      /* BUG: Missing dot (.) before class name */
       card {
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -85,7 +84,7 @@ export const CSS_TEMPLATES = [
     id: 'css-class-medium',
     category: 'CSS',
     topic: 'Class selector',
-    subtopic: 'Class selector · Medium',
+    subtopic: 'Class selector Â· Medium',
     title: 'Class Selector Medium: Multiple Classes on One Element',
     difficulty: 'Medium',
     summary: 'Fix mismatched class names between HTML and CSS for primary and pill badges.',
@@ -130,7 +129,6 @@ export const CSS_TEMPLATES = [
       font-size: 12px;
       font-weight: 700;
       }
-      /* BUG: Using #id selector instead of .class selector */
       #badge-primary {
       background: #3b66ff;
       color: #ffffff;
@@ -150,7 +148,7 @@ export const CSS_TEMPLATES = [
     id: 'css-class-hard',
     category: 'CSS',
     topic: 'Class selector',
-    subtopic: 'Class selector · Hard',
+    subtopic: 'Class selector Â· Hard',
     title: 'Class Selector Hard: Chained .btn.btn-coral Selector',
     difficulty: 'Hard',
     summary: 'Style a button using a chained class selector `.btn.btn-coral` and fix HTML class typos.',
@@ -195,7 +193,6 @@ export const CSS_TEMPLATES = [
       font-weight: 700;
       cursor: pointer;
       }
-      /* BUG: Space between .btn and .btn-coral targets a child instead of the same element */
       .btn .btn-coral {
       background: #ff6b4a;
       color: #ffffff;
@@ -217,7 +214,7 @@ export const CSS_TEMPLATES = [
     id: 'css-desc-basic',
     category: 'CSS',
     topic: 'Descendant selector',
-    subtopic: 'Descendant selector · Basic',
+    subtopic: 'Descendant selector Â· Basic',
     title: 'Descendant Selector Basic: Style Links Inside Nav',
     difficulty: 'Basic',
     summary: 'Target only `<a>` tags inside `.nav` without affecting links outside.',
@@ -266,7 +263,6 @@ export const CSS_TEMPLATES = [
       padding: 12px 16px;
       border-radius: 10px;
       }
-      /* BUG: Comma targets .nav AND all <a> tags everywhere */
       .nav, a {
       color: #ffffff;
       margin-right: 14px;
@@ -294,7 +290,7 @@ export const CSS_TEMPLATES = [
     id: 'css-desc-medium',
     category: 'CSS',
     topic: 'Descendant selector',
-    subtopic: 'Descendant selector · Medium',
+    subtopic: 'Descendant selector Â· Medium',
     title: 'Descendant Selector Medium: Card Headings & Paragraphs',
     difficulty: 'Medium',
     summary: 'Style `h3` and `p` inside `.feature-card` using descendant selectors.',
@@ -348,7 +344,6 @@ export const CSS_TEMPLATES = [
       color: #1e3a8a;
       margin: 0 0 6px;
       }
-      /* BUG: Missing .feature-card parent selector */
       p {
       color: #475569;
       margin: 0;
@@ -373,7 +368,7 @@ export const CSS_TEMPLATES = [
     id: 'css-desc-hard',
     category: 'CSS',
     topic: 'Descendant selector',
-    subtopic: 'Descendant selector · Hard',
+    subtopic: 'Descendant selector Â· Hard',
     title: 'Descendant Selector Hard: Multi-Level Menu List',
     difficulty: 'Hard',
     summary: 'Style `.sidebar ul li a` without affecting `.content a` links.',
@@ -442,7 +437,6 @@ export const CSS_TEMPLATES = [
       padding: 0;
       margin: 0;
       }
-      /* BUG: Typo in descendant chain (.sidebar ul il a) */
       .sidebar ul il a {
       color: #38bdf8;
       text-decoration: none;
@@ -478,7 +472,7 @@ export const CSS_TEMPLATES = [
     id: 'css-hover-basic',
     category: 'CSS',
     topic: ':hover selector',
-    subtopic: ':hover selector · Basic',
+    subtopic: ':hover selector Â· Basic',
     title: ':hover Basic: Button Hover Color',
     difficulty: 'Basic',
     summary: 'Fix a `:hover` pseudo-class syntax typo (space before `:hover` or wrong colon).',
@@ -524,7 +518,6 @@ export const CSS_TEMPLATES = [
       border-radius: 999px;
       cursor: pointer;
       }
-      /* BUG: Space before :hover targets children instead of the button */
       .cta-btn :hover {
       background: #ff6b4a;
       }
@@ -543,7 +536,7 @@ export const CSS_TEMPLATES = [
     id: 'css-hover-medium',
     category: 'CSS',
     topic: ':hover selector',
-    subtopic: ':hover selector · Medium',
+    subtopic: ':hover selector Â· Medium',
     title: ':hover Medium: Card Lift & Border Highlight',
     difficulty: 'Medium',
     summary: 'Add smooth transition and `:hover` border/transform on `.info-card`.',
@@ -589,7 +582,6 @@ export const CSS_TEMPLATES = [
       border-radius: 14px;
       transition: all 0.2s ease;
       }
-      /* BUG: Pseudo-class uses single colon (:hover), not ::hover */
       .info-card::hover {
       border-color: #3b66ff;
       transform: translateY(-4px);
@@ -612,7 +604,7 @@ export const CSS_TEMPLATES = [
     id: 'css-hover-hard',
     category: 'CSS',
     topic: ':hover selector',
-    subtopic: ':hover selector · Hard',
+    subtopic: ':hover selector Â· Hard',
     title: ':hover Hard: Reveal Child Badge on Card Hover',
     difficulty: 'Hard',
     summary: 'Combine `:hover` with a descendant selector (`.tile:hover .tile-tag`) to reveal a badge.',
@@ -671,7 +663,6 @@ export const CSS_TEMPLATES = [
       font-size: 12px;
       transition: opacity 0.2s;
       }
-      /* BUG: :hover is on .tile-tag instead of .tile */
       .tile .tile-tag:hover {
       opacity: 1;
       }
@@ -695,7 +686,7 @@ export const CSS_TEMPLATES = [
     id: 'css-color-basic',
     category: 'CSS',
     topic: 'Color & background-color',
-    subtopic: 'Color & background-color · Basic',
+    subtopic: 'Color & background-color Â· Basic',
     title: 'Color Basic: Fix Text & Background Properties',
     difficulty: 'Basic',
     summary: 'Fix `text-color` (invalid) and `bgcolor` (invalid CSS) to `color` and `background-color`.',
@@ -749,7 +740,7 @@ export const CSS_TEMPLATES = [
     id: 'css-color-medium',
     category: 'CSS',
     topic: 'Color & background-color',
-    subtopic: 'Color & background-color · Medium',
+    subtopic: 'Color & background-color Â· Medium',
     title: 'Color Medium: Hex, RGB & Status Pills',
     difficulty: 'Medium',
     summary: 'Apply accessible foreground and background colors to success and warning alerts.',
@@ -805,7 +796,7 @@ export const CSS_TEMPLATES = [
     id: 'css-color-hard',
     category: 'CSS',
     topic: 'Color & background-color',
-    subtopic: 'Color & background-color · Hard',
+    subtopic: 'Color & background-color Â· Hard',
     title: 'Color Hard: RGBA Transparency & Contrast Card',
     difficulty: 'Hard',
     summary: 'Use `rgba()` for a translucent overlay card and high-contrast text.',
@@ -869,7 +860,7 @@ export const CSS_TEMPLATES = [
     id: 'css-bg-basic',
     category: 'CSS',
     topic: 'Background properties',
-    subtopic: 'Background properties · Basic',
+    subtopic: 'Background properties Â· Basic',
     title: 'Background Basic: Image & No-Repeat',
     difficulty: 'Basic',
     summary: 'Fix `background-image` URL syntax and stop the background from repeating.',
@@ -919,7 +910,7 @@ export const CSS_TEMPLATES = [
     id: 'css-bg-medium',
     category: 'CSS',
     topic: 'Background properties',
-    subtopic: 'Background properties · Medium',
+    subtopic: 'Background properties Â· Medium',
     title: 'Background Medium: Cover Size & Center Position',
     difficulty: 'Medium',
     summary: 'Make a hero background image fill the container cleanly without stretching.',
@@ -973,7 +964,7 @@ export const CSS_TEMPLATES = [
     id: 'css-bg-hard',
     category: 'CSS',
     topic: 'Background properties',
-    subtopic: 'Background properties · Hard',
+    subtopic: 'Background properties Â· Hard',
     title: 'Background Hard: Full 5-Property Hero Banner',
     difficulty: 'Hard',
     summary: 'Configure color, image, size, repeat, and position together on a hero card.',
@@ -1036,7 +1027,7 @@ export const CSS_TEMPLATES = [
     id: 'css-box-basic',
     category: 'CSS',
     topic: 'Box model',
-    subtopic: 'Box model · Basic',
+    subtopic: 'Box model Â· Basic',
     title: 'Box Model Basic: Padding & Border',
     difficulty: 'Basic',
     summary: 'Add breathing room inside a card with `padding` and a visible `border`.',
@@ -1074,7 +1065,7 @@ export const CSS_TEMPLATES = [
   </body>
 </html>`,
     expectedRules: [
-      { id: 'box-b1', shortLabel: 'Fix padding & solid border', description: 'Fix pading → padding and add solid to border', hint: 'Use padding: 16px; and border: 2px solid #3b66ff;.', allPatterns: ['padding\\s*:\\s*16px', 'border\\s*:\\s*2px\\s+solid'], forbidPattern: 'pading' }
+      { id: 'box-b1', shortLabel: 'Fix padding & solid border', description: 'Fix pading â†’ padding and add solid to border', hint: 'Use padding: 16px; and border: 2px solid #3b66ff;.', allPatterns: ['padding\\s*:\\s*16px', 'border\\s*:\\s*2px\\s+solid'], forbidPattern: 'pading' }
     ],
     hints: ['border shorthand requires width, style (solid), and color.']
   },
@@ -1082,7 +1073,7 @@ export const CSS_TEMPLATES = [
     id: 'css-box-medium',
     category: 'CSS',
     topic: 'Box model',
-    subtopic: 'Box model · Medium',
+    subtopic: 'Box model Â· Medium',
     title: 'Box Model Medium: Centered Container with Margin Auto',
     difficulty: 'Medium',
     summary: 'Center a fixed-width card horizontally using `margin: 24px auto;` and `box-sizing: border-box;`.',
@@ -1131,7 +1122,7 @@ export const CSS_TEMPLATES = [
     id: 'css-box-hard',
     category: 'CSS',
     topic: 'Box model',
-    subtopic: 'Box model · Hard',
+    subtopic: 'Box model Â· Hard',
     title: 'Box Model Hard: Asymmetric Spacing & Accent Border',
     difficulty: 'Hard',
     summary: 'Apply directional padding, margin, and a left accent border.',
@@ -1181,7 +1172,7 @@ export const CSS_TEMPLATES = [
     id: 'css-radius-basic',
     category: 'CSS',
     topic: 'Border radius',
-    subtopic: 'Border radius · Basic',
+    subtopic: 'Border radius Â· Basic',
     title: 'Border Radius Basic: Rounded Card Corners',
     difficulty: 'Basic',
     summary: 'Fix the `border-curve` typo to `border-radius: 16px;`.',
@@ -1227,7 +1218,7 @@ export const CSS_TEMPLATES = [
     id: 'css-radius-medium',
     category: 'CSS',
     topic: 'Border radius',
-    subtopic: 'Border radius · Medium',
+    subtopic: 'Border radius Â· Medium',
     title: 'Border Radius Medium: Circle Avatar & Pill Button',
     difficulty: 'Medium',
     summary: 'Turn a square box into a circle (`50%`) and a button into a pill (`9999px`).',
@@ -1303,7 +1294,7 @@ export const CSS_TEMPLATES = [
     id: 'css-radius-hard',
     category: 'CSS',
     topic: 'Border radius',
-    subtopic: 'Border radius · Hard',
+    subtopic: 'Border radius Â· Hard',
     title: 'Border Radius Hard: Custom Corner Shorthand',
     difficulty: 'Hard',
     summary: 'Apply different radii to top-left/bottom-right vs top-right/bottom-left.',
@@ -1353,7 +1344,7 @@ export const CSS_TEMPLATES = [
     id: 'css-align-basic',
     category: 'CSS',
     topic: 'text-align',
-    subtopic: 'text-align · Basic',
+    subtopic: 'text-align Â· Basic',
     title: 'text-align Basic: Center Hero Heading',
     difficulty: 'Basic',
     summary: 'Fix `align: center;` to `text-align: center;`.',
@@ -1405,7 +1396,7 @@ export const CSS_TEMPLATES = [
     id: 'css-align-medium',
     category: 'CSS',
     topic: 'text-align',
-    subtopic: 'text-align · Medium',
+    subtopic: 'text-align Â· Medium',
     title: 'text-align Medium: Left, Center & Right Alignment',
     difficulty: 'Medium',
     summary: 'Align a price right and a title left inside a summary box.',
@@ -1465,7 +1456,7 @@ export const CSS_TEMPLATES = [
     id: 'css-align-hard',
     category: 'CSS',
     topic: 'text-align',
-    subtopic: 'text-align · Hard',
+    subtopic: 'text-align Â· Hard',
     title: 'text-align Hard: Justified Article Copy',
     difficulty: 'Hard',
     summary: 'Use `text-align: justify;` for article body and `text-align: center;` for the heading.',
@@ -1531,7 +1522,7 @@ export const CSS_TEMPLATES = [
     id: 'css-deco-basic',
     category: 'CSS',
     topic: 'text-decoration',
-    subtopic: 'text-decoration · Basic',
+    subtopic: 'text-decoration Â· Basic',
     title: 'text-decoration Basic: Remove Link Underline',
     difficulty: 'Basic',
     summary: 'Remove the default underline on `.nav-link` using `text-decoration: none;`.',
@@ -1577,7 +1568,7 @@ export const CSS_TEMPLATES = [
     id: 'css-deco-medium',
     category: 'CSS',
     topic: 'text-decoration',
-    subtopic: 'text-decoration · Medium',
+    subtopic: 'text-decoration Â· Medium',
     title: 'text-decoration Medium: Strikethrough Old Price',
     difficulty: 'Medium',
     summary: 'Use `line-through` on `.old-price` and `underline` on `.link:hover`.',
@@ -1639,7 +1630,7 @@ export const CSS_TEMPLATES = [
     id: 'css-deco-hard',
     category: 'CSS',
     topic: 'text-decoration',
-    subtopic: 'text-decoration · Hard',
+    subtopic: 'text-decoration Â· Hard',
     title: 'text-decoration Hard: Wavy Accent Underline',
     difficulty: 'Hard',
     summary: 'Style a highlighted word with `text-decoration: underline wavy #ff6b4a;`.',
@@ -1693,7 +1684,7 @@ export const CSS_TEMPLATES = [
     id: 'css-flex-basic',
     category: 'CSS',
     topic: 'Flexbox',
-    subtopic: 'Flexbox · Basic',
+    subtopic: 'Flexbox Â· Basic',
     title: 'Flexbox Basic: Horizontal Navbar Row',
     difficulty: 'Basic',
     summary: 'Turn a stacked navbar into a horizontal row using `display: flex`, `justify-content: space-between`, and `align-items: center`.',
@@ -1751,7 +1742,7 @@ export const CSS_TEMPLATES = [
     id: 'css-flex-medium',
     category: 'CSS',
     topic: 'Flexbox',
-    subtopic: 'Flexbox · Medium',
+    subtopic: 'Flexbox Â· Medium',
     title: 'Flexbox Medium: Vertical Column Card Stack',
     difficulty: 'Medium',
     summary: 'Use `flex-direction: column` and `justify-content: space-between` so card footers align.',
@@ -1778,7 +1769,7 @@ export const CSS_TEMPLATES = [
         <h4>Flex Card</h4>
         <p>Top content</p>
       </div>
-      <strong>Action →</strong>
+      <strong>Action â†’</strong>
     </div>
   </body>
 </html>`,
@@ -1803,7 +1794,7 @@ export const CSS_TEMPLATES = [
         <h4>Flex Card</h4>
         <p>Top content</p>
       </div>
-      <strong>Action →</strong>
+      <strong>Action â†’</strong>
     </div>
   </body>
 </html>`,
@@ -1816,7 +1807,7 @@ export const CSS_TEMPLATES = [
     id: 'css-flex-hard',
     category: 'CSS',
     topic: 'Flexbox',
-    subtopic: 'Flexbox · Hard',
+    subtopic: 'Flexbox Â· Hard',
     title: 'Flexbox Hard: Centered Stage & Responsive Gap',
     difficulty: 'Hard',
     summary: 'Center items on both axes (`justify-content: center; align-items: center;`) with `gap: 12px;`.',
@@ -1891,7 +1882,7 @@ export const CSS_TEMPLATES = [
     id: 'css-mq-basic',
     category: 'CSS',
     topic: 'Media queries & Breakpoints',
-    subtopic: 'Media queries · Basic',
+    subtopic: 'Media queries Â· Basic',
     title: 'Media Queries Basic: Mobile Background Switch',
     difficulty: 'Basic',
     summary: 'Fix a broken `@media` query syntax so mobile (`max-width: 600px`) stacks vertically.',
@@ -1940,7 +1931,6 @@ export const CSS_TEMPLATES = [
       background: #dbeafe;
       border-radius: 10px;
       }
-      /* BUG: Missing colon after max-width */
       @media (max-width 600px) {
       .row {
       flex-direction: column;
@@ -1964,7 +1954,7 @@ export const CSS_TEMPLATES = [
     id: 'css-mq-medium',
     category: 'CSS',
     topic: 'Media queries & Breakpoints',
-    subtopic: 'Media queries · Medium',
+    subtopic: 'Media queries Â· Medium',
     title: 'Media Queries Medium: Mobile-First Tablet Breakpoint',
     difficulty: 'Medium',
     summary: 'Switch from 1 column on mobile to 2 columns on tablet (`min-width: 768px`).',
@@ -2013,7 +2003,6 @@ export const CSS_TEMPLATES = [
       background: #eef2ff;
       border-radius: 10px;
       }
-      /* BUG: Using max-width instead of min-width for mobile-first tablet */
       @media (max-width: 768px) {
       .grid {
       grid-template-columns: repeat(2, 1fr);
@@ -2037,10 +2026,10 @@ export const CSS_TEMPLATES = [
     id: 'css-mq-hard',
     category: 'CSS',
     topic: 'Media queries & Breakpoints',
-    subtopic: 'Media queries · Hard',
+    subtopic: 'Media queries Â· Hard',
     title: 'Media Queries Hard: Mobile, Tablet & Desktop Breakpoints',
     difficulty: 'Hard',
-    summary: 'Configure both Tablet (`768px`) and Desktop (`1024px`) breakpoints for a 1 → 2 → 3 column layout.',
+    summary: 'Configure both Tablet (`768px`) and Desktop (`1024px`) breakpoints for a 1 â†’ 2 â†’ 3 column layout.',
     objective: 'Include `@media (min-width: 768px)` for 2 columns and `@media (min-width: 1024px)` for 3 columns.',
     errorlessHtml: `<!DOCTYPE html>
 <html>
@@ -2119,7 +2108,7 @@ export const CSS_TEMPLATES = [
     id: 'css-position-basic',
     category: 'CSS',
     topic: 'Position',
-    subtopic: 'Position · Basic',
+    subtopic: 'Position Â· Basic',
     title: 'Position Basic: Relative Parent & Absolute Badge',
     difficulty: 'Basic',
     summary: 'Anchor a corner badge inside a card using `position: relative` on the card and `position: absolute` on the badge.',
@@ -2205,7 +2194,7 @@ export const CSS_TEMPLATES = [
     id: 'css-position-medium',
     category: 'CSS',
     topic: 'Position',
-    subtopic: 'Position · Medium',
+    subtopic: 'Position Â· Medium',
     title: 'Position Medium: Center Overlay with top/left 50%',
     difficulty: 'Medium',
     summary: 'Center an overlay label inside a box using `top: 50%; left: 50%; transform: translate(-50%, -50%);`.',
@@ -2284,7 +2273,7 @@ export const CSS_TEMPLATES = [
     id: 'css-position-hard',
     category: 'CSS',
     topic: 'Position',
-    subtopic: 'Position · Hard',
+    subtopic: 'Position Â· Hard',
     title: 'Position Hard: Sticky Header & z-index Layering',
     difficulty: 'Hard',
     summary: 'Pin a header at the top of a scroll box using `position: sticky; top: 0; z-index: 10;`.',
@@ -2379,7 +2368,7 @@ export const CSS_TEMPLATES = [
     id: 'css-transforms-basic',
     category: 'CSS',
     topic: 'Transforms',
-    subtopic: 'Transforms · Basic',
+    subtopic: 'Transforms Â· Basic',
     title: 'Transforms Basic: Rotate & Scale',
     difficulty: 'Basic',
     summary: 'Fix `rotate: 0deg;` to `transform: rotate(12deg) scale(1.05);`.',
@@ -2445,7 +2434,7 @@ export const CSS_TEMPLATES = [
     id: 'css-transforms-medium',
     category: 'CSS',
     topic: 'Transforms',
-    subtopic: 'Transforms · Medium',
+    subtopic: 'Transforms Â· Medium',
     title: 'Transforms Medium: Hover Lift & Scale',
     difficulty: 'Medium',
     summary: 'Animate a card on `:hover` using `transform: translateY(-6px) scale(1.03);`.',
@@ -2513,7 +2502,7 @@ export const CSS_TEMPLATES = [
     id: 'css-transforms-hard',
     category: 'CSS',
     topic: 'Transforms',
-    subtopic: 'Transforms · Hard',
+    subtopic: 'Transforms Â· Hard',
     title: 'Transforms Hard: Skewed Ribbon & Transform Origin',
     difficulty: 'Hard',
     summary: 'Create a skewed ribbon using `transform: skewX(-12deg)` and `transform-origin: center;`.',
@@ -2581,7 +2570,7 @@ export const CSS_TEMPLATES = [
     id: 'css-animations-basic',
     category: 'CSS',
     topic: 'Animations',
-    subtopic: 'Animations · Basic',
+    subtopic: 'Animations Â· Basic',
     title: 'Animations Basic: Loading Spinner (@keyframes)',
     difficulty: 'Basic',
     summary: 'Animate a circular loading spinner using `@keyframes spin` and `animation: spin 1s linear infinite;`.',
@@ -2661,7 +2650,7 @@ export const CSS_TEMPLATES = [
     id: 'css-animations-medium',
     category: 'CSS',
     topic: 'Animations',
-    subtopic: 'Animations · Medium',
+    subtopic: 'Animations Â· Medium',
     title: 'Animations Medium: Live Pulse Badge',
     difficulty: 'Medium',
     summary: 'Create a pulsing live status dot using `@keyframes pulse` and `alternate infinite`.',
@@ -2744,7 +2733,7 @@ export const CSS_TEMPLATES = [
     id: 'css-animations-hard',
     category: 'CSS',
     topic: 'Animations',
-    subtopic: 'Animations · Hard',
+    subtopic: 'Animations Â· Hard',
     title: 'Animations Hard: Staggered 3-Dot Bouncing Loader',
     difficulty: 'Hard',
     summary: 'Build a 3-dot bouncing loader with `@keyframes bounce` and staggered `animation-delay`.',

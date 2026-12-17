@@ -1,7 +1,7 @@
-/**
- * HTML Syllabus Templates (7 Topics × 3 Levels = 21 Templates)
+﻿/**
+ * HTML Syllabus Templates (7 Topics Ã— 3 Levels = 21 Templates)
  * Topics:
- * 1. Headings (h1–h6)
+ * 1. Headings (h1â€“h6)
  * 2. Paragraph (p)
  * 3. Anchor tag (a)
  * 4. Image tag (img)
@@ -12,13 +12,13 @@
 
 export const HTML_TEMPLATES = [
   // =========================================================================
-  // 1. HEADINGS (h1–h6)
+  // 1. HEADINGS (h1â€“h6)
   // =========================================================================
   {
     id: 'html-headings-basic',
     category: 'HTML',
-    topic: 'Headings (h1–h6)',
-    subtopic: 'Headings (h1–h6) · Basic',
+    topic: 'Headings (h1â€“h6)',
+    subtopic: 'Headings (h1â€“h6) Â· Basic',
     title: 'Headings Basic: Fix Heading Tag Typos',
     difficulty: 'Basic',
     summary: 'Fix misspelled heading tags (<h11>, </h22>) and restore proper <h1> and <h2> tags.',
@@ -42,9 +42,7 @@ export const HTML_TEMPLATES = [
     <title>Headings Basic</title>
   </head>
   <body>
-    <!-- BUG 1: Misspelled h1 tag -->
     <h11>Welcome to CodeSpot</h11>
-    <!-- BUG 2: Misspelled closing tag -->
     <h2>
       Frontend Practice Studio
     </h22>
@@ -74,8 +72,8 @@ export const HTML_TEMPLATES = [
   {
     id: 'html-headings-medium',
     category: 'HTML',
-    topic: 'Headings (h1–h6)',
-    subtopic: 'Headings (h1–h6) · Medium',
+    topic: 'Headings (h1â€“h6)',
+    subtopic: 'Headings (h1â€“h6) Â· Medium',
     title: 'Headings Medium: Course Outline Hierarchy',
     difficulty: 'Medium',
     summary: 'Fix skipped heading levels and replace plain <p> with proper <h4> and <h5> subheadings.',
@@ -102,10 +100,8 @@ export const HTML_TEMPLATES = [
   </head>
   <body>
     <h1>Web Development Track</h1>
-    <!-- BUG 1: Invalid <h7> tag -->
     <h7>Module 1: HTML</h7>
     <h3>Lesson 1: Document Structure</h3>
-    <!-- BUG 2: Missing <h4> and <h5> tags -->
     <p>Key Tags</p>
     <p>Notes</p>
   </body>
@@ -115,7 +111,7 @@ export const HTML_TEMPLATES = [
         id: 'hd-med-h2',
         shortLabel: 'Use <h2> instead of <h7>',
         description: 'Replace invalid <h7> with <h2>',
-        hint: 'HTML only has h1–h6. Change <h7>...</h7> to <h2>...</h2>.',
+        hint: 'HTML only has h1â€“h6. Change <h7>...</h7> to <h2>...</h2>.',
         allPatterns: ['<h2\\b[^>]*>[\\s\\S]*?<\\/h2>'],
         forbidPattern: '<\\/?h7\\b'
       },
@@ -127,16 +123,16 @@ export const HTML_TEMPLATES = [
         allPatterns: ['<h4\\b[^>]*>[\\s\\S]*?<\\/h4>', '<h5\\b[^>]*>[\\s\\S]*?<\\/h5>']
       }
     ],
-    hints: ['<h7> is not a valid HTML tag.', 'Follow sequential heading hierarchy: h1 → h2 → h3 → h4 → h5.']
+    hints: ['<h7> is not a valid HTML tag.', 'Follow sequential heading hierarchy: h1 â†’ h2 â†’ h3 â†’ h4 â†’ h5.']
   },
   {
     id: 'html-headings-hard',
     category: 'HTML',
-    topic: 'Headings (h1–h6)',
-    subtopic: 'Headings (h1–h6) · Hard',
-    title: 'Headings Hard: Full h1–h6 Documentation Page',
+    topic: 'Headings (h1â€“h6)',
+    subtopic: 'Headings (h1â€“h6) Â· Hard',
+    title: 'Headings Hard: Full h1â€“h6 Documentation Page',
     difficulty: 'Hard',
-    summary: 'Repair a complete h1–h6 documentation hierarchy with mismatched tags and missing <h6>.',
+    summary: 'Repair a complete h1â€“h6 documentation hierarchy with mismatched tags and missing <h6>.',
     objective: 'Ensure all six heading levels <h1> through <h6> are properly opened, closed, and ordered.',
     errorlessHtml: `<!DOCTYPE html>
 <html lang="en">
@@ -204,7 +200,7 @@ export const HTML_TEMPLATES = [
     id: 'html-paragraph-basic',
     category: 'HTML',
     topic: 'Paragraph (p)',
-    subtopic: 'Paragraph (p) · Basic',
+    subtopic: 'Paragraph (p) Â· Basic',
     title: 'Paragraph Basic: Fix <p> Tag Typos',
     difficulty: 'Basic',
     summary: 'Fix misspelled <para> and unclosed <p> tags.',
@@ -229,9 +225,7 @@ export const HTML_TEMPLATES = [
   </head>
   <body>
     <h2>About CodeSpot</h2>
-    <!-- BUG 1: Invalid <para> tag -->
     <para>CodeSpot helps beginners practice HTML and CSS step by step.</para>
-    <!-- BUG 2: Misspelled closing tag </pp> -->
     <p>
       Start with small templates and build confidence daily.
     </pp>
@@ -261,7 +255,7 @@ export const HTML_TEMPLATES = [
     id: 'html-paragraph-medium',
     category: 'HTML',
     topic: 'Paragraph (p)',
-    subtopic: 'Paragraph (p) · Medium',
+    subtopic: 'Paragraph (p) Â· Medium',
     title: 'Paragraph Medium: Multi-Paragraph Article',
     difficulty: 'Medium',
     summary: 'Separate merged text into three clean <p> elements and add <br> where needed.',
@@ -312,7 +306,7 @@ export const HTML_TEMPLATES = [
     id: 'html-paragraph-hard',
     category: 'HTML',
     topic: 'Paragraph (p)',
-    subtopic: 'Paragraph (p) · Hard',
+    subtopic: 'Paragraph (p) Â· Hard',
     title: 'Paragraph Hard: Formatted Address & Quote',
     difficulty: 'Hard',
     summary: 'Fix nested block tags inside <p>, add <br /> line breaks, and close all paragraphs.',
@@ -334,7 +328,7 @@ export const HTML_TEMPLATES = [
     </p>
     <p>
       Office hours:
-      <em>Monday to Friday, 9 AM – 6 PM</em>
+      <em>Monday to Friday, 9 AM â€“ 6 PM</em>
       .
     </p>
   </body>
@@ -356,7 +350,7 @@ export const HTML_TEMPLATES = [
     </p>
     <p>
       Office hours:
-      <italic>Monday to Friday, 9 AM – 6 PM</italic>
+      <italic>Monday to Friday, 9 AM â€“ 6 PM</italic>
       .
     </pp>
   </body>
@@ -389,7 +383,7 @@ export const HTML_TEMPLATES = [
     id: 'html-anchor-basic',
     category: 'HTML',
     topic: 'Anchor tag (a)',
-    subtopic: 'Anchor tag (a) · Basic',
+    subtopic: 'Anchor tag (a) Â· Basic',
     title: 'Anchor Basic: Fix Link Tag & href',
     difficulty: 'Basic',
     summary: 'Fix misspelled <link> / src attributes on an HTML anchor tag.',
@@ -417,7 +411,6 @@ export const HTML_TEMPLATES = [
   </head>
   <body>
     <h3>Helpful Resource</h3>
-    <!-- BUG: Anchor uses <a> and href, not src -->
     <p>
       Learn more at
       <a src="https://developer.mozilla.org">
@@ -443,7 +436,7 @@ export const HTML_TEMPLATES = [
     id: 'html-anchor-medium',
     category: 'HTML',
     topic: 'Anchor tag (a)',
-    subtopic: 'Anchor tag (a) · Medium',
+    subtopic: 'Anchor tag (a) Â· Medium',
     title: 'Anchor Medium: External Link & Email Link',
     difficulty: 'Medium',
     summary: 'Open external link in a new tab with target="_blank" and fix a mailto: link.',
@@ -470,11 +463,9 @@ export const HTML_TEMPLATES = [
     <title>Anchor Medium</title>
   </head>
   <body>
-    <!-- BUG 1: Wrong target value -->
     <p>
       <a href="https://web.dev" target="newtab">Open Web.dev</a>
     </p>
-    <!-- BUG 2: Missing mailto: prefix -->
     <p>
       <a href="help@codespot.dev">Email Support</a>
     </p>
@@ -502,7 +493,7 @@ export const HTML_TEMPLATES = [
     id: 'html-anchor-hard',
     category: 'HTML',
     topic: 'Anchor tag (a)',
-    subtopic: 'Anchor tag (a) · Hard',
+    subtopic: 'Anchor tag (a) Â· Hard',
     title: 'Anchor Hard: Navigation & In-Page Section Jump',
     difficulty: 'Hard',
     summary: 'Wire both external links and in-page #id anchor jumps cleanly.',
@@ -533,13 +524,10 @@ export const HTML_TEMPLATES = [
   </head>
   <body>
     <nav>
-      <!-- BUG 1: Missing # in section jump -->
       <a href="pricing">Jump to Pricing</a>
       |
-      <!-- BUG 2: Missing tel: prefix -->
       <a href="+919876543210">Call Us</a>
     </nav>
-    <!-- BUG 3: Missing id="pricing" -->
     <section>
       <h3>Pricing</h3>
       <p>Free for all students.</p>
@@ -572,7 +560,7 @@ export const HTML_TEMPLATES = [
     id: 'html-img-basic',
     category: 'HTML',
     topic: 'Image tag (img)',
-    subtopic: 'Image tag (img) · Basic',
+    subtopic: 'Image tag (img) Â· Basic',
     title: 'Image Basic: Fix <img> Tag & src',
     difficulty: 'Basic',
     summary: 'Fix misspelled <image> tag and href attribute on an image.',
@@ -596,7 +584,6 @@ export const HTML_TEMPLATES = [
   </head>
   <body>
     <h3>Workspace Preview</h3>
-    <!-- BUG: Tag is <img> with src, not <image> with href -->
     <image href="https://picsum.photos/320/180" alt="Sample workspace" />
   </body>
 </html>`,
@@ -616,7 +603,7 @@ export const HTML_TEMPLATES = [
     id: 'html-img-medium',
     category: 'HTML',
     topic: 'Image tag (img)',
-    subtopic: 'Image tag (img) · Medium',
+    subtopic: 'Image tag (img) Â· Medium',
     title: 'Image Medium: Alt Text & Dimensions',
     difficulty: 'Medium',
     summary: 'Add accessible alt text and explicit width/height attributes to prevent layout shift.',
@@ -640,7 +627,6 @@ export const HTML_TEMPLATES = [
   </head>
   <body>
     <h3>Gallery Card</h3>
-    <!-- BUG: Missing alt, and width/height have wrong attribute names -->
     <img src="https://picsum.photos/360/200" w="360" h="200" />
   </body>
 </html>`,
@@ -666,7 +652,7 @@ export const HTML_TEMPLATES = [
     id: 'html-img-hard',
     category: 'HTML',
     topic: 'Image tag (img)',
-    subtopic: 'Image tag (img) · Hard',
+    subtopic: 'Image tag (img) Â· Hard',
     title: 'Image Hard: Clickable Figure with Caption',
     difficulty: 'Hard',
     summary: 'Wrap a linked image inside semantic <figure> and <figcaption> tags.',
@@ -728,7 +714,7 @@ export const HTML_TEMPLATES = [
     id: 'html-table-basic',
     category: 'HTML',
     topic: 'Tables (table, tr, th, td)',
-    subtopic: 'Tables · Basic',
+    subtopic: 'Tables Â· Basic',
     title: 'Tables Basic: Fix Tag Typos & Headers',
     difficulty: 'Basic',
     summary: 'Fix misspelled <tble> / </trr> tags, add border="1", and use <th> for header cells.',
@@ -795,7 +781,7 @@ export const HTML_TEMPLATES = [
       {
         id: 'tbl-basic-tags',
         shortLabel: 'Fix <table> and </tr>',
-        description: 'Fix <tble> → <table> and </trr> → </tr>',
+        description: 'Fix <tble> â†’ <table> and </trr> â†’ </tr>',
         hint: 'Rename <tble> to <table> and </trr> to </tr>.',
         allPatterns: ['<table\\b', '<\\/table>'],
         forbidPattern: '<\\/?tble\\b|<\\/trr\\b'
@@ -821,7 +807,7 @@ export const HTML_TEMPLATES = [
     id: 'html-table-medium',
     category: 'HTML',
     topic: 'Tables (table, tr, th, td)',
-    subtopic: 'Tables · Medium',
+    subtopic: 'Tables Â· Medium',
     title: 'Tables Medium: Revenue Report with Colspan',
     difficulty: 'Medium',
     summary: 'Add <caption>, scope="col", and colspan="3" on the summary row.',
@@ -922,7 +908,7 @@ export const HTML_TEMPLATES = [
     id: 'html-table-hard',
     category: 'HTML',
     topic: 'Tables (table, tr, th, td)',
-    subtopic: 'Tables · Hard',
+    subtopic: 'Tables Â· Hard',
     title: 'Tables Hard: Shift Matrix with Rowspan & Tfoot',
     difficulty: 'Hard',
     summary: 'Fix hyphenated row-span, add <tfoot>, and wrap cells inside <tr>.',
@@ -1023,7 +1009,7 @@ export const HTML_TEMPLATES = [
     id: 'html-form-basic',
     category: 'HTML',
     topic: 'Forms & Inputs',
-    subtopic: 'Forms & Inputs · Basic',
+    subtopic: 'Forms & Inputs Â· Basic',
     title: 'Forms Basic: Label, Text, Email, Password & Button',
     difficulty: 'Basic',
     summary: 'Fix <from> typo, label for= attribute, type="password", and <button>.',
@@ -1101,7 +1087,7 @@ export const HTML_TEMPLATES = [
     id: 'html-form-medium',
     category: 'HTML',
     topic: 'Forms & Inputs',
-    subtopic: 'Forms & Inputs · Medium',
+    subtopic: 'Forms & Inputs Â· Medium',
     title: 'Forms Medium: Radio Buttons, Checkboxes & Select Dropdown',
     difficulty: 'Medium',
     summary: 'Group radio buttons with matching name, fix type="checkbox", and replace <dropdown> with <select>.',
@@ -1201,7 +1187,7 @@ export const HTML_TEMPLATES = [
     id: 'html-form-hard',
     category: 'HTML',
     topic: 'Forms & Inputs',
-    subtopic: 'Forms & Inputs · Hard',
+    subtopic: 'Forms & Inputs Â· Hard',
     title: 'Forms Hard: Complete Feedback Form with Textarea',
     difficulty: 'Hard',
     summary: 'Fix <textarea> (which is not self-closing), required fields, select, radio, and checkbox.',
@@ -1278,7 +1264,7 @@ export const HTML_TEMPLATES = [
         allPatterns: ['<input[^>]*type=["\']email["\'][^>]*\\brequired\\b']
       }
     ],
-    hints: ['<textarea> is not a void element—it must have </textarea>.']
+    hints: ['<textarea> is not a void elementâ€”it must have </textarea>.']
   },
 
   // =========================================================================
@@ -1288,7 +1274,7 @@ export const HTML_TEMPLATES = [
     id: 'html-semantic-basic',
     category: 'HTML',
     topic: 'Semantic elements',
-    subtopic: 'Semantic elements · Basic',
+    subtopic: 'Semantic elements Â· Basic',
     title: 'Semantic Basic: Replace Divs with Header & Footer',
     difficulty: 'Basic',
     summary: 'Replace generic <div class="header"> and <fotter> with <header> and <footer>.',
@@ -1307,7 +1293,7 @@ export const HTML_TEMPLATES = [
       <p>Welcome to our semantic HTML guide.</p>
     </section>
     <footer>
-      <p>© 2026 CodeSpot</p>
+      <p>Â© 2026 CodeSpot</p>
     </footer>
   </body>
 </html>`,
@@ -1325,7 +1311,7 @@ export const HTML_TEMPLATES = [
       <p>Welcome to our semantic HTML guide.</p>
     </section>
     <fotter>
-      <p>© 2026 CodeSpot</p>
+      <p>Â© 2026 CodeSpot</p>
     </fotter>
   </body>
 </html>`,
@@ -1345,7 +1331,7 @@ export const HTML_TEMPLATES = [
     id: 'html-semantic-medium',
     category: 'HTML',
     topic: 'Semantic elements',
-    subtopic: 'Semantic elements · Medium',
+    subtopic: 'Semantic elements Â· Medium',
     title: 'Semantic Medium: Header with Nav & Sections',
     difficulty: 'Medium',
     summary: 'Use <nav> inside <header> and wrap content blocks in <section>.',
@@ -1361,7 +1347,7 @@ export const HTML_TEMPLATES = [
       <h2>Frontend Docs</h2>
       <nav>
         <a href="#intro">Intro</a>
-        ·
+        Â·
         <a href="#examples">Examples</a>
       </nav>
     </header>
@@ -1385,7 +1371,7 @@ export const HTML_TEMPLATES = [
       <h2>Frontend Docs</h2>
       <navigation>
         <a href="#intro">Intro</a>
-        ·
+        Â·
         <a href="#examples">Examples</a>
       </navigation>
     </header>
@@ -1414,7 +1400,7 @@ export const HTML_TEMPLATES = [
     id: 'html-semantic-hard',
     category: 'HTML',
     topic: 'Semantic elements',
-    subtopic: 'Semantic elements · Hard',
+    subtopic: 'Semantic elements Â· Hard',
     title: 'Semantic Hard: Complete Semantic Page Layout',
     difficulty: 'Hard',
     summary: 'Convert a div-soup page into clean <header>, <nav>, <main>, <section>, and <footer>.',
@@ -1430,7 +1416,7 @@ export const HTML_TEMPLATES = [
       <h1>Portfolio</h1>
       <nav>
         <a href="#about">About</a>
-        ·
+        Â·
         <a href="#projects">Projects</a>
       </nav>
     </header>
@@ -1460,7 +1446,7 @@ export const HTML_TEMPLATES = [
       <h1>Portfolio</h1>
       <nav>
         <a href="#about">About</a>
-        ·
+        Â·
         <a href="#projects">Projects</a>
       </nav>
     </div>

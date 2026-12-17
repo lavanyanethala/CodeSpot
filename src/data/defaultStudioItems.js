@@ -1,4 +1,4 @@
-// Default built-in Studio Items for CodeSpot
+﻿// Default built-in Studio Items for CodeSpot
 // Styled with CodieGen UI theme (#08090A, #0E1015, #8F7CE4)
 
 export const DEFAULT_STUDIO_ITEMS = [
@@ -48,7 +48,7 @@ export const DEFAULT_STUDIO_ITEMS = [
   "difficulty": "Beginner",
   "order": 2,
   "hazardCount": 3,
-  "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Developer Portal Form</title>\n  <style>\n    body {\n      background: #0B0F17;\n      color: #F8FAFC;\n      font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n      padding: 24px;\n    }\n    .form-card {\n      max-width: 440px;\n      margin: 0 auto;\n      background: #0E131B;\n      border: 1px solid #1E293B;\n      border-radius: 16px;\n      padding: 32px;\n    }\n    .field-group { margin-bottom: 20px; }\n    label { display: block; font-size: 12px; font-weight: 600; color: #38BDF8; margin-bottom: 6px; }\n    input {\n      width: 100%;\n      box-sizing: border-box;\n      padding: 12px 14px;\n      background: #080C12;\n      border: 1px solid #1E293B;\n      border-radius: 8px;\n      color: #FFFFFF;\n      font-size: 14px;\n    }\n    button {\n      width: 100%;\n      padding: 12px;\n      border-radius: 8px;\n      border: none;\n      background: linear-gradient(135deg, #22D3EE 0%, #10B981 100%);\n      color: #07090D;\n      font-weight: 700;\n      cursor: pointer;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"form-card\">\n    <h2>Developer Registration</h2>\n    <form action=\"/api/register\" method=\"POST\">\n      <!-- MISTAKE 1 & 3: Label lacks for attribute, input lacks id & name attributes -->\n      <div class=\"field-group\">\n        <label>Work Email Address</label>\n        <!-- MISTAKE 2: type=\"text\" instead of type=\"email\" with required -->\n        <input type=\"text\" placeholder=\"developer@company.com\" />\n      </div>\n\n      <!-- MISTAKE 1 & 3: Label lacks for attribute, input lacks id & name attributes -->\n      <div class=\"field-group\">\n        <label>Master Password</label>\n        <!-- MISTAKE 2: type=\"text\" instead of type=\"password\" with required -->\n        <input type=\"text\" placeholder=\"••••••••••••\" />\n      </div>\n\n      <button type=\"submit\">Complete Registration →</button>\n    </form>\n  </div>\n</body>\n</html>",
+  "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Developer Portal Form</title>\n  <style>\n    body {\n      background: #0B0F17;\n      color: #F8FAFC;\n      font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n      padding: 24px;\n    }\n    .form-card {\n      max-width: 440px;\n      margin: 0 auto;\n      background: #0E131B;\n      border: 1px solid #1E293B;\n      border-radius: 16px;\n      padding: 32px;\n    }\n    .field-group { margin-bottom: 20px; }\n    label { display: block; font-size: 12px; font-weight: 600; color: #38BDF8; margin-bottom: 6px; }\n    input {\n      width: 100%;\n      box-sizing: border-box;\n      padding: 12px 14px;\n      background: #080C12;\n      border: 1px solid #1E293B;\n      border-radius: 8px;\n      color: #FFFFFF;\n      font-size: 14px;\n    }\n    button {\n      width: 100%;\n      padding: 12px;\n      border-radius: 8px;\n      border: none;\n      background: linear-gradient(135deg, #22D3EE 0%, #10B981 100%);\n      color: #07090D;\n      font-weight: 700;\n      cursor: pointer;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"form-card\">\n    <h2>Developer Registration</h2>\n    <form action=\"/api/register\" method=\"POST\">\n      <!-- MISTAKE 1 & 3: Label lacks for attribute, input lacks id & name attributes -->\n      <div class=\"field-group\">\n        <label>Work Email Address</label>\n        <!-- MISTAKE 2: type=\"text\" instead of type=\"email\" with required -->\n        <input type=\"text\" placeholder=\"developer@company.com\" />\n      </div>\n\n      <!-- MISTAKE 1 & 3: Label lacks for attribute, input lacks id & name attributes -->\n      <div class=\"field-group\">\n        <label>Master Password</label>\n        <!-- MISTAKE 2: type=\"text\" instead of type=\"password\" with required -->\n        <input type=\"text\" placeholder=\"â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢\" />\n      </div>\n\n      <button type=\"submit\">Complete Registration â†’</button>\n    </form>\n  </div>\n</body>\n</html>",
   "expectedRules": [
     {
       "id": "form-unlinked-label",
@@ -340,7 +340,6 @@ export const DEFAULT_STUDIO_ITEMS = [
   }
   .card-left {
     position: relative;
-    /* BUG: opacity 0.99 creates a new stacking context that traps its z-index children! */
     opacity: 0.99;
     z-index: 10;
     background: #0E1015;
@@ -444,7 +443,6 @@ export const DEFAULT_STUDIO_ITEMS = [
     display: flex;
     align-items: center;
     gap: 12px;
-    /* BUG: In flexbox, flex children default to min-width: auto instead of 0! */
   }
   .icon-box {
     width: 40px;
@@ -460,7 +458,6 @@ export const DEFAULT_STUDIO_ITEMS = [
   }
   .content-col {
     flex: 1;
-    /* BUG: Without min-width: 0, text-overflow: ellipsis will NEVER work in flex children! */
   }
   .truncate-text {
     white-space: nowrap;
@@ -474,7 +471,7 @@ export const DEFAULT_STUDIO_ITEMS = [
 
 <div class="card-container">
   <div class="flex-row">
-    <div class="icon-box">⚡</div>
+    <div class="icon-box">âš¡</div>
     <div class="content-col">
       <div style="font-weight: bold; color: white; margin-bottom: 2px;">Webhook Endpoint</div>
       <!-- Very long URL that overflows unless min-width: 0 is on the flex item -->
@@ -484,7 +481,7 @@ export const DEFAULT_STUDIO_ITEMS = [
 </div>`,
     targetHtml: `<div style="max-width:380px;background:#0E1015;border:1px solid #1F2430;border-radius:12px;padding:20px;font-family:sans-serif;">
   <div style="display:flex;align-items:center;gap:12px;">
-    <div style="width:40px;height:40px;background:#12151D;border:1px solid #232838;color:#8F7CE4;display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0;">⚡</div>
+    <div style="width:40px;height:40px;background:#12151D;border:1px solid #232838;color:#8F7CE4;display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0;">âš¡</div>
     <div style="flex:1;min-width:0;">
       <div style="font-weight:bold;color:white;margin-bottom:2px;">Webhook Endpoint</div>
       <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#8F7CE4;font-family:monospace;font-size:13px;">https://api.codespot.dev/v2/webhooks/deployments/cluster-primary-us-east-zone-4a9f82d1c0</div>
