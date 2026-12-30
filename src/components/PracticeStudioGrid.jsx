@@ -272,7 +272,7 @@ export default function PracticeStudioGrid({
             <div className="p-4 sm:px-5 flex items-center justify-between gap-3">
               <div>
                 <div className="text-[11px] font-medium text-slate-500">Streak</div>
-                <div className="text-2xl font-bold tabular-nums mt-0.5 text-[#111827]">{streakDays}d</div>
+                <div className="text-2xl font-bold tabular-nums mt-0.5 text-[#111827]">{streakDays}p</div>
               </div>
               <div className="w-10 h-10 rounded-full flex items-center justify-center bg-[#FFF7EC] text-[#F59E0B]">
                 <Flame className="w-4 h-4" />
