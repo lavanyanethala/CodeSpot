@@ -56,14 +56,20 @@ export function evaluateRule(rule, code = '') {
   if (patterns.length === 0) return false;
 
   const collapsed = clean.replace(/\s+/g, ' ').trim();
+  const compactTags = collapsed.replace(/>\s+/g, '>').replace(/\s+</g, '<');
   for (const pat of patterns) {
     try {
       const re = new RegExp(pat, 'is');
-      if (!re.test(clean) && !re.test(collapsed)) {
+      if (!re.test(clean) && !re.test(collapsed) && !re.test(compactTags)) {
         return false;
       }
     } catch {
-      if (!clean.toLowerCase().includes(String(pat).toLowerCase())) {
+      const lowerPat = String(pat).toLowerCase();
+      if (
+        !clean.toLowerCase().includes(lowerPat) &&
+        !collapsed.toLowerCase().includes(lowerPat) &&
+        !compactTags.toLowerCase().includes(lowerPat)
+      ) {
         return false;
       }
     }
