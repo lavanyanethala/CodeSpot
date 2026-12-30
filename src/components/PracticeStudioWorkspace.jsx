@@ -1252,7 +1252,7 @@ export default function PracticeStudioWorkspace({
               lineMap={mistakeAnalysis.lineMap}
               highlightEnabled={highlightMistakes}
               onToggleHighlight={() => setHighlightMistakes((prev) => !prev)}
-              onQuickFixMistake={handleAutoFixGuide}
+              onQuickFixMistake={null}
               allPassed={hasSolvedAll}
               jumpRequest={jumpRequest}
               className="flex-1 min-h-0"
@@ -1476,16 +1476,6 @@ export default function PracticeStudioWorkspace({
                     {isAiLoading && (
                       <span className="text-[10px] font-mono text-[#3B66FF]">Updating...</span>
                     )}
-                    {hasAutoFixReference && !hasSolvedAll && (activeAiGuide?.lineGuides?.length || 0) > 0 && (
-                      <button
-                        type="button"
-                        onClick={handleAutoFixAll}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer transition-colors bg-[#3B66FF] hover:bg-[#2F56E0] text-white"
-                      >
-                        <CheckCircle2 className="w-3 h-3" />
-                        <span>Fix All</span>
-                      </button>
-                    )}
                   </div>
                 </div>
 
@@ -1567,17 +1557,6 @@ export default function PracticeStudioWorkspace({
                             <span>{guide.howToFix}</span>
                           </div>
                         </div>
-
-                        {hasAutoFixReference && (
-                          <button
-                            type="button"
-                            onClick={() => handleAutoFixGuide(guide)}
-                            className="w-full py-1.5 px-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-xs bg-[#3B66FF] hover:bg-[#2F56E0] text-white"
-                          >
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>Apply Fix</span>
-                          </button>
-                        )}
                       </div>
                     );
                   })
